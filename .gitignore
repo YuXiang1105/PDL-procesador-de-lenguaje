@@ -6,3 +6,6 @@ build
 
 # Ignore Kotlin plugin data
 .kotlin
+
+#Ignorar los txt generador por el ejecutbale
+/*.txt
