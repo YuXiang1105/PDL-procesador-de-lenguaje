@@ -7,7 +7,7 @@ public class App {
         //Se lee el archivo de entrada 
         try {
             String archivo = IO.leerArchivo(args[0]);
-            System.out.println(archivo); //TODO quitar luego, es para debuggear
+            System.out.println("EL INPUT ES:" + archivo); //TODO quitar luego, es para debuggear
 
 
         /*Se crean los archivos de salida
@@ -19,7 +19,7 @@ public class App {
         FileOutputStream parse = new FileOutputStream("parse.txt");
         FileOutputStream errores = new FileOutputStream("errores.txt");
 
-        String prueba = "aaaaa";
+        String prueba = "aaaaa"; //TODO quitar luego, es para debuggear x2
         tokens.write(prueba.getBytes());
 
 
