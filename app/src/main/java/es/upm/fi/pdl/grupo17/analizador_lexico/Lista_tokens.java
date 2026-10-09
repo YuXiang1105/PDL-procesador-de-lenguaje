@@ -29,4 +29,9 @@ public class Lista_tokens {
     public static final String AND  = "AND";
     public static final String MAYOR  = "MAYOR";
     public static final String EOF  = "EOF";
+
+    public static String[] getPalabrasReservadas(){
+        String[] res = {BOOLEAN, DO, ECHO, REAL, FUNCTION, INT, LET, PROMPT, RETURN, STRING, VOID, WHILE};
+        return res;
+    }
 }

@@ -1,5 +1,5 @@
 package es.upm.fi.pdl.grupo17.tabla_simbolos;
-import es.upm.fi.pdl.grupo17.App;
+import es.upm.fi.pdl.grupo17.analizador_lexico.Lista_tokens;
 /*La idea de este archivo es que la tabla de palabras reservadas se cree por separado 
 (por modularidad, principio de programacion), y facilitar la creacion de la tabla de simbolos,y para evitar 
 codigo duplicado
@@ -8,15 +8,29 @@ codigo duplicado
 import es.upm.fi.pdl.grupo17.tabla_simbolos.tslib.TS_Gestor;
 
 public class TSMain {
-    static final TS_Gestor gestor = new TS_Gestor("tabla_simbolos.txt");
+    //EL RESTO DE FUNCIONES, CREAR TABLA LOCAL, BORRAR TABLAS, ETC SE HARAN FUERA DE AQUI
+    public static final TS_Gestor gestor = new TS_Gestor("tabla_simbolos.txt");
 
-    public TSMain(){
+    // He encontrado esto y se ejecuta la primera vez que se llama a uno de los metodos
+    static{
+
+        //Crear los atributos de la TS
+        gestor.createAtributo("Despl",TS_Gestor.DescripcionAtributo.DIR,TS_Gestor.TipoDatoAtributo.ENTERO);
+        gestor.createAtributo("NumParam",TS_Gestor.DescripcionAtributo.NUM_PARAM, TS_Gestor.TipoDatoAtributo.ENTERO);
+        gestor.createAtributo("TipoParam",TS_Gestor.DescripcionAtributo.TIPO_PARAM,TS_Gestor.TipoDatoAtributo.LISTA);
+        gestor.createAtributo("TipoDev",TS_Gestor.DescripcionAtributo.TIPO_RET,TS_Gestor.TipoDatoAtributo.CADENA);
+        gestor.createAtributo("Etiq",TS_Gestor.DescripcionAtributo.ETIQUETA,TS_Gestor.TipoDatoAtributo.CADENA);
+
         //Estas 2 tablas son obligatorias, la tabla temporal por funcion se creara una funcion
         gestor.createTPalabrasReservadas();
-        gestor.createTSGlobal();
 
-        int pos = gestor.addEntradaTPalabrasReservadas(null);
-        //TODO NO TERMINADO
+        //Se añaden las palabras reservadas a la tabla de palabras reservadas antes de todo
+        for (String palabra_reservada : Lista_tokens.getPalabrasReservadas()){
+            gestor.addEntradaTPalabrasReservadas(palabra_reservada);
+        }
+
+        gestor.createTSGlobal(); //el gestor falla en crear la tabla global si no se ha creado la tabla de PR, por eso este orden
+
     }
 
     /*
@@ -41,7 +55,12 @@ public class TSMain {
     //funcion auxiliar para evitar codigo duplicdo
     private static void rellenarAtributos(int pos, String tipo, Integer desplazamiento, 
     Integer numParam, String[] tipoParam, String tipoDev, String etiq){
-                gestor.setTipo(pos,  tipo);
+
+        gestor.setTipo(pos,  tipo);
+       //TODO LINEA COMPORBADORA, BORRAR EN VERSION FINAL, ESTO SE IMPRIME SI DESPL ES NULL O LA TABLA NO EXISTE
+        if (pos == 0 || desplazamiento == null){
+            System.out.println("LA TABLA NO EXISTE O EL DESPLAZAMIENTO ES NULL");
+        }
         gestor.setValorAtributoEnt(pos, "Despl", desplazamiento);
         if(numParam != null)gestor.setValorAtributoEnt(pos, "NumParam", numParam);
         if(tipoParam != null)gestor.setValorAtributoLista(pos, "TipoParam", tipoParam);
