@@ -1,19 +1,38 @@
 package es.upm.fi.pdl.grupo17.analizador_lexico;
 
 public class Token {
-    private String codigo;
-    private String atributo;
+    private String tipoToken;
+    private Object atributo;
+    private int linea;
+    private int columna;
 
-    public Token(String codigo, String atributo) {
-        this.codigo = codigo;
+    public Token(String tipoToken, Object atributo, int linea, int columna) {
+        this.tipoToken = tipoToken;
         this.atributo = atributo;
+        this.linea = linea;
+        this.columna = columna;
     }
 
-    public String getCodigo() {
-        return codigo;
+    public String getTipoToken() {
+        return tipoToken;
     }
     
 public String getAtributo() {
-        return atributo;
+    if(atributo == null){
+        return "-";
+    }else{
+    return  atributo.toString();
     }
 }
+
+    public int getLinea() {
+        return linea;
+    }
+
+    public int getColumna() {
+        return columna;
+    }
+
+}
+
+

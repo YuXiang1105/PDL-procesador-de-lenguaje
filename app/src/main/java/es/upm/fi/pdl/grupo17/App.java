@@ -3,6 +3,7 @@ import java.io.IOException;
 import java.io.FileOutputStream;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.tslib.TS_Gestor;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
+import es.upm.fi.pdl.grupo17.analizador_lexico.*;
 public class App {
 
         //LEER IMPORTANTE
@@ -36,14 +37,28 @@ public class App {
         FileOutputStream parse = new FileOutputStream("parse.txt");
         FileOutputStream errores = new FileOutputStream("errores.txt");
 
-     
+        A_lex analizadorLexico = new A_lex();
+        analizadorLexico.iniciarALEX(archivo);
 
+        Token tokenRes = analizadorLexico.analizador();
 
+        while (tokenRes != null && !tokenRes.getTipoToken().equals(Lista_tokens.EOF)) {
+            String atributo = tokenRes.getAtributo();
 
+            if (atributo == null) {
+                atributo = "";
+            }
 
-        String prueba = "aaaaa"; //TODO quitar luego, es para debuggear x2
-        tokens.write(prueba.getBytes());
+            if (tokenRes.getTipoToken().equals(Lista_tokens.CTECADENA)) {
+                atributo = "\"" + atributo + "\"";
+            }
 
+            System.out.println("<" + tokenRes.getTipoToken() + "," + atributo + ">");
+
+            tokenRes = analizadorLexico.analizador();
+        }
+
+        
 
 
 
