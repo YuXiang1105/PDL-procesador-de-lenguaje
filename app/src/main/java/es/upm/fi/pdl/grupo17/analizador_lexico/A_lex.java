@@ -28,7 +28,7 @@ public class A_lex {
     }
 
     // Se retorna el token correspondiente, null si da un fallo
-    public Token analizador() {
+    public Token sacarToken() {
         double digitoRes = 0; // empiza a 0 el digito a devolver, puede no usarse
         String cadenaRes = ""; // mismo caso para la secuencia de caracteres a devolver
         int contadorMultiplicarDigito = 1;
@@ -112,6 +112,11 @@ public class A_lex {
                         case -1:
                             // no leemos con un eof
                             estado = 25;
+                            break;
+
+                        case '\n':
+                            car = leer();
+                            estado = 0;
                             break;
 
                         default:

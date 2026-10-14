@@ -33,6 +33,19 @@ public String getAtributo() {
         return columna;
     }
 
+
+    @Override 
+    public String toString() {
+    String valor;
+    if(atributo==null) {
+        valor ="";
+    }else if (tipoToken.equals(Lista_tokens.CTECADENA)) {
+        valor = "\"" + atributo.toString() + "\"";
+    }else {
+        valor = atributo.toString();
+    }
+    return "<" + tipoToken + "," + valor + ">" + "\n"; //saltamos la linea para el sigueinte token
+    }
 }
 
 

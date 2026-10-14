@@ -40,29 +40,17 @@ public class App {
         A_lex analizadorLexico = new A_lex();
         analizadorLexico.iniciarALEX(archivo);
 
-        Token tokenRes = analizadorLexico.analizador();
+        Token tokenRes = analizadorLexico.sacarToken();
 
-        while (tokenRes != null && !tokenRes.getTipoToken().equals(Lista_tokens.EOF)) {
-            String atributo = tokenRes.getAtributo();
-
-            if (atributo == null) {
-                atributo = "";
-            }
-
-            if (tokenRes.getTipoToken().equals(Lista_tokens.CTECADENA)) {
-                atributo = "\"" + atributo + "\"";
-            }
-
-            System.out.println("<" + tokenRes.getTipoToken() + "," + atributo + ">");
-
-            tokenRes = analizadorLexico.analizador();
+    while (tokenRes != null) {
+        //por la documentacion, se escriben bytes, pasamos a bytes
+        tokens.write(tokenRes.toString().getBytes());
+        //escribimos el EOF y despues salimos del while
+        if (tokenRes.getTipoToken().equals(Lista_tokens.EOF)) {
+            break;
         }
-
-        
-
-
-
-        
+        tokenRes = analizadorLexico.sacarToken();
+    }
 
         tokens.close();
         simbolos.close();
