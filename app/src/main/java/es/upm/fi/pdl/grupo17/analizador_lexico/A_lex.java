@@ -146,9 +146,12 @@ public class A_lex {
                     }
                     break;
 
-                case 2:
-                    //TODO COMPROBAR PALABRA RESERVADA
+                case 2: //COMPROBAR PALABRA RESERVADA
+                    if (palabraReservada(cadenaRes) != null) {//si es reservada
+                        return new Token(reservada, null, linea, columna);
+                    } else {//si no es reservada
                     return new Token(Lista_tokens.ID, cadenaRes, linea, columna);
+                    }
 
                 case 3:
                     if (car >= '0' && car <= '9') {
@@ -315,6 +318,16 @@ public class A_lex {
         }
 
         return null; // si llega aqui, algo esta mal, lo pongo igual por seguridad
+    }
+
+    //Método para ver si la palabra que tengo es reservada, case 2
+    private String palabraReservada(String lexema) {
+        for (String palabra : Lista_tokens.getPalabrasReservadas()) {
+            if (palabra.toLowerCase().equals(lexema)) { //do es reservada pero DO o Do no
+                return palabra;
+            }
+        }
+        return null;
     }
 
     // he decidido devolver int para poder representar el EOF y el \n de una forma
