@@ -1,33 +1,35 @@
 package es.upm.fi.pdl.grupo17.analizador_lexico;
 
 public class Lista_tokens {
-    public static final String BOOLEAN  = "BOOLEAN";
-    public static final String DO  = "DO";
-    public static final String ECHO  = "ECHO";
-    public static final String REAL  = "REAL";
-    public static final String FUNCTION = "FUNCTION";
-    public static final String INT = "INT";
-    public static final String LET  = "LET";
-    public static final String PROMPT  = "PROMPT";
-    public static final String RETURN  = "RETURN";
-    public static final String STRING  = "STRING";
-    public static final String VOID  = "VOID";
-    public static final String WHILE  = "WHILE";
-    public static final String CTEFLOAT  = "CTEFLOAT";
-    public static final String CTEINT  = "CTEINT";
-    public static final String CTECADENA  = "CTECADENA";
-    public static final String ID = "ID";
-    public static final String IGUAL  = "IGUAL";
-    public static final String ASIGNLOGICO  = "ASIGNLOGICO";
-    public static final String COMA  = "COMA";
-    public static final String PUNTOCOMA  = "PUNTOCOMA";
-    public static final String PARENTESISA = "PARENTESISA";
-    public static final String PARENTESISC  = "PARENTESISC";
-    public static final String LLAVEA  = "LLAVEA";
-    public static final String LLAVEC  = "LLAVEC";
-    public static final String RESTA  = "RESTA";
-    public static final String AND  = "AND";
-    public static final String MAYOR  = "MAYOR";
+    //Hemos tenido en cuenta la posibilidad de usar una clase enum, pero hemos decidido hacerlo asi porque se integra mejor
+    // a nuestro codigo
+    public static final String BOOLEAN  = "boolean";
+    public static final String DO  = "do";
+    public static final String ECHO  = "echo";
+    public static final String REAL  = "float";
+    public static final String FUNCTION = "function";
+    public static final String INT = "int";
+    public static final String LET  = "let";
+    public static final String PROMPT  = "prompt";
+    public static final String RETURN  = "return";
+    public static final String STRING  = "string";
+    public static final String VOID  = "void";
+    public static final String WHILE  = "while";
+    public static final String CTEFLOAT  = "cteFloat";
+    public static final String CTEINT  = "cteInt";
+    public static final String CTECADENA  = "cteCadena";
+    public static final String ID = "id";
+    public static final String IGUAL  = "igual";
+    public static final String ASIGNLOGICO  = "asignLogico";
+    public static final String COMA  = "coma";
+    public static final String PUNTOCOMA  = "puntoComa";
+    public static final String PARENTESISA = "parentesisA";
+    public static final String PARENTESISC  = "parentesisC";
+    public static final String LLAVEA  = "llaveA";
+    public static final String LLAVEC  = "llaveC";
+    public static final String RESTA  = "resta";
+    public static final String AND  = "and";
+    public static final String MAYOR  = "mayor";
     public static final String EOF  = "EOF";
 
     public static String[] getPalabrasReservadas(){

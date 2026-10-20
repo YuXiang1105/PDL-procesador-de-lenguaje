@@ -148,7 +148,7 @@ public class A_lex {
 
                 case 2: //COMPROBAR PALABRA RESERVADA
                     if (palabraReservada(cadenaRes) != null) {//si es reservada
-                        return new Token(reservada, null, linea, columna);
+                        return new Token(palabraReservada(cadenaRes), null, linea, columna);
                     } else {//si no es reservada
                     return new Token(Lista_tokens.ID, cadenaRes, linea, columna);
                     }
