@@ -39,7 +39,7 @@ public String getAtributo() {
     String valor;
     if(atributo==null) {
         valor ="";
-    }else if (tipoToken.equals(Lista_tokens.CTECADENA)) {
+    }else if (tipoToken.equals(Lista_tokens.cteCadena)) {
         valor = "\"" + atributo.toString() + "\"";
     }else {
         valor = atributo.toString();
