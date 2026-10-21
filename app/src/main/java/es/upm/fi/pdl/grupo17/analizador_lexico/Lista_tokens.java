@@ -15,26 +15,26 @@ public class Lista_tokens {
     public static final String STRING  = "string";
     public static final String VOID  = "void";
     public static final String WHILE  = "while";
-    public static final String CTEFLOAT  = "cteFloat";
-    public static final String CTEINT  = "cteInt";
-    public static final String CTECADENA  = "cteCadena";
-    public static final String ID = "id";
-    public static final String IGUAL  = "igual";
-    public static final String ASIGNLOGICO  = "asignLogico";
-    public static final String COMA  = "coma";
-    public static final String PUNTOCOMA  = "puntoComa";
-    public static final String PARENTESISA = "parentesisA";
-    public static final String PARENTESISC  = "parentesisC";
-    public static final String LLAVEA  = "llaveA";
-    public static final String LLAVEC  = "llaveC";
-    public static final String RESTA  = "resta";
-    public static final String AND  = "and";
-    public static final String MAYOR  = "mayor";
+    public static final String cteFloat  = "cteFloat";
+    public static final String cteInt  = "cteInt";
+    public static final String cteCadena  = "cteCadena";
+    public static final String id = "id";
+    public static final String igual  = "igual";
+    public static final String asignLogico  = "asignLogico";
+    public static final String coma  = "coma";
+    public static final String puntoComa  = "puntoComa";
+    public static final String parentesisA = "parentesisA";
+    public static final String parentesisC  = "parentesisC";
+    public static final String llaveA  = "llaveA";
+    public static final String llaveC  = "llaveC";
+    public static final String resta  = "resta";
+    public static final String and  = "and";
+    public static final String mayor  = "mayor";
     public static final String EOF  = "EOF";
 
 
     public static String[] getPalabrasReservadas(){
-        String[] res = {BOOLEAN, DO, ECHO, REAL, FUNCTION, INT, LET, PROMPT, RETURN, STRING, VOID, WHILE};
+        String[] res = {boolean, do, echo, REAL, FUNCTION, INT, LET, PROMPT, RETURN, STRING, VOID, WHILE};
         return res;
     }
 }
