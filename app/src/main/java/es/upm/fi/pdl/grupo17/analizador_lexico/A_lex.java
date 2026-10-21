@@ -33,11 +33,16 @@ public class A_lex {
         String cadenaRes = ""; // mismo caso para la secuencia de caracteres a devolver
         int contadorMultiplicarDigito = 1;
         estado = 0;
+        private int lineaT; //guardo la posicion del token al principio, linea y columna
+        private int columnaT;
 
         while (estado <= LIMITE) {
 
             switch (estado) {
                 case 0:
+                    //la pos del caracter actual pq leer ya a avanzado la columna
+                    lineaT = linea;
+                    columnaT = columna - 1;
                     switch (car) {
                         case ' ':
                             car = leer();
@@ -129,8 +134,8 @@ public class A_lex {
                                 car = leer();
                                 estado = 3;
                             } else {
-                                System.err.println("ERROR EN EL CARACTER:" + (char) car + ", LINEA:" + linea
-                                        + ", COLUMNA: " + columna);
+                                System.err.println("ERROR EN EL CARACTER:" + (char) car + ", LINEA:" + lineaT
+                                        + ", COLUMNA: " + columnaT);
                                 return null;
                             }
                     } // FIn del switch dentro del swtich, pongo este comentario para no perderme
@@ -148,9 +153,9 @@ public class A_lex {
 
                 case 2: //COMPROBAR PALABRA RESERVADA
                     if (palabraReservada(cadenaRes) != null) {//si es reservada
-                        return new Token(palabraReservada(cadenaRes), null, linea, columna);
+                        return new Token(palabraReservada(cadenaRes), null, lineaT, columnaT);
                     } else {//si no es reservada
-                    return new Token(Lista_tokens.ID, cadenaRes, linea, columna);
+                    return new Token(Lista_tokens.ID, cadenaRes, lineaT, columnaT);
                     }
 
                 case 3:
@@ -176,7 +181,7 @@ public class A_lex {
                         estado = 5;
                     } else {
                         System.err.println("El Número real no tiene decimales después del punto en la linea y columna:"
-                                + linea + "," + columna);
+                                + lineaT + "," + columnaT);
                         return null;
                     }
                     break;
@@ -193,29 +198,29 @@ public class A_lex {
                     break;
 
                 case 6:
-                    if (digitoRes<=117549436) {
-                        return new Token(Lista_tokens.CTEFLOAT, digitoRes, linea, columna);
+                    if (digitoRes<=117549436.0) {
+                        return new Token(Lista_tokens.CTEFLOAT, digitoRes, lineaT, columnaT);
                     } else {
-                        System.err.println("El número real está fuera de rango en la linea y columna:" + linea + "," + columna); //Error 3
+                        System.err.println("El número real está fuera de rango en la linea y columna:" + lineaT + "," + columnaT); //Error 3
                         return null;
                     }
 
 
                 case 7:
                     if (digitoRes <= 32767) {
-                        return new Token(Lista_tokens.CTEINT, (int) digitoRes, linea, columna);
+                        return new Token(Lista_tokens.CTEINT, (int) digitoRes, lineaT, columnaT);
                     } else {
-                        System.err.println("El número entero está fuera de rango en la linea y columna:" + linea + "," + columna);//Error 2
+                        System.err.println("El número entero está fuera de rango en la linea y columna:" + lineaT + "," + columnaT);//Error 2
                         return null;
                     }
 
                 case 8:
                     while (car != '\'') {
                         if(car == -1){
-                            System.err.println("No se ha cerrado correctamente la cadena en la linea y columna:" + linea + "," + columna); //Error 10
+                            System.err.println("No se ha cerrado correctamente la cadena en la linea y columna:" + lineaT + "," + columnaT); //Error 10
                             return null;
                         }else if(car == '\n'){
-                        System.err.println("No se ha cerrado correctamente la cadena en la linea y columna:" + linea + "," + columna); //Error 10
+                        System.err.println("No se ha cerrado correctamente la cadena en la linea y columna:" + lineaT + "," + columnaT); //Error 10
                     return null;    
                         }
                         //G
@@ -228,7 +233,7 @@ public class A_lex {
 
                 case 9:
                     car = leer();
-                    return new Token(Lista_tokens.CTECADENA, cadenaRes, linea, columna);
+                    return new Token(Lista_tokens.CTECADENA, cadenaRes, lineaT, columnaT);
 
                 case 10:
                     if(car == '&'){
@@ -236,26 +241,26 @@ public class A_lex {
                         estado = 11;
                     }else{
                         //error
-                        System.err.println("Hay un único &, && incompleto en la linea y columna:" + linea + "," + columna);
+                        System.err.println("Hay un único &, && incompleto en la linea y columna:" + lineaT + "," + columnaT);
                         return null;
                     }
                     break;
 
                 case 11:
-                    return new Token(Lista_tokens.AND, null, linea, columna);
+                    return new Token(Lista_tokens.AND, null, lineaT, columnaT);
 
                 case 12:
                     if(car == '='){
                         car = leer();
                         estado = 13;
                     }else{
-                        System.err.println("|= incompleton en la linea y columna:" + linea + "," + columna);
+                        System.err.println("|= incompleton en la linea y columna:" + lineaT + "," + columnaT);
                         return null;
                     }
                     break;
 
                 case 13:
-                    return new Token(Lista_tokens.ASIGNLOGICO, null, linea, columna);
+                    return new Token(Lista_tokens.ASIGNLOGICO, null, lineaT, columnaT);
 
                 case 14:
                     if(car == '/'){
@@ -263,7 +268,7 @@ public class A_lex {
                         estado = 15;
                     }else{
                          System.err.println("Hay un único /, // incompleto (el lenguaje tiene la resta, no la división, como operador aritmético." +
-                            "El fallo está en la linea y columna:" + linea + "," + columna); //Error 7
+                            "El fallo está en la linea y columna:" + lineaT + "," + columnaT); //Error 7
                     return  null;
                         }
                     break;
@@ -279,38 +284,38 @@ public class A_lex {
                     }
                     break;
                 case 16:
-                    return new Token(Lista_tokens.IGUAL, null, linea, columna);
+                    return new Token(Lista_tokens.IGUAL, null, lineaT, columnaT);
 
                 case 17:
-                    return new Token(Lista_tokens.PARENTESISA, null, linea, columna);
+                    return new Token(Lista_tokens.PARENTESISA, null, lineaT, columnaT);
 
                 case 18:
-                    return new Token(Lista_tokens.PARENTESISC, null, linea, columna);
+                    return new Token(Lista_tokens.PARENTESISC, null, lineaT, columnaT);
 
                 case 19:
-                    return new Token(Lista_tokens.LLAVEA, null, linea, columna);
+                    return new Token(Lista_tokens.LLAVEA, null, lineaT, columnaT);
 
                 case 20:
-                    return new Token(Lista_tokens.LLAVEC, null, linea, columna);
+                    return new Token(Lista_tokens.LLAVEC, null, lineaT, columnaT);
 
                 case 21:
 
-                    return new Token(Lista_tokens.RESTA, null, linea, columna);
+                    return new Token(Lista_tokens.RESTA, null, lineaT, columnaT);
 
                 case 22:
-                    return new Token(Lista_tokens.MAYOR, null, linea, columna);
+                    return new Token(Lista_tokens.MAYOR, null, lineaT, columnaT);
 
                 case 23:
-                    return new Token(Lista_tokens.COMA, null, linea, columna);
+                    return new Token(Lista_tokens.COMA, null, lineaT, columnaT);
 
                 case 24:
-                    return new Token(Lista_tokens.PUNTOCOMA, null, linea, columna); // G13
+                    return new Token(Lista_tokens.PUNTOCOMA, null, lineaT, columnaT); // G13
 
                 case 25:
-                    return new Token(Lista_tokens.EOF, null, linea, columna);
+                    return new Token(Lista_tokens.EOF, null, lineaT, columnaT);
                 default:// G16
                     System.err.println(
-                            "ERROR EN EL CARACTER:" + (char) car + ", LINEA:" + linea + ", COLUMNA: " + columna);
+                            "ERROR EN EL CARACTER:" + (char) car + ", LINEA:" + lineaT + ", COLUMNA: " + columnaT);
                     return null; // salimos de la funcion, esto es provisional (o no, veremos dependiendo del
                                  // a.semantico
 
@@ -340,12 +345,12 @@ public class A_lex {
         int res = archivo.charAt(contadorTexto);
         if (res == '\n') {
             contadorTexto++;
-            columna = 1;
-            linea++;
+            columnaT = 1;
+            lineaT++;
             return res;
         } else {
             contadorTexto++;
-            columna++;
+            columnaT++;
             return res;
         }
     }
