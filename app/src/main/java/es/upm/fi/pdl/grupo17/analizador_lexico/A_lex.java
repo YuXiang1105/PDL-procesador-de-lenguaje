@@ -1,5 +1,7 @@
 package es.upm.fi.pdl.grupo17.analizador_lexico;
 
+import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
+
 public class A_lex {
     private int estado;
     private final int LIMITE = 25;
@@ -8,6 +10,11 @@ public class A_lex {
     private int contadorTexto;
     private int car;
     private String archivo;
+
+    //para ver si meto en global o local miro primero, si ha aparecido function, meto el siguiente id en la tabla global
+    //el resto la logica no se puede hacer aun
+    boolean haAparecidoFunction = false;
+    boolean estoyEnFuncion = false;
 
     // HE DECIDIDO QUE LAS ACCIONES G1,G2,...,GK NO VAN A SER FUNCIONES, TODAS ESAS
     // SE VAN A COMENTAR PARA ACLARAR
@@ -35,6 +42,7 @@ public class A_lex {
         estado = 0;
         int lineaT = 1; //guardo la posicion del token al principio, linea
         int columnaT = 1; // y columna
+
 
         while (estado <= LIMITE) {
 
@@ -165,7 +173,17 @@ public class A_lex {
                     if (palabraReservada(cadenaRes) != null) {//si es reservada
                         return new Token(palabraReservada(cadenaRes), null, lineaT, columnaT);
                     } else {//si no es reservada
-                    return new Token(Lista_tokens.id, cadenaRes, lineaT, columnaT);
+                    int auxID = TSMain.buscar(cadenaRes);
+
+
+                    //TODO NO SE COMPRUEBAN DONDE ESTAN LOS ID DE LA TSLOCAL NO SABEMOS COMO SIN EL SEMANTICO (eso creo)
+
+                        if (auxID == 0) {
+                            int resIDTOKEN = TSMain.insertarGlobal(cadenaRes);
+                            return new Token(Lista_tokens.id, resIDTOKEN, lineaT, columnaT);
+                        } else {
+                            return new Token(Lista_tokens.id, auxID, lineaT, columnaT);
+                        }
                     }
 
                 case 3:

@@ -10,10 +10,9 @@ import es.upm.fi.pdl.grupo17.tabla_simbolos.tslib.TS_Gestor;
 public class TSMain {
     //EL RESTO DE FUNCIONES, CREAR TABLA LOCAL, BORRAR TABLAS, ETC SE HARAN FUERA DE AQUI
     public static final TS_Gestor gestor = new TS_Gestor("tabla_simbolos.txt");
-
+    private static boolean localAbierta = false; //la clase estatica lo declara inicialmente falso, pero para aclarar
     // He encontrado esto y se ejecuta la primera vez que se llama a uno de los metodos
     static{
-
         //Crear los atributos de la TS
         gestor.createAtributo("Despl",TS_Gestor.DescripcionAtributo.DIR,TS_Gestor.TipoDatoAtributo.ENTERO);
         gestor.createAtributo("NumParam",TS_Gestor.DescripcionAtributo.NUM_PARAM, TS_Gestor.TipoDatoAtributo.ENTERO);
@@ -33,40 +32,59 @@ public class TSMain {
 
     }
 
-    /*
-    Lexema, tipo y deplazamiento son obligatorios, el resto no
-    Si no se quiere poner un atributo, poner como null
-     */
 
-    // SE APLICA PARA AMBAS FUNCIONES, hacen lo mismo, uno para una tabla local y la otra para
-    public static void rellenarLexemaTSGlobal(String lexema, String tipo, Integer desplazamiento, 
-    Integer numParam, String[] tipoParam, String tipoDev, String etiq) {
-        int pos = gestor.addEntradaTSGlobal(lexema);
-        rellenarAtributos(pos, tipo, desplazamiento, numParam, tipoParam, tipoDev, etiq);
-    }
-
-    public static void rellenarLexemaTSLocal(String lexema, String tipo, Integer desplazamiento, 
-    Integer numParam, String[] tipoParam, String tipoDev, String etiq) {
-        int pos = gestor.addEntradaTSLocal(lexema);
-        rellenarAtributos(pos, tipo, desplazamiento, numParam, tipoParam, tipoDev, etiq);
-        
-    }
+    // Devuelven la posicion si exsite, 0 si no existe la tabla o si no existe
+    public static int buscar(String lexema) { return gestor.getEntradaTS(lexema); }
+    public static int buscarLocal(String lexema) { return gestor.getEntradaTSLocal(lexema); }
     
-    //funcion auxiliar para evitar codigo duplicdo
-    private static void rellenarAtributos(int pos, String tipo, Integer desplazamiento, 
-    Integer numParam, String[] tipoParam, String tipoDev, String etiq){
+    //Dan 0 si ya existe en la tabla o no existe la tabla, sino devuelven la posicion en la que acaban
+    public static int insertarGlobal(String lexema) { return gestor.addEntradaTSGlobal(lexema); }
+    public static int insertarLocal(String lexema) { return gestor.addEntradaTSLocal(lexema); }
 
-        gestor.setTipo(pos,  tipo);
-       //TODO LINEA COMPORBADORA, BORRAR EN VERSION FINAL, ESTO SE IMPRIME SI DESPL ES NULL O LA TABLA NO EXISTE
-        if (pos == 0 || desplazamiento == null){
-            System.out.println("LA TABLA NO EXISTE O EL DESPLAZAMIENTO ES NULL");
+    /*
+    Solo hay que crear uno para tanto la local como la global, si esta en la local es negativo, y si es de la global,
+    es positivo, por lo que solo hay que crear 1 funcion
+     */
+    public static boolean rellenarAtributos(int pos, String tipo, Integer despl,
+    Integer numParam, String[] tipoParam, String tipoDev, String etiq){
+        if (pos == 0) {
+            return false;
         }
-        gestor.setValorAtributoEnt(pos, "Despl", desplazamiento);
-        if(numParam != null)gestor.setValorAtributoEnt(pos, "NumParam", numParam);
-        if(tipoParam != null)gestor.setValorAtributoLista(pos, "TipoParam", tipoParam);
-        if(tipoDev != null)gestor.setValorAtributoCad(pos, "TipoDev", tipoDev);
-        if(etiq != null)gestor.setValorAtributoCad(pos, "Etiq", etiq);
+        if (despl != null) gestor.setValorAtributoEnt(pos, "Despl", despl);
+        if (numParam != null) gestor.setValorAtributoEnt(pos, "NumParam", numParam);
+        if (tipoParam != null) gestor.setValorAtributoLista(pos, "TipoParam", tipoParam);
+        if (tipoDev != null) gestor.setValorAtributoCad(pos, "TipoDev", tipoDev);
+        if (etiq != null) gestor.setValorAtributoCad(pos, "Etiq", etiq);
+        return true;
     }
 
-    //No hay setters, las filas una vez creadas son fijas(segun la documentacion de tslib)
+
+
+    //FUNCIONES RESPECTO A TABLA LOCAL.
+    //Si ya existe no hace nada
+    public static void abrirLocal() {
+        if (!localAbierta) {
+            gestor.createTSLocal();
+            localAbierta = true;
+        }
+    }
+
+    //Solo se cierra si existe, si no existe no hace nada, escribe la tabla local en el txt de TS de salida
+    public static void cerrarLocal() {
+        if (localAbierta) {
+            gestor.write(TS_Gestor.Tabla.LOCAL);
+            gestor.destroy(TS_Gestor.Tabla.LOCAL);
+            localAbierta = false;
+        }
+    }
+
+    //NOTA, SE DEBE USAR cerrarLocal() ANTES DE USAR ESTE SI EXISTE LA TABLA,
+    //Escribe en el archivo de output de TS y cierra las tablas, solo se debe usar 1 vez
+    public static void cerrarYEscribirEnOutput() {
+    cerrarLocal();                              // no hace nada si no hay local
+    gestor.write(TS_Gestor.Tabla.GLOBAL);
+    gestor.destroy(TS_Gestor.Tabla.GLOBAL);
+    gestor.destroy(TS_Gestor.Tabla.PALRES);
+}
+
 }

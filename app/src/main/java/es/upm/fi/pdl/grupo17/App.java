@@ -1,14 +1,15 @@
 package es.upm.fi.pdl.grupo17;  
 import java.io.IOException;
 import java.io.FileOutputStream;
-import es.upm.fi.pdl.grupo17.tabla_simbolos.tslib.TS_Gestor;
-import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 import es.upm.fi.pdl.grupo17.analizador_lexico.*;
+import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
+
 public class App {
 
         //LEER IMPORTANTE
 
-        /*NOTA 1 Tomar nota al progrmaar, lo he declarado asi para que se pueda acceder directamente desde cualquier parte
+        /*NOTA 1 Tomar nota al progrmaar, la tabla de simbolos esta declarada 
+        como clase estatic en TSMain para que se pueda acceder directamente desde cualquier parte
         y no crear otra instancia o modificarla accidentalmente, ya que segun la teoria, la propia tabla de simbolos
         es un recurso accessible desde tanto el a.lex, el a.sem y el a.sint.
         */
@@ -18,7 +19,8 @@ public class App {
         se puede seguir usando el propio gestor, pero se ha creado este para una mejor lectura de codigo 
         y como dije antes, codigo duplicado
          */
-        static final TS_Gestor gestor_TS = new TS_Gestor("tabla_simbolos.txt");
+        
+        //El resto de informacion esta en TSMain
     
     public static void main(String[] args) {
 
@@ -33,7 +35,6 @@ public class App {
         Es decir, pone el archivo vacio si ya existe el viejo
         */
         FileOutputStream tokens = new FileOutputStream("tokens.txt");
-        FileOutputStream simbolos = new FileOutputStream("simbolos.txt");
         FileOutputStream parse = new FileOutputStream("parse.txt");
         FileOutputStream errores = new FileOutputStream("errores.txt");
 
@@ -42,7 +43,11 @@ public class App {
 
         Token tokenRes = analizadorLexico.sacarToken();
 
-    while (tokenRes != null) {
+
+
+
+    //este while saca 1 token por iteracion, la logica esta en analizadorLexico.sacarToken();
+    while (tokenRes != null) { 
         //por la documentacion, se escriben bytes, pasamos a bytes
         tokens.write(tokenRes.toString().getBytes());
         //escribimos el EOF y despues salimos del while
@@ -52,8 +57,10 @@ public class App {
         tokenRes = analizadorLexico.sacarToken();
     }
 
+        //escribimor en el output final y cerramos las tablas
+        TSMain.cerrarYEscribirEnOutput();
+
         tokens.close();
-        simbolos.close();
         parse.close();
         errores.close();
     } catch (IOException e) {
