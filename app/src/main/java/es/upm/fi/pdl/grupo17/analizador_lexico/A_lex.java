@@ -344,7 +344,7 @@ public class A_lex {
     //Método para ver si la palabra que tengo es reservada, case 2
     private String palabraReservada(String lexema) {
         for (String palabra : Lista_tokens.getPalabrasReservadas()) {
-            if (palabra.toLowerCase().equals(lexema)) { //do es reservada pero DO o Do no
+            if (palabra.equals(lexema)) { //do es reservada pero DO o Do no
                 return palabra;
             }
         }
