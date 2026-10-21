@@ -34,7 +34,7 @@ public class Lista_tokens {
 
 
     public static String[] getPalabrasReservadas(){
-        String[] res = {boolean, do, echo, REAL, FUNCTION, INT, LET, PROMPT, RETURN, STRING, VOID, WHILE};
+        String[] res = {BOOLEAN, DO, ECHO, REAL, FUNCTION, INT, LET, PROMPT, RETURN, STRING, VOID, WHILE};
         return res;
     }
 }
