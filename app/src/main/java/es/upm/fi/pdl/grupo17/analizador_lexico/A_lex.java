@@ -124,6 +124,16 @@ public class A_lex {
                             estado = 0;
                             break;
 
+                        case '\t':
+                            car = leer();
+                            estado = 0;
+                            break;
+
+                        case '\r':
+                            car = leer();
+                            estado = 0;
+                            break;
+
                         default:
                             if (Character.isLetter(car) || car == '_') {
                                 cadenaRes = cadenaRes + (char) car;
@@ -155,7 +165,7 @@ public class A_lex {
                     if (palabraReservada(cadenaRes) != null) {//si es reservada
                         return new Token(palabraReservada(cadenaRes), null, lineaT, columnaT);
                     } else {//si no es reservada
-                    return new Token(Lista_tokens.ID, cadenaRes, lineaT, columnaT);
+                    return new Token(Lista_tokens.id, cadenaRes, lineaT, columnaT);
                     }
 
                 case 3:
@@ -199,7 +209,7 @@ public class A_lex {
 
                 case 6:
                     if (digitoRes<=117549436.0) {
-                        return new Token(Lista_tokens.CTEFLOAT, digitoRes, lineaT, columnaT);
+                        return new Token(Lista_tokens.cteFloat, digitoRes, lineaT, columnaT);
                     } else {
                         System.err.println("El número real está fuera de rango en la linea y columna:" + lineaT + "," + columnaT); //Error 3
                         return null;
@@ -208,7 +218,7 @@ public class A_lex {
 
                 case 7:
                     if (digitoRes <= 32767) {
-                        return new Token(Lista_tokens.CTEINT, (int) digitoRes, lineaT, columnaT);
+                        return new Token(Lista_tokens.cteInt, (int) digitoRes, lineaT, columnaT);
                     } else {
                         System.err.println("El número entero está fuera de rango en la linea y columna:" + lineaT + "," + columnaT);//Error 2
                         return null;
@@ -232,8 +242,14 @@ public class A_lex {
                     break;
 
                 case 9:
-                    car = leer();
-                    return new Token(Lista_tokens.CTECADENA, cadenaRes, lineaT, columnaT);
+                    car = leer(); //
+                    if(cadenaRes.lenght()<64){ //máximo 64 caracteres
+                    System.err.println("La cadena supera los 64 carácteres en la linea y la columna" + lineaT + "," + columnaT); //Er
+                    return null;
+                    }
+                    else{
+                    return new Token(Lista_tokens.cteCadena, cadenaRes, lineaT, columnaT);   
+                    }
 
                 case 10:
                     if(car == '&'){
@@ -247,7 +263,7 @@ public class A_lex {
                     break;
 
                 case 11:
-                    return new Token(Lista_tokens.AND, null, lineaT, columnaT);
+                    return new Token(Lista_tokens.and, null, lineaT, columnaT);
 
                 case 12:
                     if(car == '='){
@@ -260,7 +276,7 @@ public class A_lex {
                     break;
 
                 case 13:
-                    return new Token(Lista_tokens.ASIGNLOGICO, null, lineaT, columnaT);
+                    return new Token(Lista_tokens.asignLogico, null, lineaT, columnaT);
 
                 case 14:
                     if(car == '/'){
@@ -284,32 +300,32 @@ public class A_lex {
                     }
                     break;
                 case 16:
-                    return new Token(Lista_tokens.IGUAL, null, lineaT, columnaT);
+                    return new Token(Lista_tokens.igual, null, lineaT, columnaT);
 
                 case 17:
-                    return new Token(Lista_tokens.PARENTESISA, null, lineaT, columnaT);
+                    return new Token(Lista_tokens.parentesisA, null, lineaT, columnaT);
 
                 case 18:
-                    return new Token(Lista_tokens.PARENTESISC, null, lineaT, columnaT);
+                    return new Token(Lista_tokens.parentesisC, null, lineaT, columnaT);
 
                 case 19:
-                    return new Token(Lista_tokens.LLAVEA, null, lineaT, columnaT);
+                    return new Token(Lista_tokens.llaveA, null, lineaT, columnaT);
 
                 case 20:
-                    return new Token(Lista_tokens.LLAVEC, null, lineaT, columnaT);
+                    return new Token(Lista_tokens.llaveC, null, lineaT, columnaT);
 
                 case 21:
 
-                    return new Token(Lista_tokens.RESTA, null, lineaT, columnaT);
+                    return new Token(Lista_tokens.resta, null, lineaT, columnaT);
 
                 case 22:
-                    return new Token(Lista_tokens.MAYOR, null, lineaT, columnaT);
+                    return new Token(Lista_tokens.mayor, null, lineaT, columnaT);
 
                 case 23:
-                    return new Token(Lista_tokens.COMA, null, lineaT, columnaT);
+                    return new Token(Lista_tokens.coma, null, lineaT, columnaT);
 
                 case 24:
-                    return new Token(Lista_tokens.PUNTOCOMA, null, lineaT, columnaT); // G13
+                    return new Token(Lista_tokens.puntoComa, null, lineaT, columnaT); // G13
 
                 case 25:
                     return new Token(Lista_tokens.EOF, null, lineaT, columnaT);
