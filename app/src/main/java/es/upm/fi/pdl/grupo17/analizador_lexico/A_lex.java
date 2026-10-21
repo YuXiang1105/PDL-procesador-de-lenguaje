@@ -33,8 +33,8 @@ public class A_lex {
         String cadenaRes = ""; // mismo caso para la secuencia de caracteres a devolver
         int contadorMultiplicarDigito = 1;
         estado = 0;
-        int lineaT; //guardo la posicion del token al principio, linea y columna
-        int columnaT;
+        int lineaT = 1; //guardo la posicion del token al principio, linea
+        int columnaT = 1; // y columna
 
         while (estado <= LIMITE) {
 
@@ -243,7 +243,7 @@ public class A_lex {
 
                 case 9:
                     car = leer(); //
-                    if(lenght()>64){ //máximo 64 caracteres
+                    if(cadenaRes.length()>64){ //máximo 64 caracteres
                     System.err.println("La cadena supera los 64 carácteres en la linea y la columna" + lineaT + "," + columnaT); //Er
                     return null;
                     }
@@ -263,7 +263,7 @@ public class A_lex {
                     break;
 
                 case 11:
-                    return new Token(Lista_tokens.and, null, linea, columna);
+                    return new Token(Lista_tokens.and, null, lineaT, columnaT);
 
                 case 12:
                     if(car == '='){
@@ -361,12 +361,12 @@ public class A_lex {
         int res = archivo.charAt(contadorTexto);
         if (res == '\n') {
             contadorTexto++;
-            columnaT = 1;
-            lineaT++;
+            columna = 1;
+            linea++;
             return res;
         } else {
             contadorTexto++;
-            columnaT++;
+            columna++;
             return res;
         }
     }
