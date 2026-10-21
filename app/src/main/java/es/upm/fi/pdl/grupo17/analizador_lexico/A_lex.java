@@ -176,7 +176,10 @@ public class A_lex {
                     int auxID = TSMain.buscar(cadenaRes);
 
 
-                    //TODO NO SE COMPRUEBAN DONDE ESTAN LOS ID DE LA TSLOCAL NO SABEMOS COMO SIN EL SEMANTICO (eso creo)
+                    //TODO NO SE COMPRUEBAN DONDE ESTAN LOS ID DE LA TSLOCAL, NO SABEMOS COMO SIN EL SEMANTICO (eso creo)
+                    //LA TABLA DE SIMBOLOS ES PROVISIONAL, ESTO TAMBIEN ES PROVIISONAL, SOLO PARA QUE EN LA PRUEBA DE 
+                    //A.LEX DE DRACO VAYA, COMO DIJE, NO SABEMOS QUE PONER EN LA LOCAL PORQUE NO SABEMOS DONDE EMPIEZA
+                    //NI ACABA LA FUNCION, ASI QUE COMO DIJE, SOLO PONGO ESTO PARA QUE ME ESCUPA UN OUTPUT EL CODIGO
 
                         if (auxID == 0) {
                             int resIDTOKEN = TSMain.insertarGlobal(cadenaRes);
