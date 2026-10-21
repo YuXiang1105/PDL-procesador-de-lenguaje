@@ -144,8 +144,8 @@ public class A_lex {
                                 car = leer();
                                 estado = 3;
                             } else {
-                                System.err.println("ERROR EN EL CARACTER:" + (char) car + ", LINEA:" + lineaT
-                                        + ", COLUMNA: " + columnaT);
+                                System.err.println("ERROR EN EL CARACTER:" + (char) car + ", LINEA:" + lineaT + ", COLUMNA: " + columnaT);
+                                car = leer(); //saltamos el caracter erróneo
                                 return null;
                             }
                     } // FIn del switch dentro del swtich, pongo este comentario para no perderme
