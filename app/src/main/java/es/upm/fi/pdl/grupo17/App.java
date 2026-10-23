@@ -27,7 +27,6 @@ public class App {
         //Se lee el archivo de entrada 
         try {
             String archivo = IO.leerArchivo(args[0]);
-            System.out.println("EL INPUT ES:" + archivo); //TODO quitar luego, es para debuggear
 
 
         /*Se crean los archivos de salida
