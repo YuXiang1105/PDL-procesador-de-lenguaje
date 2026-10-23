@@ -15,6 +15,7 @@ public class Lista_tokens {
     public static final String STRING  = "string";
     public static final String VOID  = "void";
     public static final String WHILE  = "while";
+    public static final String IF = "if";
     public static final String cteFloat  = "cteFloat";
     public static final String cteInt  = "cteInt";
     public static final String cteCadena  = "cteCadena";
@@ -34,7 +35,7 @@ public class Lista_tokens {
 
 
     public static String[] getPalabrasReservadas(){
-        String[] res = {BOOLEAN, DO, ECHO, REAL, FUNCTION, INT, LET, PROMPT, RETURN, STRING, VOID, WHILE};
+        String[] res = {BOOLEAN, DO, ECHO, REAL, FUNCTION, INT, LET, PROMPT, RETURN, STRING, VOID, WHILE, IF};
         return res;
     }
 }
