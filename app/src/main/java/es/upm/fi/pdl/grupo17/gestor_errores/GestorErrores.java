@@ -1,4 +1,5 @@
-package es.upm.fi.pdl.grupo17.analizador_lexico;
+package es.upm.fi.pdl.grupo17.gestor_errores;
+
 public class GestorErrores {
 
     private static int numErroresLexicos = 0;
