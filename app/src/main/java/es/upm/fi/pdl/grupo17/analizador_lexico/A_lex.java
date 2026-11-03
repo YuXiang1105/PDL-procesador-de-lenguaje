@@ -1,5 +1,5 @@
 package es.upm.fi.pdl.grupo17.analizador_lexico;
-
+import es.upm.fi.pdl.grupo17.gestor_errores.GestorErrores;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 
 public class A_lex {
@@ -152,7 +152,7 @@ public class A_lex {
                                 car = leer();
                                 estado = 3;
                             } else {
-                                System.err.println("ERROR EN EL CARACTER:" + (char) car + ", LINEA:" + lineaT + ", COLUMNA: " + columnaT);
+                                GestorErrores.errores_lexico(9, lineaT, columnaT, car); //Error 9
                                 car = leer(); //saltamos el caracter erróneo
                                 return null;
                             }
@@ -211,8 +211,7 @@ public class A_lex {
                         car = leer();
                         estado = 5;
                     } else {
-                        System.err.println("El Número real no tiene decimales después del punto en la linea y columna:"
-                                + lineaT + "," + columnaT);
+                        GestorErrores.errores_lexico(1, lineaT, columnaT); //Error 1
                         return null;
                     }
                     break;
@@ -232,7 +231,7 @@ public class A_lex {
                     if (digitoRes<=117549436.0) {
                         return new Token(Lista_tokens.cteFloat, digitoRes, lineaT, columnaT);
                     } else {
-                        System.err.println("El número real está fuera de rango en la linea y columna:" + lineaT + "," + columnaT); //Error 3
+                        GestorErrores.errores_lexico(3, lineaT, columnaT);//Error 3
                         return null;
                     }
 
@@ -241,17 +240,17 @@ public class A_lex {
                     if (digitoRes <= 32767) {
                         return new Token(Lista_tokens.cteInt, (int) digitoRes, lineaT, columnaT);
                     } else {
-                        System.err.println("El número entero está fuera de rango en la linea y columna:" + lineaT + "," + columnaT);//Error 2
+                        GestorErrores.errores_lexico(2, lineaT, columnaT);//Error 2
                         return null;
                     }
 
                 case 8:
                     while (car != '\'') {
                         if(car == -1){
-                            System.err.println("No se ha cerrado correctamente la cadena en la linea y columna:" + lineaT + "," + columnaT); //Error 10
+                            GestorErrores.errores_lexico(4, lineaT, columnaT);//Error 4
                             return null;
                         }else if(car == '\n'){
-                        System.err.println("No se ha cerrado correctamente la cadena en la linea y columna:" + lineaT + "," + columnaT); //Error 10
+                            GestorErrores.errores_lexico(4, lineaT, columnaT); //Error 4
                     return null;    
                         }
                         //G
@@ -265,7 +264,7 @@ public class A_lex {
                 case 9:
                     car = leer(); //
                     if(cadenaRes.length()>64){ //máximo 64 caracteres
-                    System.err.println("La cadena supera los 64 carácteres en la linea y la columna" + lineaT + "," + columnaT); //Er
+                    GestorErrores.errores_lexico(10, lineaT, columnaT); //Error 10
                     return null;
                     }
                     else{
@@ -277,8 +276,7 @@ public class A_lex {
                         car = leer();
                         estado = 11;
                     }else{
-                        //error
-                        System.err.println("Hay un único &, && incompleto en la linea y columna:" + lineaT + "," + columnaT);
+                        GestorErrores.errores_lexico(5, lineaT, columnaT);  //Error 5
                         return null;
                     }
                     break;
@@ -291,7 +289,7 @@ public class A_lex {
                         car = leer();
                         estado = 13;
                     }else{
-                        System.err.println("|= incompleton en la linea y columna:" + lineaT + "," + columnaT);
+                        GestorErrores.errores_lexico(6, lineaT, columnaT); //Error 6
                         return null;
                     }
                     break;
@@ -304,8 +302,7 @@ public class A_lex {
                         car = leer();
                         estado = 15;
                     }else{
-                         System.err.println("Hay un único /, // incompleto (el lenguaje tiene la resta, no la división, como operador aritmético." +
-                            "El fallo está en la linea y columna:" + lineaT + "," + columnaT); //Error 7
+                         GestorErrores.errores_lexico(7, lineaT, columnaT); //Error 7
                     return  null;
                         }
                     break;
@@ -317,6 +314,7 @@ public class A_lex {
                         car=leer();
                         estado=0;
                     } else {
+                        GestorErrores.errores_lexico(8, lineaT, columnaT);//Error 8
                         estado=25;
                     }
                     break;
