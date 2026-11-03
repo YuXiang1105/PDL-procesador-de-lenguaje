@@ -50,6 +50,7 @@ public class TSMain {
         if (pos == 0) {
             return false;
         }
+        if (tipo != null) gestor.setValorAtributoCad(pos, "Tipo", tipo);
         if (despl != null) gestor.setValorAtributoEnt(pos, "Despl", despl);
         if (numParam != null) gestor.setValorAtributoEnt(pos, "NumParam", numParam);
         if (tipoParam != null) gestor.setValorAtributoLista(pos, "TipoParam", tipoParam);
