@@ -17,8 +17,7 @@ public class GestorErrores {
             case 7:  mensaje = "Comentario de línea incompleto. Se encontró un único '/'. Los comentarios empiezan con '//'."; break;
             case 8:  mensaje = "Fin de fichero inesperado. El fichero terminó antes del salto de línea que cierra el comentario de línea."; break;
             case 9:  mensaje = "Carácter no reconocido" + (car >= 0 ? " ('" + (char) car + "')" : "") + " No pertenece al alfabeto del lenguaje y no puede formar ningún token."; break;
-            
-            case 11: mensaje = "La cadena supera los 64 caracteres"; break;
+            case 10: mensaje = "Cadena demasiado larga. Una cadena puede tener como máximo 64 caracteres"; break;
             default: mensaje = "Error léxico desconocido (código " + codigo + ")";
         }
         numErroresLexicos++;
