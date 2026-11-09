@@ -1,9 +1,10 @@
-package es.upm.fi.pdl.grupo17.analizador_sintactico;
+package es.upm.fi.pdl.grupo17.analizador_sintactico.first_follow;
 
 import java.util.Set;
 import es.upm.fi.pdl.grupo17.analizador_lexico.Lista_tokens;
 
 //Clase para los follows necesarios para la gramatica
+//Sobre todo si hay algo estilo NO_TERMINAL->lambda, que usa unicamente el follow
 public class Follows {
 
     public static final Set<String> SENTSIMPLE_FOLLOW() {

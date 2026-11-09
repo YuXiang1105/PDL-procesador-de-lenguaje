@@ -1,4 +1,4 @@
-package es.upm.fi.pdl.grupo17.analizador_sintactico;
+package es.upm.fi.pdl.grupo17.analizador_sintactico.first_follow;
 
 import java.util.Set;
 import es.upm.fi.pdl.grupo17.analizador_lexico.Lista_tokens;
