@@ -32,6 +32,9 @@ public class A_sint {
     public boolean analizar() throws IOException, NullTokenException {
         sigToken = analizadorLexico.sacarToken();
         try {
+            if(sigToken == null){
+                throw new NullTokenException();
+            }
             s();
             if (!sigToken.getTipoToken().equals(Lista_tokens.EOF)) {
                 return false; // TODO, se debe lanzar un error
@@ -84,6 +87,7 @@ public class A_sint {
         } else if (First_Follow.DECLARACIONFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
             escribir(5);
             declaracion();
+            s();
         } else {
             // TODO, lanzar error sintactico, el token actual no es el esperado
         }
@@ -136,20 +140,23 @@ public class A_sint {
     }
 
     public void sentSimpleID() throws IOException, NullTokenException{
-        if(First_Follow.EXPRFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
+        if(sigToken.getTipoToken().equals(Lista_tokens.igual)) {
             escribir(10);
+            equiparar(Lista_tokens.igual);
             expr();
+            equiparar(Lista_tokens.puntoComa);
         } else if (sigToken.getTipoToken().equals(Lista_tokens.parentesisA)) {
             escribir(11);
             equiparar(Lista_tokens.parentesisA);
             atribLlamadaFuncion();
             equiparar(Lista_tokens.parentesisC);
+            equiparar(Lista_tokens.puntoComa);
         } else {
             // TODO, lanzar error sintactico, el token actual no es el esperado
         }
     }
 
-    public void sentSimple_() throws IOException {
+    public void sentSimple_() throws IOException, NullTokenException{
         if (First_Follow.EXPRFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
             escribir(12);
             expr();
@@ -160,25 +167,29 @@ public class A_sint {
         }
     }
 
-    public void atribLlamadaFuncion() throws IOException{
+    public void atribLlamadaFuncion() throws IOException, NullTokenException{
                 if (First_Follow.EXPRFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
             escribir(14);
             expr();
             restoAtribLlamadaFuncion();
-        }else if(Follows.SENTSIMPLE_FOLLOW().contains(sigToken.getTipoToken())){
+        }else if(Follows.ATRIBLLAMADAFUNCIONFOLLOW().contains(sigToken.getTipoToken())){
             escribir(15);
         }else{
 //TODO IGUAL, ERROR
         }
     }
 
-    public void restoAtribLlamadaFuncion() throws IOException{
+    public void restoAtribLlamadaFuncion() throws IOException, NullTokenException{
         if(sigToken.getTipoToken().equals(Lista_tokens.coma)){
             escribir(16);
+            equiparar(Lista_tokens.coma);
             expr();
             restoAtribLlamadaFuncion();
         }else if(Follows.RESTOATRIBLLAMADAFUNCIONFOLLOW().contains(sigToken.getTipoToken())){
             escribir(17);
+        }else{
+
+            //TODO
         }
     }
 
