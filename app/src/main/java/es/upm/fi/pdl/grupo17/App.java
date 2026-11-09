@@ -1,7 +1,7 @@
 package es.upm.fi.pdl.grupo17;  
-import java.io.IOException;
 import java.io.FileOutputStream;
 import es.upm.fi.pdl.grupo17.analizador_lexico.*;
+import es.upm.fi.pdl.grupo17.analizador_sintactico.A_sint;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 
 public class App {
@@ -36,25 +36,15 @@ public class App {
         FileOutputStream tokens = new FileOutputStream("tokens.txt");
         FileOutputStream parse = new FileOutputStream("parse.txt");
         FileOutputStream errores = new FileOutputStream("errores.txt");
+        
+        String tipoParse = "Descendente";
+        parse.write(tipoParse.getBytes()); //escribimos el tipo de a_sintactico 
 
-        A_lex analizadorLexico = new A_lex();
+        A_lex analizadorLexico = new A_lex(tokens);
         analizadorLexico.iniciarALEX(archivo);
 
-        Token tokenRes = analizadorLexico.sacarToken();
-
-
-
-
-    //este while saca 1 token por iteracion, la logica esta en analizadorLexico.sacarToken();
-    while (tokenRes != null) { 
-        //por la documentacion, se escriben bytes, pasamos a bytes
-        tokens.write(tokenRes.toString().getBytes());
-        //escribimos el EOF y despues salimos del while
-        if (tokenRes.getTipoToken().equals(Lista_tokens.EOF)) {
-            break;
-        }
-        tokenRes = analizadorLexico.sacarToken();
-    }
+        A_sint analizadorSintactico = new A_sint(parse,analizadorLexico);
+        analizadorSintactico.analizar();
 
         //escribimor en el output final y cerramos las tablas
         TSMain.cerrarYEscribirEnOutput();
@@ -62,7 +52,7 @@ public class App {
         tokens.close();
         parse.close();
         errores.close();
-    } catch (IOException e) {
+    } catch (Exception e) {
             System.out.println("Error IO"+e.getMessage());
         }
     }

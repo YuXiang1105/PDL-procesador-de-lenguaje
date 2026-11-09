@@ -1,8 +1,12 @@
 package es.upm.fi.pdl.grupo17.analizador_lexico;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
 import es.upm.fi.pdl.grupo17.gestor_errores.GestorErrores;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 
 public class A_lex {
+    FileOutputStream tokens;
     private int estado;
     private final int LIMITE = 25;
     private int linea;
@@ -20,10 +24,10 @@ public class A_lex {
     // SE VAN A COMENTAR PARA ACLARAR
 
     //NO HAN DADO LA GESTION DE ERRORES AUN, CAMBIAR LOS PRINTS LUEGO
-    public A_lex() {
-// vacio ya que vamos a limpiar el analizador lexico cada vez que entra un texto (no tengo muy seguro 
-//como funciona un ejecutable asi, por lo que limpiare a cada texto nuevo)
+    public A_lex(FileOutputStream tokens) {
+        this.tokens = tokens; //para escribir en el archivo de salida
     }
+
 
         //limpiamos el A.lex
     public void iniciarALEX(String archivo) {
@@ -34,8 +38,17 @@ public class A_lex {
         car = leer();
     }
 
+    //La excepcion es de entrada/Salida, no la gestiona el gestor de errores, lo catchea el main
+public Token sacarToken() throws IOException {
+    Token res = sacarToken_main();
+    if (res != null) {
+        tokens.write(res.toString().getBytes());
+    }
+    return res;
+}
+
     // Se retorna el token correspondiente, null si da un fallo
-    public Token sacarToken() {
+    private Token sacarToken_main() {
         double digitoRes = 0; // empiza a 0 el digito a devolver, puede no usarse
         String cadenaRes = ""; // mismo caso para la secuencia de caracteres a devolver
         int contadorMultiplicarDigito = 1;

@@ -15,7 +15,10 @@ public class Lista_tokens {
     public static final String STRING  = "string";
     public static final String VOID  = "void";
     public static final String WHILE  = "while";
-    public static final String IF = "if";
+    public static final String IF = "if";        
+    public static final String EOF  = "EOF";
+    public static final String FLOAT  = "FLOAT";
+
     public static final String cteFloat  = "cteFloat";
     public static final String cteInt  = "cteInt";
     public static final String cteCadena  = "cteCadena";
@@ -31,11 +34,9 @@ public class Lista_tokens {
     public static final String resta  = "resta";
     public static final String and  = "and";
     public static final String mayor  = "mayor";
-    public static final String EOF  = "EOF";
-
 
     public static String[] getPalabrasReservadas(){
-        String[] res = {BOOLEAN, DO, ECHO, REAL, FUNCTION, INT, LET, PROMPT, RETURN, STRING, VOID, WHILE, IF};
+        String[] res = {BOOLEAN, DO, ECHO, REAL, FUNCTION, INT, LET, PROMPT, RETURN, STRING, VOID, WHILE, IF, FLOAT};
         return res;
     }
 }
