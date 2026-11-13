@@ -193,51 +193,146 @@ public class A_sint {
         }
     }
 
-    public void tipo() {
-        // TODO
+    public void tipo() throws IOException, NullTokenException {
+        if (sigToken.getTipoToken().equals(Lista_tokens.STRING)) {
+            escribir(54);
+            equiparar(Lista_tokens.STRING);
+        } else if (sigToken.getTipoToken().equals(Lista_tokens.INT)) {
+            escribir(55);
+            equiparar(Lista_tokens.INT);
+        } else if (sigToken.getTipoToken().equals(Lista_tokens.BOOLEAN)) {
+            escribir(56);
+            equiparar(Lista_tokens.BOOLEAN);
+        } else if (sigToken.getTipoToken().equals(Lista_tokens.FLOAT)) {
+            escribir(57);
+            equiparar(Lista_tokens.FLOAT);
+        } else {
+            // TODO, lanzar error sintactico, el token actual no es el esperado
+        }
     }
 
-    public void declaracion() {
-        // TODO
+    public void declaracion() throws IOException, NullTokenException {
+        escribir(38);
+        equiparar(Lista_tokens.LET);
+        tipo();
+        equiparar(Lista_tokens.id);
+        equiparar(Lista_tokens.puntoComa);
     }
 
-    public void expr() {
-        // TODO
+    public void expr() throws IOException, NullTokenException {
+        escribir(18);
+        exAsignLogico();
     }
 
-    public void exAsignLogico() {
-        // TODO
+    public void exAsignLogico() throws IOException, NullTokenException {
+        escribir(19);
+        exAnd();
+        exAsignLogico_();
     }
 
-    public void exAsignLogico_() {
-        // TODO
+    public void exAsignLogico_() throws IOException, NullTokenException {
+        if (sigToken.getTipoToken().equals(Lista_tokens.asignLogico)) {
+            escribir(20);
+            equiparar(Lista_tokens.asignLogico);
+            exAsignLogico(); // asocia por la derecha
+        } else if (Follows.EXASIGNLOGICO_FOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(21); // lambda
+        } else {
+            // TODO, lanzar error sintactico, el token actual no es el esperado
+        }
     }
 
-    public void exAnd() {
-        // TODO
+    public void exAnd() throws IOException, NullTokenException {
+        escribir(22);
+        exMayor();
+        exAnd_();
     }
 
-    public void exMayor() {
-        // TODO
+    public void exAnd_() throws IOException, NullTokenException {
+        if (sigToken.getTipoToken().equals(Lista_tokens.and)) {
+            escribir(23);
+            equiparar(Lista_tokens.and);
+            exMayor();
+            exAnd_();
+        } else if (Follows.EXAND_FOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(24); // lambda
+        } else {
+            // TODO, lanzar error sintactico
+        }
     }
 
-    public void exMayor_() {
-        // TODO
+    public void exMayor() throws IOException, NullTokenException {
+        escribir(25);
+        exMenos();
+        exMayor_();
     }
 
-    public void exMenos() {
-        // TODO
+    public void exMayor_() throws IOException, NullTokenException {
+        if (sigToken.getTipoToken().equals(Lista_tokens.mayor)) {
+            escribir(26);
+            equiparar(Lista_tokens.mayor);
+            exMenos();
+            exMayor_();
+        } else if (Follows.EXMAYOR_FOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(27); // lambda
+        } else {
+            // TODO, lanzar error sintactico
+        }
     }
 
-    public void exMenos_() {
-        // TODO
+    public void exMenos() throws IOException, NullTokenException {
+        escribir(28);
+        exFinal();
+        exMenos_();
     }
 
-    public void exFinal() {
-        // TODO
+    public void exMenos_() throws IOException, NullTokenException {
+        if (sigToken.getTipoToken().equals(Lista_tokens.resta)) {
+            escribir(29);
+            equiparar(Lista_tokens.resta);
+            exFinal();
+            exMenos_();
+        } else if (Follows.EXMENOS_FOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(30); // lambda
+        } else {
+            // TODO, lanzar error sintactico
+        }
     }
 
-    public void exFinal_() {
-        // TODO
+    public void exFinal() throws IOException, NullTokenException {
+        if (sigToken.getTipoToken().equals(Lista_tokens.id)) {
+            escribir(31);
+            equiparar(Lista_tokens.id);
+            exFinal_();
+        } else if (sigToken.getTipoToken().equals(Lista_tokens.parentesisA)) {
+            escribir(32);
+            equiparar(Lista_tokens.parentesisA);
+            expr();
+            equiparar(Lista_tokens.parentesisC);
+        } else if (sigToken.getTipoToken().equals(Lista_tokens.cteInt)) {
+            escribir(33);
+            equiparar(Lista_tokens.cteInt);
+        } else if (sigToken.getTipoToken().equals(Lista_tokens.cteFloat)) {
+            escribir(34);
+            equiparar(Lista_tokens.cteFloat);
+        } else if (sigToken.getTipoToken().equals(Lista_tokens.cteCadena)) {
+            escribir(35);
+            equiparar(Lista_tokens.cteCadena);
+        } else {
+            // TODO, lanzar error sintactico, el token actual no es el esperado
+        }
+    }
+
+    public void exFinal_() throws IOException, NullTokenException {
+        if (sigToken.getTipoToken().equals(Lista_tokens.parentesisA)) {
+            escribir(36);
+            equiparar(Lista_tokens.parentesisA);
+            atribLlamadaFuncion();
+            equiparar(Lista_tokens.parentesisC);
+        } else if (Follows.EXFINAL_FOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(37); // lambda
+        } else {
+            // TODO, lanzar error sintactico
+        }
     }
 }
