@@ -37,6 +37,7 @@ public class A_sint {
             }
             s();
             if (!sigToken.getTipoToken().equals(Lista_tokens.EOF)) {
+                System.err.println("Token inesperado: " + sigToken.getTipoToken());
                 return false; // TODO, se debe lanzar un error
             } else {
                 return true;
@@ -61,6 +62,7 @@ public class A_sint {
 
         } else {
             // TODO, lanzar error sintactico, el token actual no es el esperado
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -78,7 +80,7 @@ public class A_sint {
             s();
         } else if (First_Follow.FUNCFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
             escribir(3);
-            func(sigToken);
+            func();
             s();
         } else if (First_Follow.SENTCOMPFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
             escribir(4);
@@ -90,29 +92,75 @@ public class A_sint {
             s();
         } else {
             // TODO, lanzar error sintactico, el token actual no es el esperado
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
 
     }
 
-    public void func(Token tokenActual) {
-        // TODO
+    public void func() throws IOException, NullTokenException {
+        escribir(45);
+        equiparar(Lista_tokens.FUNCTION);
+        equiparar(Lista_tokens.id);
+        tipoRetorno();
+        equiparar(Lista_tokens.parentesisA);
+        atribDeclaracionFuncion();
+        equiparar(Lista_tokens.parentesisC);
+        equiparar(Lista_tokens.llaveA);
+        cuerpo();
+        equiparar(Lista_tokens.llaveC);
     }
 
-    public void atribDeclaracionFuncion(Token tokenActual) {
-        // TODO
+    public void atribDeclaracionFuncion() throws IOException, NullTokenException {
+        if (sigToken.getTipoToken().equals(Lista_tokens.id)) {
+            escribir(47);
+            equiparar(Lista_tokens.id);
+            tipo();
+            restoAtribDeclaracionFuncion();
+        } else if (Follows.ATRIBDECLARACIONFUNCIONFOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(46);
+        } else {
+            // TODO, lanzar error sintactico
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
+        }
     }
 
-    public void restoAtribDeclaracionFuncion(Token tokenActual) {
-        // TODO
+    public void restoAtribDeclaracionFuncion() throws IOException, NullTokenException {
+        if (sigToken.getTipoToken().equals(Lista_tokens.coma)) {
+            escribir(49);
+            equiparar(Lista_tokens.coma);
+            equiparar(Lista_tokens.id);
+            tipo();
+            restoAtribDeclaracionFuncion();
+        } else if (Follows.RESTOATRIBDECLARACIONFUNCIONFOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(48);
+        } else {
+            // TODO, lanzar error sintactico
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
+        }
     }
 
-    public void cuerpo(Token tokenActual) {
-        // TODO
+    public void cuerpo() throws IOException, NullTokenException {
+        if (First_Follow.SENTSIMPLEFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(50);
+            sentSimple();
+            cuerpo();
+        } else if (First_Follow.SENTCOMPFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(51);
+            sentComp();
+            cuerpo();
+        } else if (First_Follow.DECLARACIONFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(52);
+            declaracion();
+            cuerpo();
+        } else if (Follows.CUERPOFOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(53);
+        } else {
+            // TODO, lanzar error sintactico
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
+        }
     }
 
-    public void sentComp() {
-        // TODO
-    }
+
 
     public void sentSimple() throws IOException, NullTokenException {
         if (sigToken.getTipoToken().equals(Lista_tokens.id)) {
@@ -136,6 +184,7 @@ public class A_sint {
             equiparar(Lista_tokens.puntoComa);
         } else {
             // TODO, lanzar error sintactico, el token actual no es el esperado
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -153,6 +202,7 @@ public class A_sint {
             equiparar(Lista_tokens.puntoComa);
         } else {
             // TODO, lanzar error sintactico, el token actual no es el esperado
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -164,6 +214,7 @@ public class A_sint {
             escribir(13);
         }else{
 //TODO IGUAL, ERROR
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -176,6 +227,7 @@ public class A_sint {
             escribir(15);
         }else{
 //TODO IGUAL, ERROR
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -188,8 +240,8 @@ public class A_sint {
         }else if(Follows.RESTOATRIBLLAMADAFUNCIONFOLLOW().contains(sigToken.getTipoToken())){
             escribir(17);
         }else{
-
             //TODO
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -208,14 +260,15 @@ public class A_sint {
             equiparar(Lista_tokens.FLOAT);
         } else {
             // TODO, lanzar error sintactico, el token actual no es el esperado
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
     public void declaracion() throws IOException, NullTokenException {
         escribir(38);
         equiparar(Lista_tokens.LET);
-        tipo();
         equiparar(Lista_tokens.id);
+        tipo();
         equiparar(Lista_tokens.puntoComa);
     }
 
@@ -239,6 +292,7 @@ public class A_sint {
             escribir(21); // lambda
         } else {
             // TODO, lanzar error sintactico, el token actual no es el esperado
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -258,6 +312,7 @@ public class A_sint {
             escribir(24); // lambda
         } else {
             // TODO, lanzar error sintactico
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -276,7 +331,8 @@ public class A_sint {
         } else if (Follows.EXMAYOR_FOLLOW().contains(sigToken.getTipoToken())) {
             escribir(27); // lambda
         } else {
-            // TODO, lanzar error sintactico
+            // TODO
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -295,7 +351,8 @@ public class A_sint {
         } else if (Follows.EXMENOS_FOLLOW().contains(sigToken.getTipoToken())) {
             escribir(30); // lambda
         } else {
-            // TODO, lanzar error sintactico
+            // TODO
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -319,7 +376,8 @@ public class A_sint {
             escribir(35);
             equiparar(Lista_tokens.cteCadena);
         } else {
-            // TODO, lanzar error sintactico, el token actual no es el esperado
+            // TODO
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
 
@@ -332,7 +390,77 @@ public class A_sint {
         } else if (Follows.EXFINAL_FOLLOW().contains(sigToken.getTipoToken())) {
             escribir(37); // lambda
         } else {
-            // TODO, lanzar error sintactico
+            // TODO
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
         }
     }
+
+public void sentComp() throws IOException, NullTokenException {
+    escribir(39);
+    equiparar(Lista_tokens.DO);
+    equiparar(Lista_tokens.llaveA);
+    cuerpo();
+    equiparar(Lista_tokens.llaveC);
+    equiparar(Lista_tokens.WHILE);
+    equiparar(Lista_tokens.parentesisA);
+    if (First_Follow.CONDICIONFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
+        escribir(40);
+        operandoLog();
+        restoCondicion();
+    } else {
+        // TODO, lanzar error sintactico
+    System.err.println("Token inesperado: " + sigToken.getTipoToken());
+    }
+    equiparar(Lista_tokens.parentesisC);
+    equiparar(Lista_tokens.puntoComa);
+}
+
+public void restoCondicion() throws IOException, NullTokenException {
+    if (sigToken.getTipoToken().equals(Lista_tokens.and)) {
+        escribir(41);
+        equiparar(Lista_tokens.and);
+        operandoLog();
+        restoCondicion();
+    } else if (Follows.RESTOCONDICIONFOLLOW().contains(sigToken.getTipoToken())) {
+        escribir(42); // lambda
+    } else {
+        // TODO
+        System.err.println("Token inesperado: " + sigToken.getTipoToken());
+    }
+}
+
+public void operandoLog() throws IOException, NullTokenException {
+    if (sigToken.getTipoToken().equals(Lista_tokens.id)) {
+        escribir(43);
+        equiparar(Lista_tokens.id);
+    } else if (sigToken.getTipoToken().equals(Lista_tokens.parentesisA)) {
+        escribir(44);
+        equiparar(Lista_tokens.parentesisA);
+        if (First_Follow.CONDICIONFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
+            escribir(40);
+            operandoLog();
+            restoCondicion();
+        } else {
+            // TODO,
+            System.err.println("Token inesperado: " + sigToken.getTipoToken());
+        }
+        equiparar(Lista_tokens.parentesisC);
+    } else {
+        // TODO
+        System.err.println("Token inesperado: " + sigToken.getTipoToken());
+    }
+}
+
+public void tipoRetorno() throws IOException, NullTokenException {
+    if (sigToken.getTipoToken().equals(Lista_tokens.VOID)) {
+        escribir(59);
+        equiparar(Lista_tokens.VOID);
+    } else if (First_Follow.TIPOFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
+        escribir(58);
+        tipo();
+    } else {
+        // TODO, lanzar error sintactico
+         System.err.println("Token inesperado: " + sigToken.getTipoToken());
+    }
+}
 }

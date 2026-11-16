@@ -17,7 +17,7 @@ public class Lista_tokens {
     public static final String WHILE  = "while";
     public static final String IF = "if";        
     public static final String EOF  = "EOF";
-    public static final String FLOAT  = "FLOAT";
+    public static final String FLOAT  = "float";
 
     public static final String cteFloat  = "cteFloat";
     public static final String cteInt  = "cteInt";
