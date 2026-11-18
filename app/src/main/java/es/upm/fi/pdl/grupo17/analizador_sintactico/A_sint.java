@@ -33,37 +33,42 @@ public class A_sint {
     public boolean analizar() throws IOException, NullTokenException {
         sigToken = analizadorLexico.sacarToken();
         try {
-            if(sigToken == null){
+            if (sigToken == null) {
                 throw new NullTokenException();
             }
             s();
             if (!sigToken.getTipoToken().equals(Lista_tokens.EOF)) {
-                System.err.println("Token inesperado: " + sigToken.getTipoToken());
-                return false; // TODO, se debe lanzar un error
-            } else {
-                return true;
+                errorSintactico(11);
             }
+            return true;
         } catch (NullTokenException e) {
-            return false; // error lexico, ya se ha impreso en el lexico
+            return false; // error lexico, ya impreso
+        } catch (ErrorSintacticoException e) {
+            return false; // error sintactico, ya impreso
         }
     }
 
     private void escribir(int regla) throws IOException {
         parse.write((" " + regla).getBytes());
     }
-
+    
+    // Imprime el error y para el analisis
+    private void errorSintactico(int codigo) {
+        GestorErroresSintactico.errores_sintactico(codigo, sigToken.getTipoToken());
+        throw new ErrorSintacticoException();
+    }
+    
     private void equiparar(String t) throws IOException, NullTokenException {
         if (sigToken == null) {
-            // caso de error lexico, no se imprime nada
             throw new NullTokenException();
         }
-
         if (sigToken.getTipoToken().equals(t)) {
             sigToken = analizadorLexico.sacarToken();
-
+            if (sigToken == null) {
+                throw new NullTokenException(); // error lexico en el siguiente token
+            }
         } else {
-            // TODO, lanzar error sintactico, el token actual no es el esperado
-            System.err.println("Token inesperado: " + sigToken.getTipoToken());
+            errorSintactico(1);
         }
     }
 
