@@ -2,7 +2,7 @@ package es.upm.fi.pdl.grupo17.analizador_lexico;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-import es.upm.fi.pdl.grupo17.gestor_errores.GestorErrores;
+import es.upm.fi.pdl.grupo17.gestor_errores.GestorErroresLexico;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 
 public class A_lex {
