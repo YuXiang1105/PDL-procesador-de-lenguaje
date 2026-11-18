@@ -229,7 +229,7 @@ public class A_sint {
         }else if(Follows.ATRIBLLAMADAFUNCIONFOLLOW().contains(sigToken.getTipoToken())){
             escribir(15);
         }else{
-            errorSintactico(5);
+            errorSintactico(6);
         }
     }
 
@@ -242,7 +242,7 @@ public class A_sint {
         }else if(Follows.RESTOATRIBLLAMADAFUNCIONFOLLOW().contains(sigToken.getTipoToken())){
             escribir(17);
         }else{
-            errorSintactico(6);
+            errorSintactico(7);
         }
     }
 
@@ -260,7 +260,7 @@ public class A_sint {
             escribir(57);
             equiparar(Lista_tokens.FLOAT);
         } else {
-            errorSintactico(7);
+            errorSintactico(9);
         }
     }
 
@@ -291,7 +291,7 @@ public class A_sint {
         } else if (Follows.EXASIGNLOGICO_FOLLOW().contains(sigToken.getTipoToken())) {
             escribir(21); // lambda
         } else {
-            errorSintactico(9);
+            errorSintactico(10);
         }
     }
 
