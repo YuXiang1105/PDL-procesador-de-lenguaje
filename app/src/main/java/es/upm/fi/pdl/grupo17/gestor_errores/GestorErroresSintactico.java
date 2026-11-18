@@ -1,8 +1,5 @@
 package es.upm.fi.pdl.grupo17.gestor_errores;
 
-import java.util.Set;
-import java.util.TreeSet;
-
 public class GestorErroresSintactico {
 
     private static int numErroresSintacticos = 0;
@@ -23,11 +20,8 @@ public class GestorErroresSintactico {
             case 11: mensaje = "Contenido inesperado después del fin del programa."; break;
             default: mensaje = "Error sintáctico desconocido (código " + codigo + ")";
         }
-        numErroresSintacticos++;
-        System.err.println("Error sintáctico " + codigo + ": " + mensaje
-                + " Se encontró '" + encontrado + "'"
-                + (esperados != null && !esperados.isEmpty()
-                    ? ", se esperaba uno de: " + new TreeSet<>(esperados) : "") + ".");
+        numErroresLexicos++;
+        System.err.println("Error sintáctico " + codigo + " en la línea " + linea + ", columna " + columna + ": " + mensaje);
     }
 
     public static int getNumErroresSintacticos() { return numErroresSintacticos; }
