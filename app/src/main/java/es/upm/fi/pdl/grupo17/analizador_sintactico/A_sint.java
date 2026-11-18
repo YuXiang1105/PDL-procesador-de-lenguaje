@@ -1,5 +1,6 @@
 package es.upm.fi.pdl.grupo17.analizador_sintactico;
 import es.upm.fi.pdl.grupo17.gestor_errores.GestorErroresSintactico;
+import es.upm.fi.pdl.grupo17.gestor_errores.GestorErroresSintactico.ErrorSintacticoException;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
