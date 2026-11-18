@@ -1,6 +1,6 @@
 package es.upm.fi.pdl.grupo17.gestor_errores;
 
-/** Se lanza al detectar un error sintáctico. */
+// Se lanza al detectar un error sintáctico. 
 public class ErrorSintacticoException extends RuntimeException {
     private final int codigo;
 
