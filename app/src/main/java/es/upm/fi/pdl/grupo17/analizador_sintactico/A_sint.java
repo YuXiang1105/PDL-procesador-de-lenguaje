@@ -124,8 +124,8 @@ public class A_sint {
             tipo();
             restoAtribDeclaracionFuncion();
         } else if (sigToken.getTipoToken().equals(Lista_tokens.VOID)) {
-        equiparar(Lista_tokens.VOID);
-        escribir(46);
+            escribir(46);
+            equiparar(Lista_tokens.VOID);
         } else if (Follows.ATRIBDECLARACIONFUNCIONFOLLOW().contains(sigToken.getTipoToken())) {
             escribir(46);
         } else {
