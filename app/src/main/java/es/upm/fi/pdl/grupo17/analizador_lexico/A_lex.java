@@ -2,13 +2,14 @@ package es.upm.fi.pdl.grupo17.analizador_lexico;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-import es.upm.fi.pdl.grupo17.gestor_errores.GestorErroresLexico;
+import es.upm.fi.pdl.grupo17.gestor_errores.*;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 
 public class A_lex {
     FileOutputStream tokens;
     private int estado;
     private final int LIMITE = 25;
+    private static final int MAX_LONGITUD_CADENA = 64;
     private int linea;
     private int columna;
     private int contadorTexto;
@@ -26,6 +27,15 @@ public class A_lex {
     //NO HAN DADO LA GESTION DE ERRORES AUN, CAMBIAR LOS PRINTS LUEGO
     public A_lex(FileOutputStream tokens) {
         this.tokens = tokens; //para escribir en el archivo de salida
+    }
+
+    //para que sean accesibles la linea y columna
+    public int getLinea() {
+        return linea;
+    }
+
+    public int getColumna() {
+        return columna;
     }
 
 
@@ -165,7 +175,7 @@ public Token sacarToken() throws IOException {
                                 car = leer();
                                 estado = 3;
                             } else {
-                                GestorErrores.errores_lexico(9, lineaT, columnaT, car); //Error 9
+                                GestorErroresLexico.errores_lexico(9, lineaT, columnaT, car); //Error 9
                                 car = leer(); //saltamos el caracter erróneo
                                 return null;
                             }
@@ -224,7 +234,7 @@ public Token sacarToken() throws IOException {
                         car = leer();
                         estado = 5;
                     } else {
-                        GestorErrores.errores_lexico(1, lineaT, columnaT); //Error 1
+                        GestorErroresLexico.errores_lexico(1, lineaT, columnaT); //Error 1
                         return null;
                     }
                     break;
@@ -244,7 +254,7 @@ public Token sacarToken() throws IOException {
                     if (digitoRes<=117549436.0) {
                         return new Token(Lista_tokens.cteFloat, digitoRes, lineaT, columnaT);
                     } else {
-                        GestorErrores.errores_lexico(3, lineaT, columnaT);//Error 3
+                        GestorErroresLexico.errores_lexico(3, lineaT, columnaT);//Error 3
                         return null;
                     }
 
@@ -253,21 +263,25 @@ public Token sacarToken() throws IOException {
                     if (digitoRes <= 32767) {
                         return new Token(Lista_tokens.cteInt, (int) digitoRes, lineaT, columnaT);
                     } else {
-                        GestorErrores.errores_lexico(2, lineaT, columnaT);//Error 2
+                        GestorErroresLexico.errores_lexico(2, lineaT, columnaT);//Error 2
                         return null;
                     }
 
                 case 8:
                     while (car != '\'') {
                         if(car == -1){
-                            GestorErrores.errores_lexico(4, lineaT, columnaT);//Error 4
+                            GestorErroresLexico.errores_lexico(4, lineaT, columnaT);//Error 4
                             return null;
                         }else if(car == '\n'){
-                            GestorErrores.errores_lexico(4, lineaT, columnaT); //Error 4
+                            GestorErroresLexico.errores_lexico(4, lineaT, columnaT); //Error 4
                     return null;    
                         }
                         //G
                         cadenaRes = cadenaRes + (char)car;
+                        if (cadenaRes.length() > MAX_LONGITUD_CADENA) {
+                            GestorErroresLexico.errores_lexico(10, lineaT, columnaT);
+                            return null;
+                        }
                         car = leer();
                         estado = 8;
                     }
@@ -276,20 +290,14 @@ public Token sacarToken() throws IOException {
 
                 case 9:
                     car = leer(); //
-                    if(cadenaRes.length()>64){ //máximo 64 caracteres
-                    GestorErrores.errores_lexico(10, lineaT, columnaT); //Error 10
-                    return null;
-                    }
-                    else{
-                    return new Token(Lista_tokens.cteCadena, cadenaRes, lineaT, columnaT);   
-                    }
+                    return new Token(Lista_tokens.cteCadena, cadenaRes, lineaT, columnaT);
 
                 case 10:
                     if(car == '&'){
                         car = leer();
                         estado = 11;
                     }else{
-                        GestorErrores.errores_lexico(5, lineaT, columnaT);  //Error 5
+                        GestorErroresLexico.errores_lexico(5, lineaT, columnaT);  //Error 5
                         return null;
                     }
                     break;
@@ -302,7 +310,7 @@ public Token sacarToken() throws IOException {
                         car = leer();
                         estado = 13;
                     }else{
-                        GestorErrores.errores_lexico(6, lineaT, columnaT); //Error 6
+                        GestorErroresLexico.errores_lexico(6, lineaT, columnaT); //Error 6
                         return null;
                     }
                     break;
@@ -315,7 +323,7 @@ public Token sacarToken() throws IOException {
                         car = leer();
                         estado = 15;
                     }else{
-                         GestorErrores.errores_lexico(7, lineaT, columnaT); //Error 7
+                         GestorErroresLexico.errores_lexico(7, lineaT, columnaT); //Error 7
                     return  null;
                         }
                     break;
@@ -327,7 +335,7 @@ public Token sacarToken() throws IOException {
                         car=leer();
                         estado=0;
                     } else {
-                        GestorErrores.errores_lexico(8, lineaT, columnaT);//Error 8
+                        GestorErroresLexico.errores_lexico(8, lineaT, columnaT);//Error 8
                         estado=25;
                     }
                     break;

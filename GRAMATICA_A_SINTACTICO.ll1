@@ -1,6 +1,6 @@
-Terminales = { id = |= ; , ( ) { } && > - echo prompt return let do while function cteInt cteFloat cteCadena string int boolean float eof }
+Terminales = { id = |= ; , ( ) { } && > - echo prompt return let do while function cteInt cteFloat cteCadena string int boolean float void eof }
 
-NoTerminales = { S SentSimple SentSimpleId SentSimple_ AtribLlamadaFuncion RestoAtribLlamadaFuncion Expr ExAsignLogico ExAsignLogico_ ExAnd ExAnd_ ExMayor ExMayor_ ExMenos ExMenos_ ExFinal ExFinal_ Declaracion SentComp Condicion RestoCondicion OperandoLog Func AtribDeclaracionFuncion RestoAtribDeclaracionFuncion Cuerpo Tipo }
+NoTerminales = { S SentSimple SentSimpleId SentSimple_ AtribLlamadaFuncion RestoAtribLlamadaFuncion Expr ExAsignLogico ExAsignLogico_ ExAnd ExAnd_ ExMayor ExMayor_ ExMenos ExMenos_ ExFinal ExFinal_ Declaracion SentComp Condicion RestoCondicion OperandoLog Func AtribDeclaracionFuncion RestoAtribDeclaracionFuncion Cuerpo Tipo TipoRetorno }
 
 Axioma = S
 
@@ -68,7 +68,7 @@ RestoCondicion -> lambda
 OperandoLog -> id
 OperandoLog -> ( Condicion )
 
-Func -> function id Tipo ( AtribDeclaracionFuncion ) { Cuerpo }
+Func -> function id TipoRetorno ( AtribDeclaracionFuncion ) { Cuerpo }
 
 AtribDeclaracionFuncion -> lambda
 AtribDeclaracionFuncion -> id Tipo RestoAtribDeclaracionFuncion
@@ -85,5 +85,8 @@ Tipo -> string
 Tipo -> int
 Tipo -> boolean
 Tipo -> float
+TipoRetorno -> Tipo 
+TipoRetorno -> void
 
+AtribDeclaracionFuncion -> void
 }

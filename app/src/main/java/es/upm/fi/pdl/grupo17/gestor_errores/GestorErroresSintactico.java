@@ -5,10 +5,10 @@ public class GestorErroresSintactico {
     // Se lanza cuando hay un error sintactico, para parar el analisis
     public static class ErrorSintacticoException extends RuntimeException {
     }
-
+    
     private static int numErroresSintacticos = 0;
 
-    public static void errores_sintactico(int codigo, String encontrado) {
+    public static void errores_sintactico(int codigo, String encontrado, int linea, int columna) {
         String mensaje;
         switch (codigo) {
             case 1:  mensaje = "Token inesperado."; break;
@@ -32,7 +32,8 @@ public class GestorErroresSintactico {
             default: mensaje = "Error sintáctico desconocido.";
         }
         numErroresSintacticos++;
-        System.err.println("Error sintáctico " + codigo + ": " + mensaje + " Se encontró: " + encontrado);
+        System.err.println("Error sintáctico " + codigo + " en la línea " + linea
+                + ", columna " + columna + ": " + mensaje + " Se encontró: " + encontrado);
     }
 
     public static int getNumErroresSintacticos() {

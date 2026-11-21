@@ -1,37 +1,40 @@
 
 
-An醠isis LL1 de pruebaLL1.ll1 
 
-Analizando s韒bolo AtribDeclaracionFuncion
-Analizando producci髇 AtribDeclaracionFuncion -> lambda
+An谩lisis LL1 de pruebaLL1.ll1 
+
+Analizando s铆mbolo AtribDeclaracionFuncion
+Analizando producci贸n AtribDeclaracionFuncion -> lambda
 FIRST de AtribDeclaracionFuncion -> lambda  =  { lambda }
-Analizando producci髇 AtribDeclaracionFuncion -> id Tipo RestoAtribDeclaracionFuncion
+Analizando producci贸n AtribDeclaracionFuncion -> id Tipo RestoAtribDeclaracionFuncion
 FIRST de AtribDeclaracionFuncion -> id Tipo RestoAtribDeclaracionFuncion  =  { id }
-FIRST de AtribDeclaracionFuncion  =  { id lambda }
+Analizando producci贸n AtribDeclaracionFuncion -> void
+FIRST de AtribDeclaracionFuncion -> void  =  { void }
+FIRST de AtribDeclaracionFuncion  =  { id void lambda }
 Calculando FOLLOW de AtribDeclaracionFuncion
 FOLLOW de AtribDeclaracionFuncion  =  { ) }
-Analizando s韒bolo AtribLlamadaFuncion
-Analizando producci髇 AtribLlamadaFuncion -> Expr RestoAtribLlamadaFuncion
-Analizando s韒bolo Expr
-Analizando producci髇 Expr -> ExAsignLogico
-Analizando s韒bolo ExAsignLogico
-Analizando producci髇 ExAsignLogico -> ExAnd ExAsignLogico_
-Analizando s韒bolo ExAnd
-Analizando producci髇 ExAnd -> ExMayor ExAnd_
-Analizando s韒bolo ExMayor
-Analizando producci髇 ExMayor -> ExMenos ExMayor_
-Analizando s韒bolo ExMenos
-Analizando producci髇 ExMenos -> ExFinal ExMenos_
-Analizando s韒bolo ExFinal
-Analizando producci髇 ExFinal -> id ExFinal_
+Analizando s铆mbolo AtribLlamadaFuncion
+Analizando producci贸n AtribLlamadaFuncion -> Expr RestoAtribLlamadaFuncion
+Analizando s铆mbolo Expr
+Analizando producci贸n Expr -> ExAsignLogico
+Analizando s铆mbolo ExAsignLogico
+Analizando producci贸n ExAsignLogico -> ExAnd ExAsignLogico_
+Analizando s铆mbolo ExAnd
+Analizando producci贸n ExAnd -> ExMayor ExAnd_
+Analizando s铆mbolo ExMayor
+Analizando producci贸n ExMayor -> ExMenos ExMayor_
+Analizando s铆mbolo ExMenos
+Analizando producci贸n ExMenos -> ExFinal ExMenos_
+Analizando s铆mbolo ExFinal
+Analizando producci贸n ExFinal -> id ExFinal_
 FIRST de ExFinal -> id ExFinal_  =  { id }
-Analizando producci髇 ExFinal -> ( Expr )
+Analizando producci贸n ExFinal -> ( Expr )
 FIRST de ExFinal -> ( Expr )  =  { ( }
-Analizando producci髇 ExFinal -> cteInt
+Analizando producci贸n ExFinal -> cteInt
 FIRST de ExFinal -> cteInt  =  { cteInt }
-Analizando producci髇 ExFinal -> cteFloat
+Analizando producci贸n ExFinal -> cteFloat
 FIRST de ExFinal -> cteFloat  =  { cteFloat }
-Analizando producci髇 ExFinal -> cteCadena
+Analizando producci贸n ExFinal -> cteCadena
 FIRST de ExFinal -> cteCadena  =  { cteCadena }
 FIRST de ExFinal  =  { ( cteCadena cteFloat cteInt id }
 FIRST de ExMenos -> ExFinal ExMenos_  =  { ( cteCadena cteFloat cteInt id }
@@ -45,63 +48,63 @@ FIRST de ExAsignLogico  =  { ( cteCadena cteFloat cteInt id }
 FIRST de Expr -> ExAsignLogico  =  { ( cteCadena cteFloat cteInt id }
 FIRST de Expr  =  { ( cteCadena cteFloat cteInt id }
 FIRST de AtribLlamadaFuncion -> Expr RestoAtribLlamadaFuncion  =  { ( cteCadena cteFloat cteInt id }
-Analizando producci髇 AtribLlamadaFuncion -> lambda
+Analizando producci贸n AtribLlamadaFuncion -> lambda
 FIRST de AtribLlamadaFuncion -> lambda  =  { lambda }
 FIRST de AtribLlamadaFuncion  =  { ( cteCadena cteFloat cteInt id lambda }
 Calculando FOLLOW de AtribLlamadaFuncion
 FOLLOW de AtribLlamadaFuncion  =  { ) }
-Analizando s韒bolo Condicion
-Analizando producci髇 Condicion -> OperandoLog RestoCondicion
-Analizando s韒bolo OperandoLog
-Analizando producci髇 OperandoLog -> id
+Analizando s铆mbolo Condicion
+Analizando producci贸n Condicion -> OperandoLog RestoCondicion
+Analizando s铆mbolo OperandoLog
+Analizando producci贸n OperandoLog -> id
 FIRST de OperandoLog -> id  =  { id }
-Analizando producci髇 OperandoLog -> ( Condicion )
+Analizando producci贸n OperandoLog -> ( Condicion )
 FIRST de OperandoLog -> ( Condicion )  =  { ( }
 FIRST de OperandoLog  =  { ( id }
 FIRST de Condicion -> OperandoLog RestoCondicion  =  { ( id }
 FIRST de Condicion  =  { ( id }
-Analizando s韒bolo Cuerpo
-Analizando producci髇 Cuerpo -> SentSimple Cuerpo
-Analizando s韒bolo SentSimple
-Analizando producci髇 SentSimple -> id SentSimpleId
+Analizando s铆mbolo Cuerpo
+Analizando producci贸n Cuerpo -> SentSimple Cuerpo
+Analizando s铆mbolo SentSimple
+Analizando producci贸n SentSimple -> id SentSimpleId
 FIRST de SentSimple -> id SentSimpleId  =  { id }
-Analizando producci髇 SentSimple -> echo Expr ;
+Analizando producci贸n SentSimple -> echo Expr ;
 FIRST de SentSimple -> echo Expr ;  =  { echo }
-Analizando producci髇 SentSimple -> prompt id ;
+Analizando producci贸n SentSimple -> prompt id ;
 FIRST de SentSimple -> prompt id ;  =  { prompt }
-Analizando producci髇 SentSimple -> return SentSimple_ ;
+Analizando producci贸n SentSimple -> return SentSimple_ ;
 FIRST de SentSimple -> return SentSimple_ ;  =  { return }
 FIRST de SentSimple  =  { echo id prompt return }
 FIRST de Cuerpo -> SentSimple Cuerpo  =  { echo id prompt return }
-Analizando producci髇 Cuerpo -> SentComp Cuerpo
-Analizando s韒bolo SentComp
-Analizando producci髇 SentComp -> do { Cuerpo } while ( Condicion ) ;
+Analizando producci贸n Cuerpo -> SentComp Cuerpo
+Analizando s铆mbolo SentComp
+Analizando producci贸n SentComp -> do { Cuerpo } while ( Condicion ) ;
 FIRST de SentComp -> do { Cuerpo } while ( Condicion ) ;  =  { do }
 FIRST de SentComp  =  { do }
 FIRST de Cuerpo -> SentComp Cuerpo  =  { do }
-Analizando producci髇 Cuerpo -> Declaracion Cuerpo
-Analizando s韒bolo Declaracion
-Analizando producci髇 Declaracion -> let Tipo id ;
+Analizando producci贸n Cuerpo -> Declaracion Cuerpo
+Analizando s铆mbolo Declaracion
+Analizando producci贸n Declaracion -> let Tipo id ;
 FIRST de Declaracion -> let Tipo id ;  =  { let }
 FIRST de Declaracion  =  { let }
 FIRST de Cuerpo -> Declaracion Cuerpo  =  { let }
-Analizando producci髇 Cuerpo -> lambda
+Analizando producci贸n Cuerpo -> lambda
 FIRST de Cuerpo -> lambda  =  { lambda }
 FIRST de Cuerpo  =  { do echo id let prompt return lambda }
 Calculando FOLLOW de Cuerpo
 FOLLOW de Cuerpo  =  { } }
-Analizando s韒bolo ExAnd_
-Analizando producci髇 ExAnd_ -> && ExMayor ExAnd_
+Analizando s铆mbolo ExAnd_
+Analizando producci贸n ExAnd_ -> && ExMayor ExAnd_
 FIRST de ExAnd_ -> && ExMayor ExAnd_  =  { && }
-Analizando producci髇 ExAnd_ -> lambda
+Analizando producci贸n ExAnd_ -> lambda
 FIRST de ExAnd_ -> lambda  =  { lambda }
 FIRST de ExAnd_  =  { && lambda }
 Calculando FOLLOW de ExAnd_
 Calculando FOLLOW de ExAnd
-Analizando s韒bolo ExAsignLogico_
-Analizando producci髇 ExAsignLogico_ -> |= ExAsignLogico
+Analizando s铆mbolo ExAsignLogico_
+Analizando producci贸n ExAsignLogico_ -> |= ExAsignLogico
 FIRST de ExAsignLogico_ -> |= ExAsignLogico  =  { |= }
-Analizando producci髇 ExAsignLogico_ -> lambda
+Analizando producci贸n ExAsignLogico_ -> lambda
 FIRST de ExAsignLogico_ -> lambda  =  { lambda }
 FIRST de ExAsignLogico_  =  { |= lambda }
 Calculando FOLLOW de ExAsignLogico_
@@ -109,10 +112,10 @@ Calculando FOLLOW de ExAsignLogico
 Calculando FOLLOW de Expr
 Calculando FOLLOW de SentSimple_
 FOLLOW de SentSimple_  =  { ; }
-Analizando s韒bolo RestoAtribLlamadaFuncion
-Analizando producci髇 RestoAtribLlamadaFuncion -> , Expr RestoAtribLlamadaFuncion
+Analizando s铆mbolo RestoAtribLlamadaFuncion
+Analizando producci贸n RestoAtribLlamadaFuncion -> , Expr RestoAtribLlamadaFuncion
 FIRST de RestoAtribLlamadaFuncion -> , Expr RestoAtribLlamadaFuncion  =  { , }
-Analizando producci髇 RestoAtribLlamadaFuncion -> lambda
+Analizando producci贸n RestoAtribLlamadaFuncion -> lambda
 FIRST de RestoAtribLlamadaFuncion -> lambda  =  { lambda }
 FIRST de RestoAtribLlamadaFuncion  =  { , lambda }
 Calculando FOLLOW de RestoAtribLlamadaFuncion
@@ -122,26 +125,26 @@ FOLLOW de ExAsignLogico  =  { ) , ; }
 FOLLOW de ExAsignLogico_  =  { ) , ; }
 FOLLOW de ExAnd  =  { ) , ; |= }
 FOLLOW de ExAnd_  =  { ) , ; |= }
-Analizando s韒bolo ExFinal_
-Analizando producci髇 ExFinal_ -> ( AtribLlamadaFuncion )
+Analizando s铆mbolo ExFinal_
+Analizando producci贸n ExFinal_ -> ( AtribLlamadaFuncion )
 FIRST de ExFinal_ -> ( AtribLlamadaFuncion )  =  { ( }
-Analizando producci髇 ExFinal_ -> lambda
+Analizando producci贸n ExFinal_ -> lambda
 FIRST de ExFinal_ -> lambda  =  { lambda }
 FIRST de ExFinal_  =  { ( lambda }
 Calculando FOLLOW de ExFinal_
 Calculando FOLLOW de ExFinal
-Analizando s韒bolo ExMenos_
-Analizando producci髇 ExMenos_ -> - ExFinal ExMenos_
+Analizando s铆mbolo ExMenos_
+Analizando producci贸n ExMenos_ -> - ExFinal ExMenos_
 FIRST de ExMenos_ -> - ExFinal ExMenos_  =  { - }
-Analizando producci髇 ExMenos_ -> lambda
+Analizando producci贸n ExMenos_ -> lambda
 FIRST de ExMenos_ -> lambda  =  { lambda }
 FIRST de ExMenos_  =  { - lambda }
 Calculando FOLLOW de ExMenos_
 Calculando FOLLOW de ExMenos
-Analizando s韒bolo ExMayor_
-Analizando producci髇 ExMayor_ -> > ExMenos ExMayor_
+Analizando s铆mbolo ExMayor_
+Analizando producci贸n ExMayor_ -> > ExMenos ExMayor_
 FIRST de ExMayor_ -> > ExMenos ExMayor_  =  { > }
-Analizando producci髇 ExMayor_ -> lambda
+Analizando producci贸n ExMayor_ -> lambda
 FIRST de ExMayor_ -> lambda  =  { lambda }
 FIRST de ExMayor_  =  { > lambda }
 Calculando FOLLOW de ExMayor_
@@ -152,61 +155,67 @@ FOLLOW de ExMenos  =  { && ) , ; > |= }
 FOLLOW de ExMenos_  =  { && ) , ; > |= }
 FOLLOW de ExFinal  =  { && ) , - ; > |= }
 FOLLOW de ExFinal_  =  { && ) , - ; > |= }
-Analizando s韒bolo Func
-Analizando producci髇 Func -> function id Tipo ( AtribDeclaracionFuncion ) { Cuerpo }
-FIRST de Func -> function id Tipo ( AtribDeclaracionFuncion ) { Cuerpo }  =  { function }
+Analizando s铆mbolo Func
+Analizando producci贸n Func -> function id TipoRetorno ( AtribDeclaracionFuncion ) { Cuerpo }
+FIRST de Func -> function id TipoRetorno ( AtribDeclaracionFuncion ) { Cuerpo }  =  { function }
 FIRST de Func  =  { function }
-Analizando s韒bolo RestoAtribDeclaracionFuncion
-Analizando producci髇 RestoAtribDeclaracionFuncion -> lambda
+Analizando s铆mbolo RestoAtribDeclaracionFuncion
+Analizando producci贸n RestoAtribDeclaracionFuncion -> lambda
 FIRST de RestoAtribDeclaracionFuncion -> lambda  =  { lambda }
-Analizando producci髇 RestoAtribDeclaracionFuncion -> , id Tipo RestoAtribDeclaracionFuncion
+Analizando producci贸n RestoAtribDeclaracionFuncion -> , id Tipo RestoAtribDeclaracionFuncion
 FIRST de RestoAtribDeclaracionFuncion -> , id Tipo RestoAtribDeclaracionFuncion  =  { , }
 FIRST de RestoAtribDeclaracionFuncion  =  { , lambda }
 Calculando FOLLOW de RestoAtribDeclaracionFuncion
 FOLLOW de RestoAtribDeclaracionFuncion  =  { ) }
-Analizando s韒bolo RestoCondicion
-Analizando producci髇 RestoCondicion -> && OperandoLog RestoCondicion
+Analizando s铆mbolo RestoCondicion
+Analizando producci贸n RestoCondicion -> && OperandoLog RestoCondicion
 FIRST de RestoCondicion -> && OperandoLog RestoCondicion  =  { && }
-Analizando producci髇 RestoCondicion -> lambda
+Analizando producci贸n RestoCondicion -> lambda
 FIRST de RestoCondicion -> lambda  =  { lambda }
 FIRST de RestoCondicion  =  { && lambda }
 Calculando FOLLOW de RestoCondicion
 Calculando FOLLOW de Condicion
 FOLLOW de Condicion  =  { ) }
 FOLLOW de RestoCondicion  =  { ) }
-Analizando s韒bolo S
-Analizando producci髇 S -> eof
+Analizando s铆mbolo S
+Analizando producci贸n S -> eof
 FIRST de S -> eof  =  { eof }
-Analizando producci髇 S -> SentSimple S
+Analizando producci贸n S -> SentSimple S
 FIRST de S -> SentSimple S  =  { echo id prompt return }
-Analizando producci髇 S -> Func S
+Analizando producci贸n S -> Func S
 FIRST de S -> Func S  =  { function }
-Analizando producci髇 S -> SentComp S
+Analizando producci贸n S -> SentComp S
 FIRST de S -> SentComp S  =  { do }
-Analizando producci髇 S -> Declaracion S
+Analizando producci贸n S -> Declaracion S
 FIRST de S -> Declaracion S  =  { let }
 FIRST de S  =  { do echo eof function id let prompt return }
-Analizando s韒bolo SentSimpleId
-Analizando producci髇 SentSimpleId -> = Expr ;
+Analizando s铆mbolo SentSimpleId
+Analizando producci贸n SentSimpleId -> = Expr ;
 FIRST de SentSimpleId -> = Expr ;  =  { = }
-Analizando producci髇 SentSimpleId -> ( AtribLlamadaFuncion ) ;
+Analizando producci贸n SentSimpleId -> ( AtribLlamadaFuncion ) ;
 FIRST de SentSimpleId -> ( AtribLlamadaFuncion ) ;  =  { ( }
 FIRST de SentSimpleId  =  { ( = }
-Analizando s韒bolo SentSimple_
-Analizando producci髇 SentSimple_ -> Expr
+Analizando s铆mbolo SentSimple_
+Analizando producci贸n SentSimple_ -> Expr
 FIRST de SentSimple_ -> Expr  =  { ( cteCadena cteFloat cteInt id }
-Analizando producci髇 SentSimple_ -> lambda
+Analizando producci贸n SentSimple_ -> lambda
 FIRST de SentSimple_ -> lambda  =  { lambda }
 FIRST de SentSimple_  =  { ( cteCadena cteFloat cteInt id lambda }
-Analizando s韒bolo Tipo
-Analizando producci髇 Tipo -> string
+Analizando s铆mbolo Tipo
+Analizando producci贸n Tipo -> string
 FIRST de Tipo -> string  =  { string }
-Analizando producci髇 Tipo -> int
+Analizando producci贸n Tipo -> int
 FIRST de Tipo -> int  =  { int }
-Analizando producci髇 Tipo -> boolean
+Analizando producci贸n Tipo -> boolean
 FIRST de Tipo -> boolean  =  { boolean }
-Analizando producci髇 Tipo -> float
+Analizando producci贸n Tipo -> float
 FIRST de Tipo -> float  =  { float }
 FIRST de Tipo  =  { boolean float int string }
+Analizando s铆mbolo TipoRetorno
+Analizando producci贸n TipoRetorno -> Tipo
+FIRST de TipoRetorno -> Tipo  =  { boolean float int string }
+Analizando producci贸n TipoRetorno -> void
+FIRST de TipoRetorno -> void  =  { void }
+FIRST de TipoRetorno  =  { boolean float int string void }
 
-An醠isis concluido satisfactoriamente
+An谩lisis concluido satisfactoriamente

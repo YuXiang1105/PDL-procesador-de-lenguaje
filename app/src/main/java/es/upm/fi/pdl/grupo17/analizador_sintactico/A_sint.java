@@ -55,7 +55,9 @@ public class A_sint {
     
     // Imprime el error y para el analisis
     private void errorSintactico(int codigo) {
-        GestorErroresSintactico.errores_sintactico(codigo, sigToken.getTipoToken());
+        GestorErroresSintactico.errores_sintactico(
+                codigo, sigToken.getTipoToken(),
+                analizadorLexico.getLinea(), analizadorLexico.getColumna());
         throw new ErrorSintacticoException();
     }
     
