@@ -8,7 +8,7 @@ public class GestorErroresSintactico {
 
     private static int numErroresSintacticos = 0;
 
-    public static void errores_sintactico(int codigo, int linea, int columna, String encontrado) {
+    public static void errores_sintactico(int codigo, String encontrado, int linea, int columna) {
         String mensaje;
         switch (codigo) {
             case 1:  mensaje = "Token inesperado: no coincide con el token esperado"; break;
