@@ -11,30 +11,27 @@ public class GestorErroresSintactico {
     public static void errores_sintactico(int codigo, String encontrado, int linea, int columna) {
         String mensaje;
         switch (codigo) {
-            case 1:  mensaje = "Token inesperado."; break;
-            case 2:  mensaje = "Inicio de sentencia no válido."; break;
-            case 3:  mensaje = "Sentencia simple no válida. Se esperaba id, echo, prompt o return."; break;
-            case 4:  mensaje = "Tras un identificador se esperaba '=' o '('."; break;
-            case 5:  mensaje = "Después de 'return' se esperaba una expresión o ';'."; break;
-            case 6:  mensaje = "Argumentos de llamada a función no válidos."; break;
-            case 7:  mensaje = "Tras un argumento se esperaba ',' o ')'."; break;
-            case 8:  mensaje = "Expresión no válida. Se esperaba un identificador, una constante o '('."; break;
-            case 9:  mensaje = "Tipo no válido. Los tipos son string, int, boolean y float."; break;
-            case 10: mensaje = "Token no esperado después de una expresión."; break;
-            case 11: mensaje = "Contenido inesperado después del fin del programa."; break;
-            case 12: mensaje = "Parámetros de función no válidos. Se esperaba 'id tipo', 'void' o ')'."; break;
-            case 13: mensaje = "Tras un parámetro se esperaba ',' o ')'."; break;
-            case 14: mensaje = "Sentencia no válida dentro del cuerpo."; break;
-            case 15: mensaje = "Condición no válida. Se esperaba un identificador o '('."; break;
-            case 16: mensaje = "Condición no válida. Tras un operando se esperaba '&&' o ')'."; break;
-            case 17: mensaje = "Operando no válido en la condición. Se esperaba un identificador o '('."; break;
-            case 18: mensaje = "Tipo de retorno no válido. Se esperaba void, string, int, boolean o float."; break;
-            default: mensaje = "Error sintáctico desconocido.";
+            case 1:  mensaje = "Token inesperado: no coincide con el token esperado"; break;
+            case 2:  mensaje = "Inicio de sentencia no válido: se esperaba id, echo, prompt, return, let, do o function"; break;
+            case 3:  mensaje = "Sentencia simple no válida: se esperaba id, echo, prompt o return"; break;
+            case 4:  mensaje = "Sentencia con identificador no válida: se esperaba '=' o '('"; break;
+            case 5:  mensaje = "Retorno no válido: se esperaba una expresión o ';'"; break;
+            case 6:  mensaje = "Argumentos de llamada no válidos: se esperaba una expresión o ')'"; break;
+            case 7:  mensaje = "Lista de argumentos no válida: se esperaba ',' o ')'"; break;
+            case 8:  mensaje = "Expresión no válida: se esperaba id, constante o '('"; break;
+            case 9:  mensaje = "Tipo no válido: se esperaba string, int, boolean o float"; break;
+            case 10: mensaje = "Fin de expresión no válido: token no esperado después de la expresión"; break;
+            case 11: mensaje = "Fin de programa no válido: contenido después del fin de fichero"; break;
+            case 12: mensaje = "Parámetros de función no válidos: se esperaba id tipo, 'void' o ')'"; break;
+            case 13: mensaje = "Lista de parámetros no válida: se esperaba ',' o ')'"; break;
+            case 14: mensaje = "Sentencia de cuerpo no válida: se esperaba id, echo, prompt, return, let, do o '}'"; break;
+            case 15: mensaje = "Condición no válida: se esperaba id o '('"; break;
+            case 16: mensaje = "Condición incompleta: se esperaba '&&' o ')' después de un operando"; break;
+            case 17: mensaje = "Operando de condición no válido: se esperaba id o '('"; break;
+            case 18: mensaje = "Tipo de retorno no válido: se esperaba void, string, int, boolean o float"; break;
+            default: mensaje = "Error sintáctico desconocido: código " + codigo;
         }
-        numErroresSintacticos++;
-        System.err.println("Error sintáctico " + codigo + " en la línea " + linea
-                + ", columna " + columna + ": " + mensaje + " Se encontró: " + encontrado);
-    }
+        System.err.println("Error sintáctico " + codigo + " (línea " + linea + ", columna " + columna + "): " + mensaje + ". Token encontrado: " + tokenEncontrado);
 
     public static int getNumErroresSintacticos() {
         return numErroresSintacticos;
