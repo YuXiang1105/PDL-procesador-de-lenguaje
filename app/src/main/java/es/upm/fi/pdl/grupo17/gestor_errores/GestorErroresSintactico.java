@@ -5,10 +5,10 @@ public class GestorErroresSintactico {
     // Se lanza cuando hay un error sintactico, para parar el analisis
     public static class ErrorSintacticoException extends RuntimeException {
     }
-    
+
     private static int numErroresSintacticos = 0;
 
-    public static void errores_sintactico(int codigo, String encontrado, int linea, int columna) {
+    public static void errores_sintactico(int codigo, int linea, int columna, String encontrado) {
         String mensaje;
         switch (codigo) {
             case 1:  mensaje = "Token inesperado: no coincide con el token esperado"; break;
@@ -31,7 +31,10 @@ public class GestorErroresSintactico {
             case 18: mensaje = "Tipo de retorno no válido: se esperaba void, string, int, boolean o float"; break;
             default: mensaje = "Error sintáctico desconocido: código " + codigo;
         }
-        System.err.println("Error sintáctico " + codigo + " (línea " + linea + ", columna " + columna + "): " + mensaje + ". Token encontrado: " + tokenEncontrado);
+        numErroresSintacticos++;
+        System.err.println("Error sintáctico " + codigo + " (línea " + linea + ", columna " + columna + "): "
+                + mensaje + ". Token encontrado: " + encontrado);
+    }
 
     public static int getNumErroresSintacticos() {
         return numErroresSintacticos;
