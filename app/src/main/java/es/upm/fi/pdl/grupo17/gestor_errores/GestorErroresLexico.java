@@ -1,7 +1,6 @@
 package es.upm.fi.pdl.grupo17.gestor_errores;
 
 public class GestorErroresLexico {
-
     private static int numErroresLexicos = 0;
 
     public static void errores_lexico(int codigo, int linea, int columna) {

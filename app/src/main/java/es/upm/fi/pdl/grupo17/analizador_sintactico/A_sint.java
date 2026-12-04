@@ -183,14 +183,35 @@ public class A_sint {
         } else if (sigToken.getTipoToken().equals(Lista_tokens.PROMPT)) {
             escribir(8);
             equiparar(Lista_tokens.PROMPT);
-            equiparar(Lista_tokens.id);
+            expr(); 
             equiparar(Lista_tokens.puntoComa);
         } else if (sigToken.getTipoToken().equals(Lista_tokens.RETURN)) {
             escribir(9);
             equiparar(Lista_tokens.RETURN);
             sentSimple_();
             equiparar(Lista_tokens.puntoComa);
-        } else {
+        } else if (sigToken.getTipoToken().equals(Lista_tokens.IF)) {
+            escribir(63);
+            equiparar(Lista_tokens.IF);
+            //El error sintactico era diferente para el caso 19, lo he echo asi just para el if
+            if (sigToken.getTipoToken().equals(Lista_tokens.parentesisA)) {
+                equiparar(Lista_tokens.parentesisA);
+                if (First_Follow.EXPRFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
+                    expr();
+                    if (sigToken.getTipoToken().equals(Lista_tokens.parentesisC)) {
+                        equiparar(Lista_tokens.parentesisC);
+                        sentSimple();
+                    } else {
+                        errorSintactico(19);
+                    }
+                } else {
+                    errorSintactico(19);
+                }
+            } else {
+                errorSintactico(19);
+            }
+
+        }else {//else del No termina total, no del "if"
             errorSintactico(3);
         }
     }

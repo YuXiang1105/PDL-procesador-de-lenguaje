@@ -13,11 +13,11 @@ public class First {
     //ACLARACION DEL NOMBRE, LA BARRA BAJA ESTA INCLUIDO EN EL NOMBRE DE LA NO TERMINAL
 
 public static final Set<String> SFIRST() {
-    return Set.of(Lista_tokens.DO, Lista_tokens.ECHO, Lista_tokens.EOF, Lista_tokens.FUNCTION, Lista_tokens.id, Lista_tokens.LET, Lista_tokens.PROMPT, Lista_tokens.RETURN);
+    return Set.of(Lista_tokens.IF,Lista_tokens.DO, Lista_tokens.ECHO, Lista_tokens.EOF, Lista_tokens.FUNCTION, Lista_tokens.id, Lista_tokens.LET, Lista_tokens.PROMPT, Lista_tokens.RETURN);
 }
 
 public static final Set<String> SENTSIMPLEFIRST() {
-    return Set.of(Lista_tokens.ECHO, Lista_tokens.id, Lista_tokens.PROMPT, Lista_tokens.RETURN);
+    return Set.of(Lista_tokens.ECHO, Lista_tokens.id, Lista_tokens.PROMPT, Lista_tokens.RETURN, Lista_tokens.IF);
 }
 
 public static final Set<String> SENTSIMPLEIDFIRST() {
@@ -85,7 +85,7 @@ public static final Set<String> TIPOFIRST() {
 //AQUI EMPIEZAN LOS QUE TIENEN SON LANDA, LUEGO SE 
 
 public static final Set<String> CUERPOFIRST() {
-    return Set.of(Lista_tokens.DO,Lista_tokens.ECHO, Lista_tokens.id, Lista_tokens.LET,Lista_tokens.PROMPT,Lista_tokens.RETURN, "lambda");
+    return Set.of(Lista_tokens.IF,Lista_tokens.DO,Lista_tokens.ECHO, Lista_tokens.id, Lista_tokens.LET,Lista_tokens.PROMPT,Lista_tokens.RETURN, "lambda");
 }
     
     

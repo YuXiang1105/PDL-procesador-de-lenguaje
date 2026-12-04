@@ -29,6 +29,7 @@ public class GestorErroresSintactico {
             case 16: mensaje = "Condición incompleta: se esperaba '&&' o ')' después de un operando"; break;
             case 17: mensaje = "Operando de condición no válido: se esperaba id o '('"; break;
             case 18: mensaje = "Tipo de retorno no válido: se esperaba void, string, int, boolean o float"; break;
+            case 19: mensaje = "Estructura de if no válida: se esperaba '(' condición ')'"; break;
             default: mensaje = "Error sintáctico desconocido: código " + codigo;
         }
         numErroresSintacticos++;
