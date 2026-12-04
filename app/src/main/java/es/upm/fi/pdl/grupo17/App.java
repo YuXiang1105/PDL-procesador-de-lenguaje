@@ -23,6 +23,11 @@ public class App {
         //El resto de informacion esta en TSMain
     
     public static void main(String[] args) {
+        //Comprobar num de argumentos de entrada
+         if (args.length != 1) {
+            System.err.println("Numero de argumentos incorrecto.\nUso: java -jar app.jar <archivo_entrada>");
+            System.exit(1);
+        }
 
         //Se lee el archivo de entrada 
         try {
@@ -53,7 +58,7 @@ public class App {
         parse.close();
         errores.close();
     } catch (Exception e) {
-            System.out.println("Error IO"+e.getMessage());
+            System.out.println(e.getMessage());
         }
     }
 }
