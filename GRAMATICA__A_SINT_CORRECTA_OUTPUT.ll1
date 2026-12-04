@@ -1,7 +1,5 @@
 
-
-
-Análisis LL1 de pruebaLL1.ll1 
+Análisis LL1 de prueba.txt 
 
 Analizando símbolo AtribDeclaracionFuncion
 Analizando producción AtribDeclaracionFuncion -> lambda
@@ -70,12 +68,14 @@ Analizando producción SentSimple -> id SentSimpleId
 FIRST de SentSimple -> id SentSimpleId  =  { id }
 Analizando producción SentSimple -> echo Expr ;
 FIRST de SentSimple -> echo Expr ;  =  { echo }
-Analizando producción SentSimple -> prompt id ;
-FIRST de SentSimple -> prompt id ;  =  { prompt }
+Analizando producción SentSimple -> prompt Expr ;
+FIRST de SentSimple -> prompt Expr ;  =  { prompt }
 Analizando producción SentSimple -> return SentSimple_ ;
 FIRST de SentSimple -> return SentSimple_ ;  =  { return }
-FIRST de SentSimple  =  { echo id prompt return }
-FIRST de Cuerpo -> SentSimple Cuerpo  =  { echo id prompt return }
+Analizando producción SentSimple -> if ( Expr ) SentSimple
+FIRST de SentSimple -> if ( Expr ) SentSimple  =  { if }
+FIRST de SentSimple  =  { echo id if prompt return }
+FIRST de Cuerpo -> SentSimple Cuerpo  =  { echo id if prompt return }
 Analizando producción Cuerpo -> SentComp Cuerpo
 Analizando símbolo SentComp
 Analizando producción SentComp -> do { Cuerpo } while ( Condicion ) ;
@@ -84,13 +84,13 @@ FIRST de SentComp  =  { do }
 FIRST de Cuerpo -> SentComp Cuerpo  =  { do }
 Analizando producción Cuerpo -> Declaracion Cuerpo
 Analizando símbolo Declaracion
-Analizando producción Declaracion -> let Tipo id ;
-FIRST de Declaracion -> let Tipo id ;  =  { let }
+Analizando producción Declaracion -> let id Tipo ;
+FIRST de Declaracion -> let id Tipo ;  =  { let }
 FIRST de Declaracion  =  { let }
 FIRST de Cuerpo -> Declaracion Cuerpo  =  { let }
 Analizando producción Cuerpo -> lambda
 FIRST de Cuerpo -> lambda  =  { lambda }
-FIRST de Cuerpo  =  { do echo id let prompt return lambda }
+FIRST de Cuerpo  =  { do echo id if let prompt return lambda }
 Calculando FOLLOW de Cuerpo
 FOLLOW de Cuerpo  =  { } }
 Analizando símbolo ExAnd_
@@ -181,14 +181,14 @@ Analizando símbolo S
 Analizando producción S -> eof
 FIRST de S -> eof  =  { eof }
 Analizando producción S -> SentSimple S
-FIRST de S -> SentSimple S  =  { echo id prompt return }
+FIRST de S -> SentSimple S  =  { echo id if prompt return }
 Analizando producción S -> Func S
 FIRST de S -> Func S  =  { function }
 Analizando producción S -> SentComp S
 FIRST de S -> SentComp S  =  { do }
 Analizando producción S -> Declaracion S
 FIRST de S -> Declaracion S  =  { let }
-FIRST de S  =  { do echo eof function id let prompt return }
+FIRST de S  =  { do echo eof function id if let prompt return }
 Analizando símbolo SentSimpleId
 Analizando producción SentSimpleId -> = Expr ;
 FIRST de SentSimpleId -> = Expr ;  =  { = }

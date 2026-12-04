@@ -26,7 +26,7 @@ public class App {
         //Comprobar num de argumentos de entrada
          if (args.length != 1) {
             System.err.println("Numero de argumentos incorrecto.\nUso: java -jar app.jar <archivo_entrada>");
-            System.exit(1);
+            System.exit(1); 
         }
 
         //Se lee el archivo de entrada 

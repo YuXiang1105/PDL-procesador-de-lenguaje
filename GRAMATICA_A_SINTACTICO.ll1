@@ -1,4 +1,4 @@
-Terminales = { id = |= ; , ( ) { } && > - echo prompt return let do while function cteInt cteFloat cteCadena string int boolean float void eof }
+Terminales = { id = |= ; , ( ) { } && > - echo prompt return if let do while function cteInt cteFloat cteCadena string int boolean float void eof }
 
 NoTerminales = { S SentSimple SentSimpleId SentSimple_ AtribLlamadaFuncion RestoAtribLlamadaFuncion Expr ExAsignLogico ExAsignLogico_ ExAnd ExAnd_ ExMayor ExMayor_ ExMenos ExMenos_ ExFinal ExFinal_ Declaracion SentComp Condicion RestoCondicion OperandoLog Func AtribDeclaracionFuncion RestoAtribDeclaracionFuncion Cuerpo Tipo TipoRetorno }
 
@@ -14,18 +14,14 @@ S -> Declaracion S
 
 SentSimple -> id SentSimpleId
 SentSimple -> echo Expr ;
-SentSimple -> prompt id ;
+SentSimple -> prompt Expr ;
 SentSimple -> return SentSimple_ ;
-
 SentSimpleId -> = Expr ;
 SentSimpleId -> ( AtribLlamadaFuncion ) ;
-
 SentSimple_ -> Expr
 SentSimple_ -> lambda
-
 AtribLlamadaFuncion -> Expr RestoAtribLlamadaFuncion
 AtribLlamadaFuncion -> lambda
-
 RestoAtribLlamadaFuncion -> , Expr RestoAtribLlamadaFuncion
 RestoAtribLlamadaFuncion -> lambda
 
@@ -52,27 +48,22 @@ ExFinal -> ( Expr )
 ExFinal -> cteInt
 ExFinal -> cteFloat
 ExFinal -> cteCadena
-
 ExFinal_ -> ( AtribLlamadaFuncion )
 ExFinal_ -> lambda
 
-Declaracion -> let Tipo id ;
+Declaracion -> let id Tipo ;
 
 SentComp -> do { Cuerpo } while ( Condicion ) ;
 
 Condicion -> OperandoLog RestoCondicion
-
 RestoCondicion -> && OperandoLog RestoCondicion
 RestoCondicion -> lambda
-
 OperandoLog -> id
 OperandoLog -> ( Condicion )
 
 Func -> function id TipoRetorno ( AtribDeclaracionFuncion ) { Cuerpo }
-
 AtribDeclaracionFuncion -> lambda
 AtribDeclaracionFuncion -> id Tipo RestoAtribDeclaracionFuncion
-
 RestoAtribDeclaracionFuncion -> lambda
 RestoAtribDeclaracionFuncion -> , id Tipo RestoAtribDeclaracionFuncion
 
@@ -85,8 +76,9 @@ Tipo -> string
 Tipo -> int
 Tipo -> boolean
 Tipo -> float
-TipoRetorno -> Tipo 
+TipoRetorno -> Tipo
 TipoRetorno -> void
 
 AtribDeclaracionFuncion -> void
+SentSimple -> if ( Expr ) SentSimple
 }
