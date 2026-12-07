@@ -5,17 +5,17 @@ import java.util.Collections;
 import java.util.List;
 
 public final class Tipo {
-    public static final String ENTERO  = "int";
-    public static final String REAL    = "float";
-    public static final String LOGICO  = "boolean";
-    public static final String CADENA  = "string";
-    public static final String VOID    = "void";       // tipo de retorno de una funcion void (TipoRetorno -> void)
-    public static final String VACIO   = "vacio";      // lista vacia de parametros/argumentos, "sin return", "sin sufijo"
-    public static final String FUNCION = "funcion";    // tipo que figura en la TS para una funcion
-    public static final String OK      = "tipo_ok";    // tipoOK de la memoria
-    public static final String ERROR   = "tipo_error"; // tipoError de la memoria
+    public static final String ENTERO  = "entero";        
+    public static final String REAL    = "real";          
+    public static final String LOGICO  = "l\u00f3gico";   
+    public static final String CADENA  = "cadena";        
+    public static final String FUNCION = "funci\u00f3n";  
+    public static final String VOID    = "void";          
+    public static final String VACIO   = "vacio";         
+    public static final String OK      = "tipo_ok";       
+    public static final String ERROR   = "tipo_error";    
 
-    private static final String SEP = " x ";           
+    private static final String SEP = " x ";              
 
     private Tipo() {}
 
@@ -23,7 +23,7 @@ public final class Tipo {
         return ENTERO.equals(t) || REAL.equals(t);
     }
 
-    /** {int, float, string}: lo que admiten echo y prompt. */
+    /** {int, float, string} de la memoria: lo que admiten echo y prompt. */
     public static boolean esEntradaSalida(String t) {
         return esNumerico(t) || CADENA.equals(t);
     }
@@ -38,10 +38,16 @@ public final class Tipo {
         return VACIO.equals(resto) ? t : t + SEP + resto;
     }
 
-    /** Parte un producto "int x float" en sus tipos (para volcar la TS). */
+    /** Parte un producto "entero x real" en sus tipos (para guardarlo en la TS). */
     public static List<String> separar(String producto) {
         if (producto == null || VACIO.equals(producto) || ERROR.equals(producto)) return Collections.emptyList();
         return Arrays.asList(producto.split(SEP));
+    }
+
+    /** Operacion inversa de separar: lista de tipos de la TS -> producto (vacio si no hay ninguno). */
+    public static String juntar(String[] tipos) {
+        if (tipos == null || tipos.length == 0) return VACIO;
+        return String.join(SEP, tipos);
     }
 
     /** Tipo.tamaño de la memoria. */
