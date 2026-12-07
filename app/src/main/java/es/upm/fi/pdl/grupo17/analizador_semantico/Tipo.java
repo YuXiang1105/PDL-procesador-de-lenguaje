@@ -23,34 +23,28 @@ public final class Tipo {
         return ENTERO.equals(t) || REAL.equals(t);
     }
 
-    /** {int, float, string} de la memoria: lo que admiten echo y prompt. */
     public static boolean esEntradaSalida(String t) {
         return esNumerico(t) || CADENA.equals(t);
     }
 
-    /** tipoOK solo si los dos lo son (S -> SentSimple S, S -> Func S, ...). */
     public static String ambosOk(String a, String b) {
         return (OK.equals(a) && OK.equals(b)) ? OK : ERROR;
     }
 
-    /** t x resto  (si el resto es vacio, solo t). */
     public static String producto(String t, String resto) {
         return VACIO.equals(resto) ? t : t + SEP + resto;
     }
 
-    /** Parte un producto "entero x real" en sus tipos (para guardarlo en la TS). */
     public static List<String> separar(String producto) {
         if (producto == null || VACIO.equals(producto) || ERROR.equals(producto)) return Collections.emptyList();
         return Arrays.asList(producto.split(SEP));
     }
 
-    /** Operacion inversa de separar: lista de tipos de la TS -> producto (vacio si no hay ninguno). */
     public static String juntar(String[] tipos) {
         if (tipos == null || tipos.length == 0) return VACIO;
         return String.join(SEP, tipos);
     }
 
-    /** Tipo.tamaño de la memoria. */
     public static int ancho(String t) {
         switch (t) {
             case CADENA: return 16;
