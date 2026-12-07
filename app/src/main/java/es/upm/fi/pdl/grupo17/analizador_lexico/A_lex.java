@@ -2,6 +2,7 @@ package es.upm.fi.pdl.grupo17.analizador_lexico;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
+import es.upm.fi.pdl.grupo17.analizador_semantico.A_sem; // SEM
 import es.upm.fi.pdl.grupo17.gestor_errores.*;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 
@@ -20,6 +21,14 @@ public class A_lex {
     //el resto la logica no se puede hacer aun
     boolean haAparecidoFunction = false;
     boolean estoyEnFuncion = false;
+
+    // SEM: la TS la gestiona A_sem y es quien decide si el id va a la tabla global o a la local.
+    // Si es null (prueba suelta del lexico, sin parser) se sigue usando el TSMain provisional.
+    private A_sem sem;
+
+    public void setSemantico(A_sem sem) { // SEM
+        this.sem = sem;
+    }
 
     // HE DECIDIDO QUE LAS ACCIONES G1,G2,...,GK NO VAN A SER FUNCIONES, TODAS ESAS
     // SE VAN A COMENTAR PARA ACLARAR
@@ -196,20 +205,17 @@ public Token sacarToken() throws IOException {
                     if (palabraReservada(cadenaRes) != null) {//si es reservada
                         return new Token(palabraReservada(cadenaRes), null, lineaT, columnaT);
                     } else {//si no es reservada
-                    int auxID = TSMain.buscar(cadenaRes);
-
-
-                    //TODO NO SE COMPRUEBAN DONDE ESTAN LOS ID DE LA TSLOCAL, NO SABEMOS COMO SIN EL SEMANTICO (eso creo)
-                    //LA TABLA DE SIMBOLOS ES PROVISIONAL, ESTO TAMBIEN ES PROVIISONAL, SOLO PARA QUE EN LA PRUEBA DE 
-                    //A.LEX DE DRACO VAYA, COMO DIJE, NO SABEMOS QUE PONER EN LA LOCAL PORQUE NO SABEMOS DONDE EMPIEZA
-                    //NI ACABA LA FUNCION, ASI QUE COMO DIJE, SOLO PONGO ESTO PARA QUE ME ESCUPA UN OUTPUT EL CODIGO
-
-                        if (auxID == 0) {
-                            int resIDTOKEN = TSMain.insertarGlobal(cadenaRes);
-                            return new Token(Lista_tokens.id, resIDTOKEN, lineaT, columnaT);
+                        // SEM: antes: TSMain.buscar / TSMain.insertarGlobal. Ahora A_sem decide la tabla (zona_decl, TSL abierta...)
+                        int pos;
+                        if (sem != null) {
+                            pos = sem.posId(cadenaRes);
                         } else {
-                            return new Token(Lista_tokens.id, auxID, lineaT, columnaT);
+                            pos = TSMain.buscar(cadenaRes);
+                            if (pos == 0) {
+                                pos = TSMain.insertarGlobal(cadenaRes);
+                            }
                         }
+                        return new Token(Lista_tokens.id, pos, lineaT, columnaT);
                     }
 
                 case 3:
