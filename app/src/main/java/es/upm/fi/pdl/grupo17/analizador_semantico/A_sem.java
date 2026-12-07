@@ -24,7 +24,6 @@ public class A_sem {
     private final Map<Integer, String> nombresG = new HashMap<>();
     private final Map<Integer, String> nombresL = new HashMap<>();
 
-    /** S' -> {TSG := CreaTabla(); desplG := 0; zonadecl := false; TSL := null} S {DestruirTS(TSG)} */
     public A_sem(String ficheroTS) {
         ts = new TS_Gestor(ficheroTS);
         ts.createTPalabrasReservadas();
@@ -52,7 +51,7 @@ public class A_sem {
         return Tipo.VACIO.equals(producto) ? "sin argumentos" : producto;
     }
 
-    /** La TS devuelve un codigo != 0 si algo falla (p. ej. un tipo que no acepta): se avisa por stderr. */
+    // La TS devuelve un codigo != 0 si algo falla (p. ej. un tipo que no acepta): se avisa por stderr. 
     private static void comprobar(int codigo, String operacion) {
         if (codigo != 0) System.err.println("[A_sem] la TS ha rechazado " + operacion + " (codigo " + codigo + ")");
     }
@@ -61,7 +60,7 @@ public class A_sem {
         comprobar(ts.setTipo(pos, tipo), "setTipo(" + pos + ", " + tipo + ")");
     }
 
-    /** insertaTipoTS + insertaDespTS + despl := despl + Tipo.ancho, en la tabla que corresponda. */
+    // insertaTipoTS + insertaDespTS + despl := despl + Tipo.ancho, en la tabla que corresponda. 
     private void insertarVariable(int pos, String tipo) {
         ponerTipo(pos, tipo);
         if (hayTSL) {
@@ -73,7 +72,7 @@ public class A_sem {
         }
     }
 
-    /** {zonadecl := true/false}: lo consulta posId, asi que el parser lo cambia ANTES de equiparar el token que lo lee. */
+    // {zonadecl := true/false}: lo consulta posId, asi que el parser lo cambia antes de equiparar el token que lo lee. 
     public void setZonaDecl(boolean valor) {
         zonaDecl = valor;
     }
@@ -91,14 +90,13 @@ public class A_sem {
         return pos;
     }
 
-    /** S' -> S {DestruirTS(TSG)}: vuelca la tabla global al fichero de la TS y la destruye. */
+    // Vuelca la tabla global al fichero de la TS y la destruye. 
     public void destruirTSG() {
         ts.write(TS_Gestor.Tabla.GLOBAL);
         ts.destroy(TS_Gestor.Tabla.GLOBAL);
         ts.destroy(TS_Gestor.Tabla.PALRES);
     }
-
-    /** buscaTipoTS(id.pos): tipo del id, o tipoError si no esta declarado. */
+    
     public String buscaTipoTS(int pos, int linea) {
         String t = ts.getTipo(pos);
         if (t == null) {
@@ -108,7 +106,6 @@ public class A_sem {
         return t;
     }
 
-    /** Declaracion -> let id Tipo ;   (regla 38) */
     public String declaracion(int pos, String tipo, int linea) {
         if (ts.getTipo(pos) != null) {
             error(linea, "El identificador '" + nombre(pos) + "' ya esta declarado en este ambito");
@@ -118,15 +115,12 @@ public class A_sem {
         return Tipo.OK;
     }
 
-
-    /** Func -> function id {TSL := CreaTabla(); desplL := 0} TipoRetorno ...   (regla 45) */
     public void crearTSL() {
         comprobar(ts.createTSLocal(), "createTSLocal");
         hayTSL = true;
         desplL = 0;
         nombresL.clear();
     }
-
     
     public Atributos parametro(int pos, String tipo, Atributos resto, int linea) {
         String t = Tipo.OK;
@@ -140,7 +134,6 @@ public class A_sem {
         return Atributos.params(t, Tipo.producto(tipo, resto.tipoValor));
     }
 
-    /** AñadeTipo(id.pos, AtribDeclaracionFuncion.tipoValor -> TipoRetorno.tipo): antes del cuerpo, asi admite recursion. */
     public void anadirTipoFuncion(int pos, String params, String retorno, int linea) {
         if (ts.getTipo(pos) != null) {
             error(linea, "El identificador '" + nombre(pos) + "' ya esta declarado");
@@ -174,13 +167,11 @@ public class A_sem {
         return (Tipo.OK.equals(cuerpo.tipo) && retOk && Tipo.OK.equals(params.tipo)) ? Tipo.OK : Tipo.ERROR;
     }
 
-    /** AtribLlamadaFuncion -> Expr Resto (14);  Resto -> , Expr Resto1 (16): Expr.tipo x Resto.tipo */
     public String atribLlamada(String tipoExpr, String tipoResto) {
         if (Tipo.ERROR.equals(tipoExpr) || Tipo.ERROR.equals(tipoResto)) return Tipo.ERROR;
         return Tipo.producto(tipoExpr, tipoResto);
     }
 
-    /** ExFinal' -> ( AtribLlamadaFuncion )   (36): devuelve buscaTipoRetorno(pos) o tipoError. */
     public String llamada(int pos, String tipoArgs, int linea) {
         String t = ts.getTipo(pos);
         if (t == null) {
@@ -202,12 +193,10 @@ public class A_sem {
         return (ret != null) ? ret : Tipo.ERROR;
     }
 
-    /** SentSimpleId -> ( AtribLlamadaFuncion ) ;   (11) */
     public String llamadaSentencia(int pos, String tipoArgs, int linea) {
         return Tipo.ERROR.equals(llamada(pos, tipoArgs, linea)) ? Tipo.ERROR : Tipo.OK;
     }
 
-    /** SentSimpleId -> = Expr ;   (10) */
     public String asignacion(int pos, String tipoExpr, int linea) {
         String tipoId = buscaTipoTS(pos, linea);
         if (Tipo.ERROR.equals(tipoId) || Tipo.ERROR.equals(tipoExpr)) return Tipo.ERROR;
@@ -220,7 +209,6 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    /** SentSimple -> echo Expr ;   (7): Expr.tipo en {int, float, string} */
     public String echo(String tipoExpr, int linea) {
         if (Tipo.ERROR.equals(tipoExpr)) return Tipo.ERROR;
         if (Tipo.esEntradaSalida(tipoExpr)) return Tipo.OK;
@@ -229,7 +217,6 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    /** SentSimple -> prompt PromptArg ;   (8): PromptArg.tipo en {int, float, string} */
     public String prompt(String tipoArg, int linea) {
         if (Tipo.ERROR.equals(tipoArg)) return Tipo.ERROR;
         if (Tipo.esEntradaSalida(tipoArg)) return Tipo.OK;
@@ -238,12 +225,10 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    /** SentSimple -> return SentSimple' ;   (9) */
     public Atributos sentReturn(Atributos r) {
         return new Atributos(Tipo.ERROR.equals(r.tipo) ? Tipo.ERROR : Tipo.OK, r.tipoRet);
     }
 
-    /** SentSimple -> if ( Expr ) SentSimple1   (63) */
     public Atributos sentIf(String tipoExpr, Atributos s1, int linea) {
         if (!Tipo.ERROR.equals(tipoExpr) && !Tipo.LOGICO.equals(tipoExpr)) {
             error(linea, "La condicion del if debe ser " + Tipo.LOGICO + " (es " + tipoExpr + ")");
@@ -252,13 +237,11 @@ public class A_sem {
         return new Atributos(ok ? Tipo.OK : Tipo.ERROR, s1.tipoRet);
     }
 
-    /** SentComp -> do { Cuerpo } while ( Condicion ) ;   (39) */
     public Atributos sentComp(Atributos cuerpo, String tipoCond) {
         boolean ok = Tipo.OK.equals(cuerpo.tipo) && Tipo.LOGICO.equals(tipoCond);
         return new Atributos(ok ? Tipo.OK : Tipo.ERROR, cuerpo.tipoRet);
     }
 
-    /** Cuerpo -> SentSimple Cuerpo1 (50)  |  SentComp Cuerpo1 (51) */
     public Atributos cuerpo(Atributos sent, Atributos resto, int linea) {
         String tipoRet = Tipo.VACIO.equals(sent.tipoRet) ? resto.tipoRet : sent.tipoRet;
         if (!Tipo.OK.equals(sent.tipo) || !Tipo.OK.equals(resto.tipo)) return new Atributos(Tipo.ERROR, tipoRet);
@@ -271,20 +254,17 @@ public class A_sem {
         return new Atributos(Tipo.OK, tipoRet);
     }
 
-    /** Cuerpo -> Declaracion Cuerpo1   (52) */
     public Atributos cuerpoDecl(String tipoDecl, Atributos resto) {
         String t = Tipo.ambosOk(tipoDecl, resto.tipo);
         return new Atributos(t, resto.tipoRet);
     }
 
-    /** Condicion -> OperandoLog RestoCondicion   (40) */
     public String condicion(String operando, String resto, int linea) {
         if (Tipo.LOGICO.equals(operando) && Tipo.OK.equals(resto)) return Tipo.LOGICO;
         avisarOperando(operando, linea);
         return Tipo.ERROR;
     }
 
-    /** RestoCondicion -> && OperandoLog RestoCondicion1   (41) */
     public String restoCondicion(String operando, String resto, int linea) {
         if (Tipo.LOGICO.equals(operando) && Tipo.OK.equals(resto)) return Tipo.OK;
         avisarOperando(operando, linea);
@@ -297,7 +277,6 @@ public class A_sem {
         }
     }
 
-    /** ExAsignLogico -> ExAnd ExAsignLogico'   (19) */
     public String exAsignLogico(String exAnd, String resto, int linea) {
         if (Tipo.VACIO.equals(resto)) return exAnd;
         if (Tipo.ERROR.equals(exAnd) || Tipo.ERROR.equals(resto)) return Tipo.ERROR;
@@ -306,7 +285,6 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    /** ExAsignLogico' -> |= ExAsignLogico   (20) */
     public String exAsignLogico_(String exAsignLogico, int linea) {
         if (Tipo.ERROR.equals(exAsignLogico)) return Tipo.ERROR;
         if (Tipo.LOGICO.equals(exAsignLogico)) return Tipo.LOGICO;
@@ -314,7 +292,6 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    /** ExAnd -> ExMayor ExAnd'   (22) */
     public String exAnd(String exMayor, String resto, int linea) {
         if (Tipo.VACIO.equals(resto)) return exMayor;
         if (Tipo.ERROR.equals(exMayor) || Tipo.ERROR.equals(resto)) return Tipo.ERROR;
@@ -323,7 +300,6 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    /** ExAnd' -> && ExMayor ExAnd'1   (23) */
     public String exAnd_(String exMayor, String resto, int linea) {
         if (Tipo.ERROR.equals(exMayor) || Tipo.ERROR.equals(resto)) return Tipo.ERROR;
         if (Tipo.LOGICO.equals(exMayor) && (Tipo.LOGICO.equals(resto) || Tipo.VACIO.equals(resto))) return Tipo.LOGICO;
@@ -332,7 +308,6 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    /** ExMayor -> ExMenos ExMayor'   (25): ambos lados del mismo tipo numerico */
     public String exMayor(String exMenos, String resto, int linea) {
         if (Tipo.VACIO.equals(resto)) return exMenos;
         if (Tipo.ERROR.equals(exMenos) || Tipo.ERROR.equals(resto)) return Tipo.ERROR;
@@ -342,7 +317,6 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    /** ExMayor' -> > ExMenos ExMayor'1   (26) */
     public String exMayor_(String exMenos, String resto, int linea) {
         if (Tipo.ERROR.equals(exMenos) || Tipo.ERROR.equals(resto)) return Tipo.ERROR;
         if (!Tipo.VACIO.equals(resto)) {
@@ -354,7 +328,6 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    /** ExMenos -> ExFinal ExMenos'   (28): ambos lados del mismo tipo numerico */
     public String exMenos(String exFinal, String resto, int linea) {
         if (Tipo.VACIO.equals(resto)) return exFinal;
         if (Tipo.ERROR.equals(exFinal) || Tipo.ERROR.equals(resto)) return Tipo.ERROR;
@@ -364,7 +337,6 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    /** ExMenos' -> - ExFinal ExMenos'1   (29) */
     public String exMenos_(String exFinal, String resto, int linea) {
         if (Tipo.ERROR.equals(exFinal) || Tipo.ERROR.equals(resto)) return Tipo.ERROR;
         if (!Tipo.esNumerico(exFinal)) {
