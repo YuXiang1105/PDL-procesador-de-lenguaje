@@ -1,10 +1,5 @@
 package es.upm.fi.pdl.grupo17.analizador_semantico;
 
-/**
- * Atributos sintetizados que no caben en un solo String:
- *  - SentSimple, SentSimple', SentComp, Cuerpo:               (tipo, tipoRet)
- *  - AtribDeclaracionFuncion, RestoAtribDeclaracionFuncion:   (tipo, tipoValor)
- */
 public class Atributos {
     public final String tipo;       // tipoOK / tipoError
     public final String tipoRet;    // tipo devuelto por los return que contiene, o vacio
