@@ -48,7 +48,7 @@ public class App {
         A_lex analizadorLexico = new A_lex(tokens);
         analizadorLexico.iniciarALEX(archivo);
 
-        A_sint analizadorSintactico = new A_sint(parse,analizadorLexico);
+        A_sint analizadorSintactico = new A_sint(parse, analizadorLexico, "ts.txt");
         analizadorSintactico.analizar();
 
         //escribimor en el output final y cerramos las tablas
