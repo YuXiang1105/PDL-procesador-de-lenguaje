@@ -62,14 +62,6 @@ public class First_Follow {
         return First.SENTCOMPFIRST();
     }
 
-    public static final Set<String> CONDICIONFIRSTFOLLOW() {
-        return First.CONDICIONFIRST();
-    }
-
-    public static final Set<String> OPERANDOLOGFIRSTFOLLOW() {
-        return First.OPERANDOLOGFIRST();
-    }
-
     public static final Set<String> FUNCFIRSTFOLLOW() {
         return First.FUNCFIRST();
     }
@@ -122,7 +114,4 @@ public class First_Follow {
         return unir(First.EXFINAL_FIRST(), Follows.EXFINAL_FOLLOW());
     }
 
-    public static final Set<String> RESTOCONDICIONFIRSTFOLLOW() {
-        return unir(First.RESTOCONDICIONFIRST(), Follows.RESTOCONDICIONFOLLOW());
-    }
 }

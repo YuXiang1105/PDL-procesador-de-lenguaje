@@ -1,4 +1,5 @@
 
+
 Análisis LL1 de prueba.txt 
 
 Analizando símbolo AtribDeclaracionFuncion
@@ -51,16 +52,6 @@ FIRST de AtribLlamadaFuncion -> lambda  =  { lambda }
 FIRST de AtribLlamadaFuncion  =  { ( cteCadena cteFloat cteInt id lambda }
 Calculando FOLLOW de AtribLlamadaFuncion
 FOLLOW de AtribLlamadaFuncion  =  { ) }
-Analizando símbolo Condicion
-Analizando producción Condicion -> OperandoLog RestoCondicion
-Analizando símbolo OperandoLog
-Analizando producción OperandoLog -> id
-FIRST de OperandoLog -> id  =  { id }
-Analizando producción OperandoLog -> ( Condicion )
-FIRST de OperandoLog -> ( Condicion )  =  { ( }
-FIRST de OperandoLog  =  { ( id }
-FIRST de Condicion -> OperandoLog RestoCondicion  =  { ( id }
-FIRST de Condicion  =  { ( id }
 Analizando símbolo Cuerpo
 Analizando producción Cuerpo -> SentSimple Cuerpo
 Analizando símbolo SentSimple
@@ -68,8 +59,8 @@ Analizando producción SentSimple -> id SentSimpleId
 FIRST de SentSimple -> id SentSimpleId  =  { id }
 Analizando producción SentSimple -> echo Expr ;
 FIRST de SentSimple -> echo Expr ;  =  { echo }
-Analizando producción SentSimple -> prompt Expr ;
-FIRST de SentSimple -> prompt Expr ;  =  { prompt }
+Analizando producción SentSimple -> prompt PromptArg ;
+FIRST de SentSimple -> prompt PromptArg ;  =  { prompt }
 Analizando producción SentSimple -> return SentSimple_ ;
 FIRST de SentSimple -> return SentSimple_ ;  =  { return }
 Analizando producción SentSimple -> if ( Expr ) SentSimple
@@ -78,8 +69,8 @@ FIRST de SentSimple  =  { echo id if prompt return }
 FIRST de Cuerpo -> SentSimple Cuerpo  =  { echo id if prompt return }
 Analizando producción Cuerpo -> SentComp Cuerpo
 Analizando símbolo SentComp
-Analizando producción SentComp -> do { Cuerpo } while ( Condicion ) ;
-FIRST de SentComp -> do { Cuerpo } while ( Condicion ) ;  =  { do }
+Analizando producción SentComp -> do { Cuerpo } while ( Expr ) ;
+FIRST de SentComp -> do { Cuerpo } while ( Expr ) ;  =  { do }
 FIRST de SentComp  =  { do }
 FIRST de Cuerpo -> SentComp Cuerpo  =  { do }
 Analizando producción Cuerpo -> Declaracion Cuerpo
@@ -159,6 +150,12 @@ Analizando símbolo Func
 Analizando producción Func -> function id TipoRetorno ( AtribDeclaracionFuncion ) { Cuerpo }
 FIRST de Func -> function id TipoRetorno ( AtribDeclaracionFuncion ) { Cuerpo }  =  { function }
 FIRST de Func  =  { function }
+Analizando símbolo PromptArg
+Analizando producción PromptArg -> id
+FIRST de PromptArg -> id  =  { id }
+Analizando producción PromptArg -> ( PromptArg )
+FIRST de PromptArg -> ( PromptArg )  =  { ( }
+FIRST de PromptArg  =  { ( id }
 Analizando símbolo RestoAtribDeclaracionFuncion
 Analizando producción RestoAtribDeclaracionFuncion -> lambda
 FIRST de RestoAtribDeclaracionFuncion -> lambda  =  { lambda }
@@ -167,16 +164,6 @@ FIRST de RestoAtribDeclaracionFuncion -> , id Tipo RestoAtribDeclaracionFuncion 
 FIRST de RestoAtribDeclaracionFuncion  =  { , lambda }
 Calculando FOLLOW de RestoAtribDeclaracionFuncion
 FOLLOW de RestoAtribDeclaracionFuncion  =  { ) }
-Analizando símbolo RestoCondicion
-Analizando producción RestoCondicion -> && OperandoLog RestoCondicion
-FIRST de RestoCondicion -> && OperandoLog RestoCondicion  =  { && }
-Analizando producción RestoCondicion -> lambda
-FIRST de RestoCondicion -> lambda  =  { lambda }
-FIRST de RestoCondicion  =  { && lambda }
-Calculando FOLLOW de RestoCondicion
-Calculando FOLLOW de Condicion
-FOLLOW de Condicion  =  { ) }
-FOLLOW de RestoCondicion  =  { ) }
 Analizando símbolo S
 Analizando producción S -> eof
 FIRST de S -> eof  =  { eof }

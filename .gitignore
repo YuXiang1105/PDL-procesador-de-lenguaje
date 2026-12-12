@@ -9,3 +9,6 @@ build
 
 #Ignorar los txt generador por el ejecutbale
 /*.txt
+
+app/bin/
+.vscode/

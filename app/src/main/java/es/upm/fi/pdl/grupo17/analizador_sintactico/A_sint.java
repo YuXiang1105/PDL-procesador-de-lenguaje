@@ -139,7 +139,7 @@ public class A_sint {
     // ---------------------------------------------------------------- funciones
 
     public String func() throws IOException, NullTokenException {
-        escribir(45);
+        escribir(40);
         sem.setZonaDecl(true);                                      // SEM: {zona_decl := true}, ANTES de equiparar: ese equiparar lee el id
         equiparar(Lista_tokens.FUNCTION);
         int pos = posId(sigToken);                                  // SEM
@@ -148,10 +148,10 @@ public class A_sint {
         sem.crearTSL();                                             // SEM: {TSL := CreaTabla(); desplL := 0}
         String retorno = tipoRetorno();                             // SEM
         equiparar(Lista_tokens.parentesisA);
-        Atributos params = atribDeclaracionFuncion();               // SEM
+        String params = atribDeclaracionFuncion();       // SEM
         sem.setZonaDecl(false);                                     // SEM: {zona_decl := false}
         equiparar(Lista_tokens.parentesisC);
-        sem.anadirTipoFuncion(pos, params.tipoValor, retorno, linea); // SEM: {AñadeTipo(id.pos, params -> retorno)}
+        if (!Tipo.ERROR.equals(params)) sem.anadirTipoFuncion(pos, params, retorno, linea);
         equiparar(Lista_tokens.llaveA);
         Atributos cuerpo = cuerpo();                                // SEM
         // SEM: se comprueba y se libera la TSL ANTES de equiparar('}'): ese equiparar lee el token siguiente,
@@ -161,66 +161,66 @@ public class A_sint {
         return tipoFunc;
     }
 
-    public Atributos atribDeclaracionFuncion() throws IOException, NullTokenException {
+    public String atribDeclaracionFuncion() throws IOException, NullTokenException {
         if (sigToken.getTipoToken().equals(Lista_tokens.id)) {
-            escribir(47);
+            escribir(42);
             int pos = posId(sigToken);                                  // SEM
             int linea = lineaActual();                              // SEM
             equiparar(Lista_tokens.id);
             String t = tipo();                                      // SEM
-            Atributos resto = restoAtribDeclaracionFuncion();       // SEM
+            String resto = restoAtribDeclaracionFuncion();          // SEM
             return sem.parametro(pos, t, resto, linea);           // SEM: inserta en TSL
         } else if (sigToken.getTipoToken().equals(Lista_tokens.VOID)) {
-            escribir(60);                                           // SEM: antes escribia 46 (ver nota)
+            escribir(55);
             equiparar(Lista_tokens.VOID);
-            return Atributos.params(Tipo.OK, Tipo.VACIO);           // SEM
+            return Tipo.VACIO;          // SEM
         } else if (Follows.ATRIBDECLARACIONFUNCIONFOLLOW().contains(sigToken.getTipoToken())) {
-            escribir(46);
-            return Atributos.params(Tipo.OK, Tipo.VACIO);           // SEM
+            escribir(41);
+            return Tipo.VACIO;          // SEM
         } else {
             errorSintactico(12);
-            return Atributos.params(Tipo.ERROR, Tipo.VACIO);
+            return Tipo.ERROR;
         }
     }
 
-    public Atributos restoAtribDeclaracionFuncion() throws IOException, NullTokenException {
+    public String restoAtribDeclaracionFuncion() throws IOException, NullTokenException {
         if (sigToken.getTipoToken().equals(Lista_tokens.coma)) {
-            escribir(49);
+            escribir(44);
             equiparar(Lista_tokens.coma);
             int pos = posId(sigToken);                                  // SEM
             int linea = lineaActual();                              // SEM
             equiparar(Lista_tokens.id);
             String t = tipo();                                      // SEM
-            Atributos resto = restoAtribDeclaracionFuncion();       // SEM
+            String resto = restoAtribDeclaracionFuncion();      // SEM
             return sem.parametro(pos, t, resto, linea);           // SEM
         } else if (Follows.RESTOATRIBDECLARACIONFUNCIONFOLLOW().contains(sigToken.getTipoToken())) {
-            escribir(48);
-            return Atributos.params(Tipo.OK, Tipo.VACIO);           // SEM
+            escribir(43);
+            return Tipo.VACIO;         // SEM
         } else {
             errorSintactico(13);
-            return Atributos.params(Tipo.ERROR, Tipo.VACIO);
+            return Tipo.ERROR;
         }
     }
 
     public Atributos cuerpo() throws IOException, NullTokenException {
         int linea = lineaActual();                                  // SEM
         if (First_Follow.SENTSIMPLEFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
-            escribir(50);
+            escribir(45);
             Atributos s1 = sentSimple();
             Atributos c1 = cuerpo();
             return sem.cuerpo(s1, c1, linea);                       // SEM
         } else if (First_Follow.SENTCOMPFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
-            escribir(51);
+            escribir(46);
             Atributos s1 = sentComp();
             Atributos c1 = cuerpo();
             return sem.cuerpo(s1, c1, linea);                       // SEM
         } else if (First_Follow.DECLARACIONFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
-            escribir(52);
+            escribir(47);
             String d = declaracion();
             Atributos c1 = cuerpo();
             return sem.cuerpoDecl(d, c1);                           // SEM
         } else if (Follows.CUERPOFOLLOW().contains(sigToken.getTipoToken())) {
-            escribir(53);
+            escribir(48);
             return new Atributos(Tipo.OK, Tipo.VACIO);              // SEM: Cuerpo -> lambda {tipo := tipoOK; tipoRet := vacio}
         } else {
             errorSintactico(14);
@@ -259,7 +259,7 @@ public class A_sint {
             equiparar(Lista_tokens.puntoComa);
             res = sem.sentReturn(r);                                // SEM
         } else if (sigToken.getTipoToken().equals(Lista_tokens.IF)) {
-            escribir(63);
+            escribir(58);
             equiparar(Lista_tokens.IF);
             //El error sintactico era diferente para el caso 19, lo he echo asi just para el if
             if (sigToken.getTipoToken().equals(Lista_tokens.parentesisA)) {
@@ -323,16 +323,16 @@ public class A_sint {
         }
     }
 
-    // SEM: PromptArg -> id | ( PromptArg )   (reglas 61 y 62; ver nota). Devuelve PromptArg.tipo
+    // SEM: PromptArg -> id | ( PromptArg )   (reglas 56 y 57; ver nota). Devuelve PromptArg.tipo
     public String promptArg() throws IOException, NullTokenException {
         if (sigToken.getTipoToken().equals(Lista_tokens.id)) {
-            escribir(61);
+            escribir(56);
             int pos = posId(sigToken);
             int linea = lineaActual();
             equiparar(Lista_tokens.id);
             return sem.buscaTipoTS(pos, linea);
         } else if (sigToken.getTipoToken().equals(Lista_tokens.parentesisA)) {
-            escribir(62);
+            escribir(57);
             equiparar(Lista_tokens.parentesisA);
             String t = promptArg();
             equiparar(Lista_tokens.parentesisC);
@@ -378,19 +378,19 @@ public class A_sint {
     // SEM: devuelve Tipo.tipo
     public String tipo() throws IOException, NullTokenException {
         if (sigToken.getTipoToken().equals(Lista_tokens.STRING)) {
-            escribir(54);
+            escribir(49);
             equiparar(Lista_tokens.STRING);
             return Tipo.CADENA;
         } else if (sigToken.getTipoToken().equals(Lista_tokens.INT)) {
-            escribir(55);
+            escribir(50);
             equiparar(Lista_tokens.INT);
             return Tipo.ENTERO;
         } else if (sigToken.getTipoToken().equals(Lista_tokens.BOOLEAN)) {
-            escribir(56);
+            escribir(51);
             equiparar(Lista_tokens.BOOLEAN);
             return Tipo.LOGICO;
         } else if (sigToken.getTipoToken().equals(Lista_tokens.FLOAT)) {
-            escribir(57);
+            escribir(52);
             equiparar(Lista_tokens.FLOAT);
             return Tipo.REAL;
         } else {
@@ -566,7 +566,7 @@ public class A_sint {
         }
     }
 
-    // ---------------------------------------------------------------- do-while y condiciones
+    // ---------------------------------------------------------------- do-while
 
     public Atributos sentComp() throws IOException, NullTokenException {
         escribir(39);
@@ -576,70 +576,20 @@ public class A_sint {
         equiparar(Lista_tokens.llaveC);
         equiparar(Lista_tokens.WHILE);
         equiparar(Lista_tokens.parentesisA);
-        String cond = condicion();                                  // SEM: la regla 40 pasa a su propio metodo
+        String cond = expr();                                       // SEM: SentComp -> while ( Expr )
         equiparar(Lista_tokens.parentesisC);
         equiparar(Lista_tokens.puntoComa);
         return sem.sentComp(cuerpo, cond);                          // SEM
     }
 
-    // SEM: Condicion -> OperandoLog RestoCondicion (regla 40). Estaba repetido en sentComp y operandoLog.
-    private String condicion() throws IOException, NullTokenException {
-        if (First_Follow.CONDICIONFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
-            escribir(40);
-            int linea = lineaActual();
-            String op = operandoLog();
-            String resto = restoCondicion();
-            return sem.condicion(op, resto, linea);
-        } else {
-            errorSintactico(15);
-            return Tipo.ERROR;
-        }
-    }
-
-    public String restoCondicion() throws IOException, NullTokenException {
-        if (sigToken.getTipoToken().equals(Lista_tokens.and)) {
-            escribir(41);
-            int linea = lineaActual();                              // SEM
-            equiparar(Lista_tokens.and);
-            String op = operandoLog();
-            String resto = restoCondicion();
-            return sem.restoCondicion(op, resto, linea);            // SEM
-        } else if (Follows.RESTOCONDICIONFOLLOW().contains(sigToken.getTipoToken())) {
-            escribir(42); // lambda
-            return Tipo.OK;                                         // SEM: RestoCondicion.tipo := tipoOK
-        } else {
-            errorSintactico(16);
-            return Tipo.ERROR;
-        }
-    }
-
-    public String operandoLog() throws IOException, NullTokenException {
-        if (sigToken.getTipoToken().equals(Lista_tokens.id)) {
-            escribir(43);
-            int pos = posId(sigToken);                                  // SEM
-            int linea = lineaActual();                              // SEM
-            equiparar(Lista_tokens.id);
-            return sem.buscaTipoTS(pos, linea);                     // SEM: OperandoLog.tipo = buscaTipoTS(id.pos)
-        } else if (sigToken.getTipoToken().equals(Lista_tokens.parentesisA)) {
-            escribir(44);
-            equiparar(Lista_tokens.parentesisA);
-            String c = condicion();                                 // SEM
-            equiparar(Lista_tokens.parentesisC);
-            return c;                                               // SEM: OperandoLog.tipo = Condicion.tipo
-        } else {
-            errorSintactico(17);
-            return Tipo.ERROR;
-        }
-    }
-
     // SEM: TipoRetorno.tipo (void es Tipo.VOID, no vacio)
     public String tipoRetorno() throws IOException, NullTokenException {
         if (sigToken.getTipoToken().equals(Lista_tokens.VOID)) {
-            escribir(59);
+            escribir(54);
             equiparar(Lista_tokens.VOID);
             return Tipo.VOID;
         } else if (First_Follow.TIPOFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
-            escribir(58);
+            escribir(53);
             return tipo();
         } else {
             errorSintactico(18);

@@ -67,15 +67,6 @@ public static final Set<String> SENTCOMPFIRST() {
     return Set.of(Lista_tokens.DO);
 }
 
-public static final Set<String> CONDICIONFIRST() {
-    return Set.of(Lista_tokens.parentesisA, Lista_tokens.id);
-}
-
-
-public static final Set<String> OPERANDOLOGFIRST() {
-    return Set.of(Lista_tokens.parentesisA, Lista_tokens.id);
-}
-
 public static final Set<String> FUNCFIRST() {
     return Set.of(Lista_tokens.FUNCTION);
 }
@@ -128,10 +119,6 @@ public static final Set<String> EXMENOS_FIRST() {
 
 public static final Set<String> EXFINAL_FIRST() {
     return Set.of(Lista_tokens.parentesisA,"lambda");
-}
-
-public static final Set<String> RESTOCONDICIONFIRST() {
-    return Set.of(Lista_tokens.and,"lambda");
 }
 
 }

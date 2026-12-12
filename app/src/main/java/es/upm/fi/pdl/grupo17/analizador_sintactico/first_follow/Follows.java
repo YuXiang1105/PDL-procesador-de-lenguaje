@@ -37,10 +37,6 @@ public class Follows {
         return Set.of(Lista_tokens.and, Lista_tokens.parentesisC, Lista_tokens.coma, Lista_tokens.resta,Lista_tokens.puntoComa, Lista_tokens.mayor, Lista_tokens.asignLogico);
     }
 
-    public static final Set<String> RESTOCONDICIONFOLLOW() {
-        return Set.of(Lista_tokens.parentesisC);
-    }
-
     public static final Set<String> ATRIBDECLARACIONFUNCIONFOLLOW() {
         return Set.of(Lista_tokens.parentesisC);
     }
