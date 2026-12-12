@@ -33,11 +33,10 @@ public class A_sint {
     private A_lex analizadorLexico;
     private final A_sem sem; // SEM
 
-    // SEM: ficheroTS es el fichero donde la libreria de TS escribe las tablas
-    public A_sint(FileOutputStream parse, A_lex analizadorLexico, String ficheroTS) {
+    public A_sint(FileOutputStream parse, A_lex analizadorLexico) {
         this.parse = parse;
         this.analizadorLexico = analizadorLexico;
-        this.sem = new A_sem(ficheroTS);              // SEM: S' -> {TSG := CreaTabla(); ...}
+        this.sem = new A_sem();                       // SEM: S' -> {TSG := CreaTabla(); ...}
         analizadorLexico.setSemantico(sem);           // SEM: el lexico inserta los ids en la TS a traves de A_sem
     }
     // Representa las reglas con S, las demas estan en las otras clases
@@ -54,7 +53,6 @@ public class A_sint {
             if (!sigToken.getTipoToken().equals(Lista_tokens.EOF)) {
                 errorSintactico(11);
             }
-            sem.destruirTSG();                                      // SEM: S' -> S {DestruirTS(TSG)}
             return Tipo.OK.equals(tipoS) && !sem.hayErrores();      // SEM (antes: return true)
         } catch (NullTokenException e) {
             return false; // error lexico, ya impreso

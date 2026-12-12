@@ -4,15 +4,16 @@ import java.util.HashMap;
 import java.util.Map;
 
 import es.upm.fi.pdl.grupo17.gestor_errores.GestorErroresSemantico;
+import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.tslib.TS_Gestor;
 
 public class A_sem {
 
     // nombres de los atributos de la TS (se definen en el constructor)
-    private static final String ATR_DESPL="despl";
-    private static final String ATR_NUM="numParam";
-    private static final String ATR_PARAM ="tipoParam";
-    private static final String ATR_RET="tipoRetorno";
+    private static final String ATR_DESPL="Despl";
+    private static final String ATR_NUM="NumParam";
+    private static final String ATR_PARAM ="TipoParam";
+    private static final String ATR_RET="TipoDev";
 
     private final TS_Gestor ts;
     private boolean zonaDecl = false;   // S' : zonadecl := false
@@ -24,14 +25,8 @@ public class A_sem {
     private final Map<Integer, String> nombresG = new HashMap<>();
     private final Map<Integer, String> nombresL = new HashMap<>();
 
-    public A_sem(String ficheroTS) {
-        ts = new TS_Gestor(ficheroTS);
-        ts.createTPalabrasReservadas();
-        ts.createAtributo(ATR_DESPL, TS_Gestor.DescripcionAtributo.DIR, TS_Gestor.TipoDatoAtributo.ENTERO);
-        ts.createAtributo(ATR_NUM, TS_Gestor.DescripcionAtributo.NUM_PARAM, TS_Gestor.TipoDatoAtributo.ENTERO);
-        ts.createAtributo(ATR_PARAM, TS_Gestor.DescripcionAtributo.TIPO_PARAM, TS_Gestor.TipoDatoAtributo.LISTA);
-        ts.createAtributo(ATR_RET, TS_Gestor.DescripcionAtributo.TIPO_RET, TS_Gestor.TipoDatoAtributo.CADENA);
-        ts.createTSGlobal();
+    public A_sem() {
+        ts = TSMain.gestor;
     }
 
     private static void error(int linea, String msg) {
@@ -90,13 +85,6 @@ public class A_sem {
         return pos;
     }
 
-    // Vuelca la tabla global al fichero de la TS y la destruye. 
-    public void destruirTSG() {
-        ts.write(TS_Gestor.Tabla.GLOBAL);
-        ts.destroy(TS_Gestor.Tabla.GLOBAL);
-        ts.destroy(TS_Gestor.Tabla.PALRES);
-    }
-    
     public String buscaTipoTS(int pos, int linea) {
         String t = ts.getTipo(pos);
         if (t == null) {
@@ -116,7 +104,7 @@ public class A_sem {
     }
 
     public void crearTSL() {
-        comprobar(ts.createTSLocal(), "createTSLocal");
+        TSMain.abrirLocal();
         hayTSL = true;
         desplL = 0;
         nombresL.clear();
@@ -159,8 +147,7 @@ public class A_sem {
                 error(linea, "La funcion '" + f + "' devuelve " + cuerpo.tipoRet + " pero se declaro " + retorno);
             }
         }
-        ts.write(TS_Gestor.Tabla.LOCAL);
-        ts.destroy(TS_Gestor.Tabla.LOCAL);
+        TSMain.cerrarLocal();
         hayTSL = false;
         nombresL.clear();
         return (Tipo.OK.equals(cuerpo.tipo) && retOk && !Tipo.ERROR.equals(params)) ? Tipo.OK : Tipo.ERROR;
