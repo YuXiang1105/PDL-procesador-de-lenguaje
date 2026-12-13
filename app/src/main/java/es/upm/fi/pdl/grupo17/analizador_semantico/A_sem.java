@@ -357,7 +357,7 @@ public class A_sem {
                 + " (recibe " + exMenos + " y " + resto + ")");
         return Tipo.ERROR;
     }
-
+    // El operador > no es asociativo en nuestra gramatica
     public String exMayor_(String exMenos, String resto, int linea) {
         if (exMenos.equals(Tipo.ERROR) || resto.equals(Tipo.ERROR)) return Tipo.ERROR;
         if (!resto.equals(Tipo.VACIO)) {
