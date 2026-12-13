@@ -7,11 +7,11 @@ public class GestorErroresSintactico {
 
     private static int numErroresSintacticos = 0;
 
-    public static void errores_sintactico(int codigo, String encontrado, int linea, int columna) {
+    public static void errores_sintactico(int codigo, String encontrado, String esperadoToken, int linea, int columna) {
         String mensaje;
         switch (codigo) {
             case 1:
-                mensaje = "Token inesperado: encontrado '" + encontrado + "'";
+                mensaje = "Se esperaba '" + esperadoToken + "', encontrado '" + encontrado + "'";
                 break;
             case 2:
                 mensaje = "Se esperaba id, echo, prompt, return, if, let, do, function o EOF, encontrado '" + encontrado + "'";
