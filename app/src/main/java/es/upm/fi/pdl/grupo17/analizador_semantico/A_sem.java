@@ -19,7 +19,8 @@ public class A_sem {
     private int desplG = 0;
     private int desplL = 0;
 
-    // Guardamos los lexemas porque la TS no devuelve el nombre a partir de la posicion
+    // La TS de la practica no tiene metodo para recuperar el lexema a partir de la posicion, asi que
+    // hemos decidido guardarlos aqui para poder poner el nombre de la variable en los mensajes de error.
     private HashMap<Integer, String> nombresG = new HashMap<>();
     private HashMap<Integer, String> nombresL = new HashMap<>();
 
