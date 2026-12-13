@@ -217,15 +217,18 @@ public class A_sem {
 
     public Atributos sentIf(String tipoExpr, Atributos s1, int linea) {
         if (!Tipo.ERROR.equals(tipoExpr) && !Tipo.LOGICO.equals(tipoExpr)) {
-            error(linea, "La condicion del if debe ser " + Tipo.LOGICO + " (es " + tipoExpr + ")");
+            error(linea, "La condicion del if debe ser " + Tipo.LOGICO + " (es "+ tipoExpr+")");
         }
         boolean ok = Tipo.LOGICO.equals(tipoExpr) && Tipo.OK.equals(s1.tipo);
         return new Atributos(ok ? Tipo.OK : Tipo.ERROR, s1.tipoRet);
     }
 
-    public Atributos sentComp(Atributos cuerpo, String tipoCond) {
-        boolean ok = Tipo.OK.equals(cuerpo.tipo) && Tipo.LOGICO.equals(tipoCond);
-        return new Atributos(ok ? Tipo.OK : Tipo.ERROR, cuerpo.tipoRet);
+    public Atributos sentComp(Atributos cuerpo, String tipoCond, int linea) {
+    if (!Tipo.ERROR.equals(tipoCond) && !Tipo.LOGICO.equals(tipoCond)) {
+        error(linea, "La condicion del while debe ser " + Tipo.LOGICO + " (es " + tipoCond + ")");
+    }
+    boolean ok = Tipo.OK.equals(cuerpo.tipo) && Tipo.LOGICO.equals(tipoCond);
+    return new Atributos(ok ? Tipo.OK : Tipo.ERROR, cuerpo.tipoRet);
     }
 
     public Atributos cuerpo(Atributos sent, Atributos resto, int linea) {

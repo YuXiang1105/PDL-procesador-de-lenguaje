@@ -577,7 +577,7 @@ public class A_sint {
         String cond = expr();                                       // SEM: SentComp -> while ( Expr )
         equiparar(Lista_tokens.parentesisC);
         equiparar(Lista_tokens.puntoComa);
-        return sem.sentComp(cuerpo, cond);                          // SEM
+        return sem.sentComp(cuerpo, cond, lineaActual());                       // SEM
     }
 
     // SEM: TipoRetorno.tipo (void es Tipo.VOID, no vacio)
