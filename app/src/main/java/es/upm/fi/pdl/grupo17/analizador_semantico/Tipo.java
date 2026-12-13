@@ -1,57 +1,70 @@
 package es.upm.fi.pdl.grupo17.analizador_semantico;
 
+import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.Collections;
 import java.util.List;
 
-public final class Tipo {
-    public static final String ENTERO  = "entero";        
-    public static final String REAL    = "real";          
-    public static final String LOGICO  = "l\u00f3gico";   
-    public static final String CADENA  = "cadena";        
-    public static final String FUNCION = "funci\u00f3n";  
-    public static final String VOID    = "void";          
-    public static final String VACIO   = "vacio";         
-    public static final String OK      = "tipo_ok";       
-    public static final String ERROR   = "tipo_error";    
+public class Tipo {
+    public static final String ENTERO = "entero";
+    public static final String REAL = "real";
+    public static final String LOGICO = "lógico";
+    public static final String CADENA = "cadena";
+    public static final String FUNCION = "función";
+    public static final String VOID = "void";
+    public static final String VACIO = "vacio";
+    public static final String OK = "tipo_ok";
+    public static final String ERROR = "tipo_error";
 
-    private static final String SEP = " x ";              
-
-    private Tipo() {}
+    private static final String SEP = " x ";
 
     public static boolean esNumerico(String t) {
-        return ENTERO.equals(t) || REAL.equals(t);
+        return t.equals(ENTERO) || t.equals(REAL);
     }
 
     public static boolean esEntradaSalida(String t) {
-        return esNumerico(t) || CADENA.equals(t);
+        return esNumerico(t) || t.equals(CADENA);
     }
 
     public static String ambosOk(String a, String b) {
-        return (OK.equals(a) && OK.equals(b)) ? OK : ERROR;
+        if (a.equals(OK) && b.equals(OK)) {
+            return OK;
+        }
+        return ERROR;
     }
 
     public static String producto(String t, String resto) {
-        return VACIO.equals(resto) ? t : t + SEP + resto;
+        if (resto.equals(VACIO)) {
+            return t;
+        }
+        return t + SEP + resto;
     }
 
     public static List<String> separar(String producto) {
-        if (producto == null || VACIO.equals(producto) || ERROR.equals(producto)) return Collections.emptyList();
+        if (producto == null || producto.equals(VACIO) || producto.equals(ERROR)) {
+            return new ArrayList<>();
+        }
         return Arrays.asList(producto.split(SEP));
     }
 
     public static String juntar(String[] tipos) {
-        if (tipos == null || tipos.length == 0) return VACIO;
+        if (tipos == null || tipos.length == 0) {
+            return VACIO;
+        }
         return String.join(SEP, tipos);
     }
 
     public static int ancho(String t) {
         switch (t) {
-            case CADENA: return 16;
-            case ENTERO: return 4;
-            case LOGICO: return 1;
-            case REAL:   return 8;
-            default:     return 0;
+            case ENTERO:
+                return 4;
+            case REAL:
+                return 8;
+            case LOGICO:
+                return 1;
+            case CADENA:
+                return 16;
+            default:
+                return 0;
         }
     }
 }
