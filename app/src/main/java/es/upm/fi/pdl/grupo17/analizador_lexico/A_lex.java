@@ -2,7 +2,7 @@ package es.upm.fi.pdl.grupo17.analizador_lexico;
 import java.io.FileOutputStream;
 import java.io.IOException;
 
-import es.upm.fi.pdl.grupo17.analizador_semantico.A_sem; // SEM
+import es.upm.fi.pdl.grupo17.analizador_semantico.A_sem;
 import es.upm.fi.pdl.grupo17.gestor_errores.*;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 
@@ -22,11 +22,9 @@ public class A_lex {
     boolean haAparecidoFunction = false;
     boolean estoyEnFuncion = false;
 
-    // SEM: la TS la gestiona A_sem y es quien decide si el id va a la tabla global o a la local.
-    // Si es null (prueba suelta del lexico, sin parser) se sigue usando el TSMain provisional.
     private A_sem sem;
 
-    public void setSemantico(A_sem sem) { // SEM
+    public void setSemantico(A_sem sem) {
         this.sem = sem;
     }
 
@@ -205,7 +203,6 @@ public Token sacarToken() throws IOException {
                     if (palabraReservada(cadenaRes) != null) {//si es reservada
                         return new Token(palabraReservada(cadenaRes), null, lineaT, columnaT);
                     } else {//si no es reservada
-                        // SEM: antes: TSMain.buscar / TSMain.insertarGlobal. Ahora A_sem decide la tabla (zona_decl, TSL abierta...)
                         int pos;
                         if (sem != null) {
                             pos = sem.posId(cadenaRes);
