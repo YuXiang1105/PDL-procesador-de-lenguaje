@@ -315,7 +315,9 @@ public class A_sem {
     }
 
     // --- Expresiones ---
-
+    // Los metodos acabados en _ resuelven la parte derecha despues del operador
+    // Si van por lambda devuelven VACIO y el metodo padre devuelve el tipo del operador izquierdo
+ 
     public String exAsignLogico(String exAnd, String resto, int linea) {
         if (resto.equals(Tipo.VACIO)) return exAnd;
         if (exAnd.equals(Tipo.ERROR) || resto.equals(Tipo.ERROR)) return Tipo.ERROR;
