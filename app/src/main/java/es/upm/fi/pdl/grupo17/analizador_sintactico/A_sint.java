@@ -57,11 +57,15 @@ public class A_sint {
     private void escribir(int regla) throws IOException {
         parse.write((" " + regla).getBytes());
     }
-    
-    // Imprime el error y para el analisis
+
     private void errorSintactico(int codigo) {
+        errorSintactico(codigo, null);
+    }
+
+    // Imprime el error y para el analisis
+    private void errorSintactico(int codigo, String esperado) {
         GestorErroresSintactico.errores_sintactico(
-                codigo, sigToken.getTipoToken(),
+                codigo, sigToken.getTipoToken(), esperado,
                 analizadorLexico.getLinea(), analizadorLexico.getColumna());
         throw new ErrorSintacticoException();
     }
@@ -77,7 +81,7 @@ public class A_sint {
     private int lineaActual() {
         return analizadorLexico.getLinea();
     }
-    
+
     private void equiparar(String t) throws IOException, NullTokenException {
         if (sigToken == null) {
             throw new NullTokenException();
@@ -88,7 +92,7 @@ public class A_sint {
                 throw new NullTokenException(); // error lexico en el siguiente token
             }
         } else {
-            errorSintactico(1);
+            errorSintactico(1, t);
         }
     }
 
@@ -117,7 +121,6 @@ public class A_sint {
             errorSintactico(2);
             return Tipo.ERROR;
         }
-
     }
 
     public String func() throws IOException, NullTokenException {
@@ -317,7 +320,7 @@ public class A_sint {
             equiparar(Lista_tokens.parentesisC);
             return t;
         } else {
-            errorSintactico(20);
+            errorSintactico(15);
             return Tipo.ERROR;
         }
     }
