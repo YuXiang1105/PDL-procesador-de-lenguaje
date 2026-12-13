@@ -6,6 +6,10 @@ import es.upm.fi.pdl.grupo17.gestor_errores.GestorErroresSemantico;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.tslib.TS_Gestor;
 
+
+ // En vez de lanzar excepciones al primer fallo, propagamos Tipo.ERROR hacia arriba
+ // para poder detectar varios errores semanticos independientes en una misma pasada.
+ 
 public class A_sem {
 
     private static final String ATR_DESPL="Despl";
@@ -14,7 +18,7 @@ public class A_sem {
     private static final String ATR_RET="TipoDev";
 
     private TS_Gestor ts;
-    private boolean zonaDecl = false;
+    private boolean zonaDecl = false; // true cuando el sintactico esta leyendo un let o cabecera de funcion
     private boolean hayTSL = false;
     private int desplG = 0;
     private int desplL = 0;
@@ -28,6 +32,8 @@ public class A_sem {
         ts = TSMain.gestor;
     }
 
+    // --- Auxiliares y gestion de TS ---
+
     private void error(int linea, String msg) {
         GestorErroresSemantico.error(linea, msg);
     }
@@ -36,6 +42,7 @@ public class A_sem {
         return GestorErroresSemantico.hayErrores();
     }
 
+    // En la libreria de la TS las posiciones > 0 son de la global y < 0 de la local
     private String getNombre(int pos) {
         String n;
         if (pos > 0) {
@@ -71,6 +78,8 @@ public class A_sem {
         zonaDecl = valor;
     }
 
+    // Lo llama el lexico al leer un id. Si estamos declarando lo mete en la tabla actual.
+    // Si no, lo busca y si no existe lo mete en la global sin el tipo.
     public int posId(String lexema) {
         int pos;
         if (zonaDecl) {
@@ -105,6 +114,8 @@ public class A_sem {
         return t;
     }
 
+    // --- Declaraciones y funciones ---
+
     public String declaracion(int pos, String tipo, int linea) {
         if (ts.getTipo(pos) != null) {
             error(linea, getNombre(pos) + " ya esta declarado");
@@ -133,6 +144,7 @@ public class A_sem {
         return Tipo.producto(tipo, resto);
     }
 
+    // Se rellena antes de analizar el cuerpo por si la funcion es recursiva
     public void anadirTipoFuncion(int pos, String params, String retorno, int linea) {
         if (ts.getTipo(pos) != null) {
             error(linea, "El identificador '" + getNombre(pos) + "' ya esta declarado");
@@ -161,6 +173,7 @@ public class A_sem {
             }
         }
 
+        // Cerramos la local siempre, aunque haya habido errores dentro
         TSMain.cerrarLocal();
         hayTSL = false;
         nombresL.clear();
@@ -170,6 +183,8 @@ public class A_sem {
         }
         return Tipo.ERROR;
     }
+
+    // --- Llamadas y sentencias ---
 
     public String atribLlamada(String tipoExpr, String tipoResto) {
         if (tipoExpr.equals(Tipo.ERROR) || tipoResto.equals(Tipo.ERROR)) {
@@ -298,6 +313,8 @@ public class A_sem {
         String t = Tipo.ambosOk(tipoDecl, resto.tipo);
         return new Atributos(t, resto.tipoRet);
     }
+
+    // --- Expresiones ---
 
     public String exAsignLogico(String exAnd, String resto, int linea) {
         if (resto.equals(Tipo.VACIO)) return exAnd;
