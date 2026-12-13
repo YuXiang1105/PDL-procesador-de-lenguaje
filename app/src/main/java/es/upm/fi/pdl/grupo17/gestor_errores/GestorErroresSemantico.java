@@ -7,7 +7,7 @@ public class GestorErroresSemantico {
 
     public static void error(int linea, String mensaje) {
         numErrores++;
-        System.err.println("Error semantico (linea " + linea + "): " + mensaje);
+        System.err.println("Error semántico en la línea " + linea + ": " + mensaje);
     }
 
     public static boolean hayErrores() {
