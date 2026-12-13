@@ -5,6 +5,8 @@ import java.util.Arrays;
 import java.util.List;
 
 public class Tipo {
+    // Hemos valorado usar un enum para los tipos, pero como la libreria de la TS recibe y devuelve
+    // directamente Strings, usar constantes nos ahorra estar convirtiendo tipos todo el rato.
     public static final String ENTERO = "entero";
     public static final String REAL = "real";
     public static final String LOGICO = "lógico";
