@@ -8,77 +8,71 @@ public class GestorErroresSintactico {
     private static int numErroresSintacticos = 0;
 
     public static void errores_sintactico(int codigo, String encontrado, int linea, int columna) {
-        String esperado = null;
+        String mensaje;
         switch (codigo) {
             case 1:
-                esperado = "el token correspondiente";
+                mensaje = "Token inesperado: encontrado '" + encontrado + "'";
                 break;
             case 2:
-                esperado = "id, echo, prompt, return, if, let, do, function o EOF";
+                mensaje = "Se esperaba id, echo, prompt, return, if, let, do, function o EOF, encontrado '" + encontrado + "'";
                 break;
             case 3:
-                esperado = "id, echo, prompt, return o if";
+                mensaje = "Se esperaba id, echo, prompt, return o if, encontrado '" + encontrado + "'";
                 break;
             case 4:
-                esperado = "'=' o '('";
+                mensaje = "Se esperaba '=' o '(', encontrado '" + encontrado + "'";
                 break;
             case 5:
-                esperado = "una expresion o ';'";
+                mensaje = "Se esperaba una expresión o ';', encontrado '" + encontrado + "'";
                 break;
             case 6:
-                esperado = "una expresion o ')'";
+                mensaje = "Se esperaba una expresión o ')', encontrado '" + encontrado + "'";
                 break;
             case 7:
-                esperado = "',' o ')'";
+                mensaje = "Se esperaba ',' o ')', encontrado '" + encontrado + "'";
                 break;
             case 8:
-                esperado = "id, constante o '('";
+                mensaje = "Se esperaba id, constante o '(', encontrado '" + encontrado + "'";
                 break;
             case 9:
-                esperado = "string, int, boolean o float";
+                mensaje = "Se esperaba string, int, boolean o float, encontrado '" + encontrado + "'";
                 break;
             case 10:
-                esperado = "un operador o fin de expresion";
+                mensaje = "Se esperaba un operador o fin de expresión, encontrado '" + encontrado + "'";
                 break;
             case 11:
-                esperado = "fin de fichero (EOF)";
+                mensaje = "Se esperaba fin de fichero (EOF), encontrado '" + encontrado + "'";
                 break;
             case 12:
-                esperado = "id, void o ')'";
+                mensaje = "Se esperaba id, void o ')', encontrado '" + encontrado + "'";
                 break;
             case 13:
-                esperado = "',' o ')'";
+                mensaje = "Se esperaba ',' o ')', encontrado '" + encontrado + "'";
                 break;
             case 14:
-                esperado = "id, echo, prompt, return, if, let, do o '}'";
+                mensaje = "Se esperaba id, echo, prompt, return, if, let, do o '}', encontrado '" + encontrado + "'";
                 break;
             case 15:
-                esperado = "id o '('";
+                mensaje = "Se esperaba id o '(', encontrado '" + encontrado + "'";
                 break;
             case 16:
-                esperado = "'&&' o ')'";
+                mensaje = "Se esperaba '&&' o ')', encontrado '" + encontrado + "'";
                 break;
             case 17:
-                esperado = "id o '('";
+                mensaje = "Se esperaba id o '(', encontrado '" + encontrado + "'";
                 break;
             case 18:
-                esperado = "void, string, int, boolean o float";
+                mensaje = "Se esperaba void, string, int, boolean o float, encontrado '" + encontrado + "'";
                 break;
             case 19:
-                esperado = "'(' condicion ')'";
+                mensaje = "Se esperaba '(' condición ')', encontrado '" + encontrado + "'";
                 break;
             default:
+                mensaje = "Error sintáctico desconocido: código " + codigo;
                 break;
         }
-
         numErroresSintacticos++;
-        if (esperado != null) {
-            System.err.println("Error sintactico (linea " + linea + ", columna " + columna + "): se esperaba "
-                    + esperado + ", encontrado '" + encontrado + "'");
-        } else {
-            System.err.println("Error sintactico (linea " + linea + ", columna " + columna
-                    + "): token inesperado '" + encontrado + "' (codigo " + codigo + ")");
-        }
+        System.err.println("Error sintáctico " + codigo + " en la línea " + linea + ", columna " + columna + ": " + mensaje);
     }
 
     public static int getNumErroresSintacticos() {
