@@ -16,6 +16,7 @@ public class A_sem {
     private static final String ATR_NUM="NumParam";
     private static final String ATR_PARAM ="TipoParam";
     private static final String ATR_RET="TipoDev";
+    private static final String ATR_ETIQ="Etiq";
 
     private TS_Gestor ts;
     private boolean zonaDecl = false; // true cuando el sintactico esta leyendo un let o cabecera de funcion
@@ -132,16 +133,15 @@ public class A_sem {
         nombresL.clear();
     }
 
-    public String parametro(int pos, String tipo, String resto, int linea) {
+    // Se llama antes de analizar el resto de parametros para que los desplazamientos
+    // sigan el orden de declaracion
+    public String parametro(int pos, String tipo, int linea) {
         if (ts.getTipo(pos) != null) {
             error(linea, "El parametro '" + getNombre(pos) + "' esta duplicado");
             return Tipo.ERROR;
         }
         insertarVariable(pos, tipo);
-        if (resto.equals(Tipo.ERROR)) {
-            return Tipo.ERROR;
-        }
-        return Tipo.producto(tipo, resto);
+        return tipo;
     }
 
     // Se rellena antes de analizar el cuerpo por si la funcion es recursiva
@@ -155,6 +155,7 @@ public class A_sem {
         ts.setValorAtributoEnt(pos, ATR_NUM, ps.length);
         ts.setValorAtributoLista(pos, ATR_PARAM, ps);
         ts.setValorAtributoCad(pos, ATR_RET, retorno);
+        ts.setValorAtributoCad(pos, ATR_ETIQ, "Et_" + getNombre(pos));
     }
 
     public String finalizarFuncion(int pos, String params, Atributos cuerpo, String retorno, int linea) {
