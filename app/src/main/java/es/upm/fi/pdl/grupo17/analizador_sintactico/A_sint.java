@@ -78,8 +78,9 @@ public class A_sint {
         }
     }
 
+    // Linea del token actual (el lexico ya puede haber avanzado a la siguiente)
     private int lineaActual() {
-        return analizadorLexico.getLinea();
+        return sigToken.getLinea();
     }
 
     private void equiparar(String t) throws IOException, NullTokenException {
@@ -154,8 +155,9 @@ public class A_sint {
             int linea = lineaActual();
             equiparar(Lista_tokens.id);
             String t = tipo();
+            String p = sem.parametro(pos, t, linea); // antes de la recursion
             String resto = restoAtribDeclaracionFuncion();
-            return sem.parametro(pos, t, resto, linea);
+            return sem.atribLlamada(p, resto);
         } else if (sigToken.getTipoToken().equals(Lista_tokens.VOID)) {
             escribir(55);
             equiparar(Lista_tokens.VOID);
@@ -177,8 +179,9 @@ public class A_sint {
             int linea = lineaActual();
             equiparar(Lista_tokens.id);
             String t = tipo();
+            String p = sem.parametro(pos, t, linea); // antes de la recursion
             String resto = restoAtribDeclaracionFuncion();
-            return sem.parametro(pos, t, resto, linea);
+            return sem.atribLlamada(p, resto);
         } else if (Follows.RESTOATRIBDECLARACIONFUNCIONFOLLOW().contains(sigToken.getTipoToken())) {
             escribir(43);
             return Tipo.VACIO;
@@ -551,10 +554,11 @@ public class A_sint {
         equiparar(Lista_tokens.llaveC);
         equiparar(Lista_tokens.WHILE);
         equiparar(Lista_tokens.parentesisA);
+        int linea = lineaActual(); // linea de la condicion
         String cond = expr();
         equiparar(Lista_tokens.parentesisC);
         equiparar(Lista_tokens.puntoComa);
-        return sem.sentComp(cuerpo, cond, lineaActual());
+        return sem.sentComp(cuerpo, cond, linea);
     }
 
     public String tipoRetorno() throws IOException, NullTokenException {
