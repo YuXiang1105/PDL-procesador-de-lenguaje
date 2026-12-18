@@ -9,7 +9,7 @@ import es.upm.fi.pdl.grupo17.tabla_simbolos.tslib.TS_Gestor;
 
  // En vez de lanzar excepciones al primer fallo, propagamos Tipo.ERROR hacia arriba
  // para poder detectar varios errores semanticos independientes en una misma pasada.
- 
+
 public class A_sem {
 
     private static final String ATR_DESPL="Despl";
@@ -62,6 +62,21 @@ public class A_sem {
             return "sin argumentos";
         }
         return producto;
+    }
+
+    // Adapta tipos internos a lo que escribe tslib en TipoParam/TipoRetorno (sin normalizar())
+    private String aTipoTS(String t) {
+        if (t == null) return null;
+        if (t.equals(Tipo.LOGICO)) return "logico";
+        if (t.equals(Tipo.VOID)) return Tipo.VACIO;
+        return t;
+    }
+
+    private String desdeTipoTS(String t) {
+        if (t == null) return null;
+        if (t.equals("logico")) return Tipo.LOGICO;
+        if (t.equals(Tipo.VACIO)) return Tipo.VOID;
+        return t;
     }
 
     private void insertarVariable(int pos, String tipo) {
@@ -152,9 +167,12 @@ public class A_sem {
         }
         ts.setTipo(pos, Tipo.FUNCION);
         String[] ps = Tipo.separar(params).toArray(new String[0]);
+        for (int i = 0; i < ps.length; i++) {
+            ps[i] = aTipoTS(ps[i]);
+        }
         ts.setValorAtributoEnt(pos, ATR_NUM, ps.length);
         ts.setValorAtributoLista(pos, ATR_PARAM, ps);
-        ts.setValorAtributoCad(pos, ATR_RET, retorno);
+        ts.setValorAtributoCad(pos, ATR_RET, aTipoTS(retorno));
         ts.setValorAtributoCad(pos, ATR_ETIQ, "Et_" + getNombre(pos));
     }
 
@@ -208,7 +226,12 @@ public class A_sem {
             return Tipo.ERROR;
         }
 
-        String esperado = Tipo.juntar(ts.getValorAtributoLista(pos, ATR_PARAM));
+        String[] paramsTS = ts.getValorAtributoLista(pos, ATR_PARAM);
+        String[] paramsInt = new String[paramsTS == null ? 0 : paramsTS.length];
+        for (int i = 0; i < paramsInt.length; i++) {
+            paramsInt[i] = desdeTipoTS(paramsTS[i]);
+        }
+        String esperado = Tipo.juntar(paramsInt);
         if (!esperado.equals(tipoArgs)) {
             error(linea, "Llamada a '" + getNombre(pos) + "': se esperaba (" + mostrarArgs(esperado)
                     + ") y se recibe (" + mostrarArgs(tipoArgs) + ")");
@@ -219,7 +242,7 @@ public class A_sem {
         if (ret == null) {
             return Tipo.ERROR;
         }
-        return ret;
+        return desdeTipoTS(ret);
     }
 
     public String llamadaSentencia(int pos, String tipoArgs, int linea) {
@@ -242,6 +265,22 @@ public class A_sem {
             return Tipo.OK;
         }
         error(linea, "Asignacion incompatible: '" + getNombre(pos) + "' es " + tipoId + " y la expresion es " + tipoExpr);
+        return Tipo.ERROR;
+    }
+
+    public String asignacionLogica(int pos, String tipoExpr, int linea) {
+        String tipoId = buscaTipoTS(pos, linea);
+        if (tipoId.equals(Tipo.ERROR) || tipoExpr.equals(Tipo.ERROR)) {
+            return Tipo.ERROR;
+        }
+        if (tipoId.equals(Tipo.FUNCION)) {
+            error(linea, "No se puede asignar a la funcion '" + getNombre(pos) + "'");
+            return Tipo.ERROR;
+        }
+        if (tipoId.equals(Tipo.LOGICO) && tipoExpr.equals(Tipo.LOGICO)) {
+            return Tipo.OK;
+        }
+        error(linea, "Asignacion logica incompatible: '" + getNombre(pos) + "' es " + tipoId + " y la expresion es " + tipoExpr);
         return Tipo.ERROR;
     }
 
@@ -318,7 +357,7 @@ public class A_sem {
     // --- Expresiones ---
     // Los metodos acabados en _ resuelven la parte derecha despues del operador
     // Si van por lambda devuelven VACIO y el metodo padre devuelve el tipo del operador izquierdo
- 
+
     public String exAsignLogico(String exAnd, String resto, int linea) {
         if (resto.equals(Tipo.VACIO)) return exAnd;
         if (exAnd.equals(Tipo.ERROR) || resto.equals(Tipo.ERROR)) return Tipo.ERROR;
