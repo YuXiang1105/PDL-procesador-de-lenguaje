@@ -5,12 +5,23 @@ import es.upm.fi.pdl.grupo17.analizador_lexico.Lista_tokens;
 codigo duplicado
 */
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import es.upm.fi.pdl.grupo17.tabla_simbolos.tslib.TS_Gestor;
 
 public class TSMain {
     //EL RESTO DE FUNCIONES, CREAR TABLA LOCAL, BORRAR TABLAS, ETC SE HARAN FUERA DE AQUI
     public static final TS_Gestor gestor = new TS_Gestor("tabla_simbolos.txt");
     private static boolean localAbierta = false; //la clase estatica lo declara inicialmente falso, pero para aclarar
+    private static final Pattern PATRON_TIPO =
+            Pattern.compile("^(\\s*\\+ (?:Tipo|TipoParam\\d+|TipoRetorno):\\s*')([^']+)('.*)$");
     // He encontrado esto y se ejecuta la primera vez que se llama a uno de los metodos
     static{
         //Crear los atributos de la TS
@@ -79,6 +90,42 @@ public class TSMain {
         }
     }
 
+    // Traduce los nombres de tipo exigidos por tslib a los esperados en la salida
+    private static void adaptarTiposSalidaTS(String ruta) {
+        Path path = Paths.get(ruta);
+        try {
+            List<String> lineas = Files.readAllLines(path, StandardCharsets.UTF_8);
+            for (int i = 0; i < lineas.size(); i++) {
+                Matcher m = PATRON_TIPO.matcher(lineas.get(i));
+                if (m.matches()) {
+                    String nuevoTipo;
+                    switch (m.group(2)) {
+                        case "entero":
+                            nuevoTipo = "int";
+                            break;
+                        case "real":
+                            nuevoTipo = "float";
+                            break;
+                        case "logico":
+                        case "lógico":
+                            nuevoTipo = "boolean";
+                            break;
+                        case "cadena":
+                            nuevoTipo = "string";
+                            break;
+                        default:
+                            nuevoTipo = m.group(2);
+                            break;
+                    }
+                    lineas.set(i, m.group(1) + nuevoTipo + m.group(3));
+                }
+            }
+            Files.write(path, lineas, StandardCharsets.UTF_8);
+        } catch (IOException e) {
+            System.err.println("Error al adaptar los tipos en " + ruta + ": " + e.getMessage());
+        }
+    }
+
     //NOTA, SE DEBE USAR cerrarLocal() ANTES DE USAR ESTE SI EXISTE LA TABLA,
     //Escribe en el archivo de output de TS y cierra las tablas, solo se debe usar 1 vez
     public static void cerrarYEscribirEnOutput() {
@@ -86,6 +133,7 @@ public class TSMain {
     gestor.write(TS_Gestor.Tabla.GLOBAL);
     gestor.destroy(TS_Gestor.Tabla.GLOBAL);
     gestor.destroy(TS_Gestor.Tabla.PALRES);
+    adaptarTiposSalidaTS("tabla_simbolos.txt");
 }
 
 }
