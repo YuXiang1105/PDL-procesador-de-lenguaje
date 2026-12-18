@@ -67,6 +67,7 @@ public class Tipo {
                 return 64;
             default:
                 return 0;
+            }
         }
     }
 }
