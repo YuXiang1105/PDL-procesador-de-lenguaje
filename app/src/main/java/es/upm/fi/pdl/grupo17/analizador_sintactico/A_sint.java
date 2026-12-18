@@ -67,9 +67,10 @@ public class A_sint {
     private void errorSintactico(int codigo, String esperado) {
         String tipoToken = (sigToken != null) ? sigToken.getTipoToken() : "";
         int linea = (sigToken != null) ? sigToken.getLinea() : analizadorLexico.getLinea();
+        int columna = (sigToken != null) ? sigToken.getColumna() : analizadorLexico.getColumna();
         GestorErroresSintactico.errores_sintactico(
                 codigo, tipoToken, esperado,
-                linea, analizadorLexico.getColumna());
+                linea, columna);
         throw new ErrorSintacticoException();
     }
 
@@ -251,7 +252,7 @@ public class A_sint {
         } else if (sigToken.getTipoToken().equals(Lista_tokens.IF)) {
             escribir(58);
             equiparar(Lista_tokens.IF);
-            // El error sintactico era diferente para el caso 19, lo he hecho asi justo para el if
+            // El error sintactico era diferente para el caso 17, lo he hecho asi justo para el if
             if (sigToken.getTipoToken().equals(Lista_tokens.parentesisA)) {
                 equiparar(Lista_tokens.parentesisA);
                 if (First_Follow.EXPRFIRSTFOLLOW().contains(sigToken.getTipoToken())) {
@@ -262,13 +263,13 @@ public class A_sint {
                         Atributos s1 = sentSimple();
                         res = sem.sentIf(e, s1, linea);
                     } else {
-                        errorSintactico(19);
+                        errorSintactico(17);
                     }
                 } else {
-                    errorSintactico(19);
+                    errorSintactico(17);
                 }
             } else {
-                errorSintactico(19);
+                errorSintactico(17);
             }
         } else { // else del No terminal total, no del "if"
             errorSintactico(3);
@@ -578,7 +579,7 @@ public class A_sint {
             escribir(53);
             return tipo();
         } else {
-            errorSintactico(18);
+            errorSintactico(16);
             return Tipo.ERROR;
         }
     }
