@@ -274,14 +274,20 @@ public class A_sint {
         return res;
     }
 
-    public String sentSimpleID(int pos, int linea) throws IOException, NullTokenException{
+  public String sentSimpleID(int pos, int linea) throws IOException, NullTokenException {
         String res = Tipo.ERROR;
-        if(sigToken.getTipoToken().equals(Lista_tokens.igual)) {
+        if (sigToken.getTipoToken().equals(Lista_tokens.igual)) {
             escribir(10);
             equiparar(Lista_tokens.igual);
             String e = expr();
             equiparar(Lista_tokens.puntoComa);
             res = sem.asignacion(pos, e, linea);
+        } else if (sigToken.getTipoToken().equals(Lista_tokens.asignLogico)) {
+            escribir(59);
+            equiparar(Lista_tokens.asignLogico);
+            String e = expr();
+            equiparar(Lista_tokens.puntoComa);
+            res = sem.asignacionLogica(pos, e, linea);
         } else if (sigToken.getTipoToken().equals(Lista_tokens.parentesisA)) {
             escribir(11);
             equiparar(Lista_tokens.parentesisA);
