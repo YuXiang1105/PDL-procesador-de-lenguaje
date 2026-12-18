@@ -55,16 +55,10 @@ public class GestorErroresSintactico {
             case 15:
                 mensaje = "Se esperaba id o '(', encontrado '" + encontrado + "'";
                 break;
-            case 16: // Sin uso en A_sint.java actual
-                mensaje = "Se esperaba '&&' o ')', encontrado '" + encontrado + "'";
-                break;
-            case 17: // Sin uso en A_sint.java actual
-                mensaje = "Se esperaba id o '(', encontrado '" + encontrado + "'";
-                break;
-            case 18:
+            case 16:
                 mensaje = "Se esperaba void, string, int, boolean o float, encontrado '" + encontrado + "'";
                 break;
-            case 19:
+            case 17:
                 mensaje = "Se esperaba '(' expresión ')', encontrado '" + encontrado + "'";
                 break;
             default:
