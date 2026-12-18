@@ -20,7 +20,7 @@ public class GestorErroresSintactico {
                 mensaje = "Se esperaba id, echo, prompt, return o if, encontrado '" + encontrado + "'";
                 break;
             case 4:
-                mensaje = "Se esperaba '=' o '(', encontrado '" + encontrado + "'";
+                mensaje = "Se esperaba '=', '|=' o '(', encontrado '" + encontrado + "'";
                 break;
             case 5:
                 mensaje = "Se esperaba una expresión o ';', encontrado '" + encontrado + "'";
@@ -55,17 +55,17 @@ public class GestorErroresSintactico {
             case 15:
                 mensaje = "Se esperaba id o '(', encontrado '" + encontrado + "'";
                 break;
-            case 16:
+            case 16: // Sin uso en A_sint.java actual
                 mensaje = "Se esperaba '&&' o ')', encontrado '" + encontrado + "'";
                 break;
-            case 17:
+            case 17: // Sin uso en A_sint.java actual
                 mensaje = "Se esperaba id o '(', encontrado '" + encontrado + "'";
                 break;
             case 18:
                 mensaje = "Se esperaba void, string, int, boolean o float, encontrado '" + encontrado + "'";
                 break;
             case 19:
-                mensaje = "Se esperaba '(' condición ')', encontrado '" + encontrado + "'";
+                mensaje = "Se esperaba '(' expresión ')', encontrado '" + encontrado + "'";
                 break;
             default:
                 mensaje = "Error sintáctico desconocido: código " + codigo;
