@@ -21,6 +21,7 @@ public class A_sem {
     private TS_Gestor ts;
     private boolean zonaDecl = false; // true cuando el sintactico esta leyendo un let o cabecera de funcion
     private boolean hayTSL = false;
+    private String tipoRetornoActual = null;
     private int desplG = 0;
     private int desplL = 0;
 
@@ -79,9 +80,10 @@ public class A_sem {
         return t;
     }
 
+    // Comprobamos pos < 0 porque una variable no declarada usada dentro de una funcion es global
     private void insertarVariable(int pos, String tipo) {
         ts.setTipo(pos, tipo);
-        if (hayTSL) {
+        if (pos < 0) {
             ts.setValorAtributoEnt(pos, ATR_DESPL, desplL);
             desplL += Tipo.ancho(tipo);
         } else {
@@ -92,6 +94,10 @@ public class A_sem {
 
     public void setZonaDecl(boolean valor) {
         zonaDecl = valor;
+    }
+
+    public void setTipoRetornoActual(String retorno) {
+        tipoRetornoActual = retorno;
     }
 
     // Lo llama el lexico al leer un id. Si estamos declarando lo mete en la tabla actual.
@@ -121,11 +127,16 @@ public class A_sem {
         return pos;
     }
 
+    // Si el identificador no esta declarado previamente, se declara implicitamente como global entero
     public String buscaTipoTS(int pos, int linea) {
+        if (pos == 0) {
+            error(linea, "El identificador no se encuentra en la tabla de simbolos");
+            return Tipo.ERROR;
+        }
         String t = ts.getTipo(pos);
         if (t == null) {
-            error(linea, "El identificador '" + getNombre(pos) + "' no esta declarado");
-            return Tipo.ERROR;
+            insertarVariable(pos, Tipo.ENTERO);
+            return Tipo.ENTERO;
         }
         return t;
     }
@@ -144,6 +155,7 @@ public class A_sem {
     public void crearTSL() {
         TSMain.abrirLocal();
         hayTSL = true;
+        tipoRetornoActual = null;
         desplL = 0;
         nombresL.clear();
     }
@@ -177,27 +189,14 @@ public class A_sem {
     }
 
     public String finalizarFuncion(int pos, String params, Atributos cuerpo, String retorno, int linea) {
-        String esperado = retorno.equals(Tipo.VOID) ? Tipo.VACIO : retorno;
-        boolean retOk = cuerpo.tipoRet.equals(esperado);
-
-        // Para no duplicar errores
-        if (cuerpo.tipo.equals(Tipo.OK) && !retOk) {
-            String f = getNombre(pos);
-            if (cuerpo.tipoRet.equals(Tipo.VACIO)) {
-                error(linea, "La funcion '" + f + "' debe devolver " + retorno + " pero no tiene ningun return con valor");
-            } else if (retorno.equals(Tipo.VOID)) {
-                error(linea, "La funcion '" + f + "' es void pero un return devuelve " + cuerpo.tipoRet);
-            } else {
-                error(linea, "La funcion '" + f + "' devuelve " + cuerpo.tipoRet + " pero se declaro " + retorno);
-            }
-        }
-
-        // Cerramos la local siempre, aunque haya habido errores dentro
+        // En PdL-JS no es obligatorio que una funcion tenga sentencia return;
+        // si aparece alguna, su validez ya se ha comprobado en sentReturn.
         TSMain.cerrarLocal();
         hayTSL = false;
+        tipoRetornoActual = null;
         nombresL.clear();
 
-        if (cuerpo.tipo.equals(Tipo.OK) && retOk && !params.equals(Tipo.ERROR)) {
+        if (cuerpo.tipo.equals(Tipo.OK) && !params.equals(Tipo.ERROR)) {
             return Tipo.OK;
         }
         return Tipo.ERROR;
@@ -308,11 +307,34 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    public Atributos sentReturn(Atributos r) {
+    public Atributos sentReturn(Atributos r, int linea) {
+        if (!hayTSL) {
+            error(linea, "La sentencia return solo puede utilizarse dentro de una funcion");
+            return new Atributos(Tipo.ERROR, r.tipoRet);
+        }
         if (r.tipo.equals(Tipo.ERROR)) {
             return new Atributos(Tipo.ERROR, r.tipoRet);
         }
-        return new Atributos(Tipo.OK, r.tipoRet);
+        if (tipoRetornoActual == null) {
+            return new Atributos(Tipo.ERROR, r.tipoRet);
+        }
+        if (tipoRetornoActual.equals(Tipo.VOID)) {
+            if (r.tipoRet.equals(Tipo.VACIO)) {
+                return new Atributos(Tipo.OK, Tipo.VACIO);
+            }
+            error(linea, "Una funcion void no puede devolver un valor en return");
+            return new Atributos(Tipo.ERROR, r.tipoRet);
+        }
+        if (r.tipoRet.equals(Tipo.VACIO)) {
+            error(linea, "La sentencia return debe devolver un valor de tipo " + tipoRetornoActual);
+            return new Atributos(Tipo.ERROR, Tipo.VACIO);
+        }
+        if (r.tipoRet.equals(tipoRetornoActual)) {
+            return new Atributos(Tipo.OK, r.tipoRet);
+        }
+        error(linea, "El tipo devuelto por return (" + r.tipoRet
+                + ") no coincide con el tipo de retorno de la funcion (" + tipoRetornoActual + ")");
+        return new Atributos(Tipo.ERROR, r.tipoRet);
     }
 
     public Atributos sentIf(String tipoExpr, Atributos s1, int linea) {
@@ -340,12 +362,6 @@ public class A_sem {
         if (!sent.tipo.equals(Tipo.OK) || !resto.tipo.equals(Tipo.OK)) {
             return new Atributos(Tipo.ERROR, tipoRet);
         }
-        if (!sent.tipoRet.equals(Tipo.VACIO) && !resto.tipoRet.equals(Tipo.VACIO)
-                && !sent.tipoRet.equals(resto.tipoRet)) {
-            error(linea, "Los return de una misma funcion devuelven tipos distintos ("
-                    + sent.tipoRet + " y " + resto.tipoRet + ")");
-            return new Atributos(Tipo.ERROR, tipoRet);
-        }
         return new Atributos(Tipo.OK, tipoRet);
     }
 
@@ -357,21 +373,6 @@ public class A_sem {
     // --- Expresiones ---
     // Los metodos acabados en _ resuelven la parte derecha despues del operador
     // Si van por lambda devuelven VACIO y el metodo padre devuelve el tipo del operador izquierdo
-
-    public String exAsignLogico(String exAnd, String resto, int linea) {
-        if (resto.equals(Tipo.VACIO)) return exAnd;
-        if (exAnd.equals(Tipo.ERROR) || resto.equals(Tipo.ERROR)) return Tipo.ERROR;
-        if (exAnd.equals(Tipo.LOGICO) && resto.equals(Tipo.LOGICO)) return Tipo.LOGICO;
-        error(linea, "El operador |= requiere operandos " + Tipo.LOGICO + " (recibe " + exAnd + " y " + resto + ")");
-        return Tipo.ERROR;
-    }
-
-    public String exAsignLogico_(String exAsignLogico, int linea) {
-        if (exAsignLogico.equals(Tipo.ERROR)) return Tipo.ERROR;
-        if (exAsignLogico.equals(Tipo.LOGICO)) return Tipo.LOGICO;
-        error(linea, "El operador |= requiere operandos " + Tipo.LOGICO + " (el derecho es " + exAsignLogico + ")");
-        return Tipo.ERROR;
-    }
 
     public String exAnd(String exMayor, String resto, int linea) {
         if (resto.equals(Tipo.VACIO)) return exMayor;
