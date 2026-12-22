@@ -252,8 +252,22 @@ public class A_sem {
     }
 
     public String asignacion(int pos, String tipoExpr, int linea) {
-        String tipoId = buscaTipoTS(pos, linea);
-        if (tipoId.equals(Tipo.ERROR) || tipoExpr.equals(Tipo.ERROR)) {
+        String tipoId = ts.getTipo(pos);
+
+        if (tipoExpr.equals(Tipo.ERROR)) {
+            return Tipo.ERROR;
+        }
+        // Si no esta declarada, hereda el tipo de la expresion
+        if (tipoId == null) {
+            if (Tipo.esEntradaSalida(tipoExpr) || tipoExpr.equals(Tipo.LOGICO)) {
+                insertarVariable(pos, tipoExpr);
+                return Tipo.OK;
+            }
+            error(linea, "Tipo no valido para la variable '" + getNombre(pos) + "'");
+            return Tipo.ERROR;
+        }
+
+        if (tipoId.equals(Tipo.ERROR)) {
             return Tipo.ERROR;
         }
         if (tipoId.equals(Tipo.FUNCION)) {
