@@ -1,5 +1,4 @@
 
-
 Análisis LL1 de prueba.txt 
 
 Analizando símbolo AtribDeclaracionFuncion
@@ -181,7 +180,9 @@ Analizando producción SentSimpleId -> = Expr ;
 FIRST de SentSimpleId -> = Expr ;  =  { = }
 Analizando producción SentSimpleId -> ( AtribLlamadaFuncion ) ;
 FIRST de SentSimpleId -> ( AtribLlamadaFuncion ) ;  =  { ( }
-FIRST de SentSimpleId  =  { ( = }
+Analizando producción SentSimpleId -> |= Expr ;
+FIRST de SentSimpleId -> |= Expr ;  =  { |= }
+FIRST de SentSimpleId  =  { ( = |= }
 Analizando símbolo SentSimple_
 Analizando producción SentSimple_ -> Expr
 FIRST de SentSimple_ -> Expr  =  { ( cteCadena cteFloat cteInt id }

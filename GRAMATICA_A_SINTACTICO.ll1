@@ -79,5 +79,5 @@ PromptArg -> id
 PromptArg -> ( PromptArg )
 
 SentSimple -> if ( Expr ) SentSimple
-
+SentSimpleId -> |= Expr ;
 }
