@@ -142,6 +142,7 @@ public class A_sint {
         equiparar(Lista_tokens.id);
         sem.crearTSL();
         String retorno = tipoRetorno();
+        sem.setTipoRetornoActual(retorno);
         equiparar(Lista_tokens.parentesisA);
         String params = atribDeclaracionFuncion();
         sem.setZonaDecl(false);
@@ -250,10 +251,11 @@ public class A_sint {
             res = new Atributos(sem.prompt(p, linea));
         } else if (sigToken.getTipoToken().equals(Lista_tokens.RETURN)) {
             escribir(9);
+            int linea = lineaActual();
             equiparar(Lista_tokens.RETURN);
             Atributos r = sentSimple_();
             equiparar(Lista_tokens.puntoComa);
-            res = sem.sentReturn(r);
+            res = sem.sentReturn(r, linea);
         } else if (sigToken.getTipoToken().equals(Lista_tokens.IF)) {
             escribir(58);
             equiparar(Lista_tokens.IF);
@@ -412,31 +414,7 @@ public class A_sint {
 
     public String expr() throws IOException, NullTokenException {
         escribir(18);
-        return exAsignLogico();
-    }
-
-    public String exAsignLogico() throws IOException, NullTokenException {
-        escribir(19);
-        int linea = lineaActual();
-        String izq = exAnd();
-        String resto = exAsignLogico_();
-        return sem.exAsignLogico(izq, resto, linea);
-    }
-
-    public String exAsignLogico_() throws IOException, NullTokenException {
-        if (sigToken.getTipoToken().equals(Lista_tokens.asignLogico)) {
-            escribir(20);
-            int linea = lineaActual();
-            equiparar(Lista_tokens.asignLogico);
-            String der = exAsignLogico(); //asocia por la derecha
-            return sem.exAsignLogico_(der, linea);
-        } else if (Follows.EXASIGNLOGICO_FOLLOW().contains(sigToken.getTipoToken())) {
-            escribir(21); //lambda
-            return Tipo.VACIO;
-        } else {
-            errorSintactico(10);
-            return Tipo.ERROR;
-        }
+        return exAnd();
     }
 
     public String exAnd() throws IOException, NullTokenException {
