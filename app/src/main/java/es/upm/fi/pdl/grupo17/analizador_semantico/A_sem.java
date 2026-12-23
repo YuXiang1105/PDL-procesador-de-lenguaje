@@ -2,6 +2,7 @@ package es.upm.fi.pdl.grupo17.analizador_semantico;
 
 import java.util.HashMap;
 
+import es.upm.fi.pdl.grupo17.analizador_semantico.excepcion_semantica.ErrorSemanticoException;
 import es.upm.fi.pdl.grupo17.gestor_errores.GestorErroresSemantico;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.tslib.TS_Gestor;
@@ -36,8 +37,9 @@ public class A_sem {
 
     // --- Auxiliares y gestion de TS ---
 
-    private void error(int linea, String msg) {
+    private void error(int linea, String msg) throws ErrorSemanticoException {
         GestorErroresSemantico.error(linea, msg);
+        throw new ErrorSemanticoException();
     }
 
     public boolean hayErrores() {

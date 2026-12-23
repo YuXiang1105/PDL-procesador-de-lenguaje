@@ -11,6 +11,7 @@ import es.upm.fi.pdl.grupo17.analizador_lexico.Token;
 import es.upm.fi.pdl.grupo17.analizador_semantico.A_sem;
 import es.upm.fi.pdl.grupo17.analizador_semantico.Atributos;
 import es.upm.fi.pdl.grupo17.analizador_semantico.Tipo;
+import es.upm.fi.pdl.grupo17.analizador_semantico.excepcion_semantica.ErrorSemanticoException;
 import es.upm.fi.pdl.grupo17.analizador_sintactico.Excepciones_semanticas.NullTokenException;
 import es.upm.fi.pdl.grupo17.analizador_sintactico.first_follow.*;
 
@@ -48,9 +49,11 @@ public class A_sint {
             }
             return tipoS.equals(Tipo.OK) && !sem.hayErrores();
         } catch (NullTokenException e) {
-            return false; // error lexico, ya impreso
+            return false;// error lexico, ya impreso
         } catch (ErrorSintacticoException e) {
-            return false; // error sintactico, ya impreso
+            return false;// error sintactico, ya impreso
+        }catch (ErrorSemanticoException e) {
+            return false;// error semantico, ya impreso
         }
     }
 
