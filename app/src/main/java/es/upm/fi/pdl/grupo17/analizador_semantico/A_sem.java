@@ -395,6 +395,25 @@ public class A_sem {
         error(linea, "El operador && requiere operandos " + Tipo.LOGICO + " (recibe " + exMayor + " y " + resto + ")");
         return Tipo.ERROR;
     }
+public String exAsignLogico(String exAnd, String resto, int linea) {
+    if (resto.equals(Tipo.VACIO)) return exAnd;
+    if (exAnd.equals(Tipo.ERROR) || resto.equals(Tipo.ERROR)) return Tipo.ERROR;
+
+    if (exAnd.equals(Tipo.LOGICO) && resto.equals(Tipo.LOGICO)) {
+        return Tipo.LOGICO;
+    }
+
+    error(linea, "El operador |= requiere operandos logicos");
+    return Tipo.ERROR;
+}
+
+public String exAsignLogico_(String exAsignLogico, int linea) {
+    if (exAsignLogico.equals(Tipo.ERROR)) return Tipo.ERROR;
+    if (exAsignLogico.equals(Tipo.LOGICO)) return Tipo.LOGICO;
+
+    error(linea, "El operador |= requiere operandos logicos");
+    return Tipo.ERROR;
+}
 
     public String exAnd_(String exMayor, String resto, int linea) {
         if (exMayor.equals(Tipo.ERROR) || resto.equals(Tipo.ERROR)) return Tipo.ERROR;

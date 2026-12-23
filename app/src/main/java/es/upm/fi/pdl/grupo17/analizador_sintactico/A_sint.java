@@ -412,11 +412,34 @@ public class A_sint {
         return sem.declaracion(pos, t, linea);
     }
 
-    public String expr() throws IOException, NullTokenException {
-        escribir(18);
-        return exAnd();
-    }
+public String expr() throws IOException, NullTokenException {
+    escribir(18);
+    return exAsignLogico();
+}
 
+public String exAsignLogico() throws IOException, NullTokenException {
+    escribir(19);
+    int linea = lineaActual();
+    String izq = exAnd();
+    String resto = exAsignLogico_();
+    return sem.exAsignLogico(izq, resto, linea);
+}
+
+public String exAsignLogico_() throws IOException, NullTokenException {
+    if (sigToken.getTipoToken().equals(Lista_tokens.asignLogico)) {
+        escribir(20);
+        int linea = lineaActual();
+        equiparar(Lista_tokens.asignLogico);
+        String der = exAsignLogico();
+        return sem.exAsignLogico_(der, linea);
+    } else if (Follows.EXASIGNLOGICO_FOLLOW().contains(sigToken.getTipoToken())) {
+        escribir(21);
+        return Tipo.VACIO;
+    } else {
+        errorSintactico(10);
+        return Tipo.ERROR;
+    }
+}
     public String exAnd() throws IOException, NullTokenException {
         escribir(22);
         int linea = lineaActual();
