@@ -2,6 +2,7 @@ package es.upm.fi.pdl.grupo17.analizador_sintactico.first_follow;
 
 import java.util.HashSet;
 import java.util.Set;
+import es.upm.fi.pdl.grupo17.analizador_lexico.Lista_tokens;
 
 public class First_Follow {
 
@@ -23,7 +24,9 @@ public class First_Follow {
     }
 
     public static final Set<String> SENTSIMPLEFIRSTFOLLOW() {
-        return First.SENTSIMPLEFIRST();
+        Set<String> res = new HashSet<>(First.SENTSIMPLEFIRST());
+        res.add(Lista_tokens.puntoComa);
+        return res;
     }
 
     public static final Set<String> SENTSIMPLEIDFIRSTFOLLOW() {

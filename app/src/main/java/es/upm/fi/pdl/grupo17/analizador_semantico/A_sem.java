@@ -303,11 +303,12 @@ public class A_sem {
         if (tipoExpr.equals(Tipo.ERROR)) {
             return Tipo.ERROR;
         }
-        if (Tipo.esEntradaSalida(tipoExpr)) {
+
+        if (Tipo.esEntradaSalida(tipoExpr) || tipoExpr.equals(Tipo.LOGICO)) {
             return Tipo.OK;
         }
-        error(linea, "echo solo admite " + Tipo.ENTERO + ", " + Tipo.REAL + " o " + Tipo.CADENA
-                + " (recibe " + tipoExpr + ")");
+
+        error(linea, "echo solo admite entero, real, cadena o logico (recibe " + tipoExpr + ")");
         return Tipo.ERROR;
     }
 

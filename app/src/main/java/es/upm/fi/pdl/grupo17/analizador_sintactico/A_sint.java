@@ -281,7 +281,10 @@ public class A_sint {
             } else {
                 errorSintactico(17);
             }
-
+        } else if (sigToken.getTipoToken().equals(Lista_tokens.puntoComa)) {
+            escribir(60);
+            equiparar(Lista_tokens.puntoComa);
+            res = new Atributos(Tipo.OK, Tipo.VACIO);
         }else {//else del No termina total, no del "if"
             errorSintactico(3);
         }

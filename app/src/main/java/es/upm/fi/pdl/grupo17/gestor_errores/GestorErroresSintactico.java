@@ -14,10 +14,10 @@ public class GestorErroresSintactico {
                 mensaje = "Se esperaba '" + esperadoToken + "', encontrado '" + encontrado + "'";
                 break;
             case 2:
-                mensaje = "Se esperaba id, echo, prompt, return, if, let, do, function o EOF, encontrado '" + encontrado + "'";
+                mensaje = "Se esperaba id, echo, prompt, return, if, ';', let, do, function o EOF, encontrado '" + encontrado + "'";
                 break;
             case 3:
-                mensaje = "Se esperaba id, echo, prompt, return o if, encontrado '" + encontrado + "'";
+                mensaje = "Se esperaba id, echo, prompt, return, if o ';', encontrado '" + encontrado + "'";
                 break;
             case 4:
                 mensaje = "Se esperaba '=', '|=' o '(', encontrado '" + encontrado + "'";
@@ -50,7 +50,7 @@ public class GestorErroresSintactico {
                 mensaje = "Se esperaba ',' o ')', encontrado '" + encontrado + "'";
                 break;
             case 14:
-                mensaje = "Se esperaba id, echo, prompt, return, if, let, do o '}', encontrado '" + encontrado + "'";
+                mensaje = "Se esperaba id, echo, prompt, return, if, ';', let, do o '}', encontrado '" + encontrado + "'";
                 break;
             case 15:
                 mensaje = "Se esperaba id o '(', encontrado '" + encontrado + "'";
