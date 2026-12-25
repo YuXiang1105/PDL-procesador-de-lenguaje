@@ -80,4 +80,5 @@ PromptArg -> ( PromptArg )
 
 SentSimple -> if ( Expr ) SentSimple
 SentSimpleId -> |= Expr ;
+SentSimple -> ;
 }
