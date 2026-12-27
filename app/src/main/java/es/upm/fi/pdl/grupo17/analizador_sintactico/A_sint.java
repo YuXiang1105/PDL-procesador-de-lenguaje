@@ -1,6 +1,5 @@
 package es.upm.fi.pdl.grupo17.analizador_sintactico;
 import es.upm.fi.pdl.grupo17.gestor_errores.GestorErroresSintactico;
-import es.upm.fi.pdl.grupo17.gestor_errores.GestorErroresSintactico.ErrorSintacticoException;
 
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -52,8 +51,6 @@ public class A_sint {
             return false;// error lexico, ya impreso
         } catch (ErrorSintacticoException e) {
             return false;// error sintactico, ya impreso
-        }catch (ErrorSemanticoException e) {
-            return false;// error semantico, ya impreso
         }
     }
 
