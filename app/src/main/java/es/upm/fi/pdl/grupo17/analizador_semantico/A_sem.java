@@ -36,9 +36,8 @@ public class A_sem {
 
     // --- Auxiliares y gestion de TS ---
 
-    private void error(int linea, String msg) throws ErrorSemanticoException {
+    private void error(int linea, String msg){
         GestorErroresSemantico.error(linea, msg);
-        throw new ErrorSemanticoException();
     }
 
     public boolean hayErrores() {
