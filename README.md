@@ -7,7 +7,7 @@ Para poder conseguir el .jar para ejecutarlo realice los siguientes pasos
 1-Limpie el contenido anterior
 ```
 gradlew.bat clean build
-
+```
 
 ## Linux
 *Nota: Elimine los .\ si se encuentra en CMD* 
