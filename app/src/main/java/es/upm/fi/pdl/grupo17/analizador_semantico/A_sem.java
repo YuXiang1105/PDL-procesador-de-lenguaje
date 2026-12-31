@@ -7,8 +7,7 @@ import es.upm.fi.pdl.grupo17.tabla_simbolos.TSMain;
 import es.upm.fi.pdl.grupo17.tabla_simbolos.tslib.TS_Gestor;
 
 
- // En vez de lanzar excepciones al primer fallo, propagamos Tipo.ERROR hacia arriba
- // para poder detectar varios errores semanticos independientes en una misma pasada.
+ //Decidimos programar tipo.ERROR para detectar fallos semánticos independientes en una misma ejecución
 
 public class A_sem {
 
@@ -19,14 +18,13 @@ public class A_sem {
     private static final String ATR_ETIQ="Etiq";
 
     private TS_Gestor ts;
-    private boolean zonaDecl = false; // true cuando el sintactico esta leyendo un let o cabecera de funcion
+    private boolean zonaDecl = false; //true si el sintactico esta leyendo un let o cabecera de funcion
     private boolean hayTSL = false;
     private String tipoRetornoActual = null;
     private int desplG = 0;
     private int desplL = 0;
 
-    // La TS de la practica no tiene metodo para recuperar el lexema a partir de la posicion, asi que
-    // hemos decidido guardarlos aqui para poder poner el nombre de la variable en los mensajes de error.
+    //La TS no tiene metodo para recuperar el lexema a partir de la posicion, así que los guardamos aqui para poder poner el nombre de la variable en los mensajes de error
     private HashMap<Integer, String> nombresG = new HashMap<>();
     private HashMap<Integer, String> nombresL = new HashMap<>();
 
@@ -44,7 +42,7 @@ public class A_sem {
         return GestorErroresSemantico.hayErrores();
     }
 
-    // En la libreria de la TS las posiciones > 0 son de la global y < 0 de la local
+    //En la libreria de la TS las posiciones >0 son de la global y <0 de la local
     private String getNombre(int pos) {
         String n;
         if (pos > 0) {
@@ -65,7 +63,7 @@ public class A_sem {
         return producto;
     }
 
-    // Adapta tipos internos a lo que escribe tslib en TipoParam/TipoRetorno (sin normalizar())
+    //Adapta los tipos internos a lo que escribe tslib en TipoParam/TipoRetorno (sin usar normalizar()) 
     private String aTipoTS(String t) {
         if (t == null) return null;
         if (t.equals(Tipo.LOGICO)) return "logico";
@@ -80,10 +78,9 @@ public class A_sem {
         return t;
     }
 
-    // Comprobamos pos < 0 porque una variable no declarada usada dentro de una funcion es global
     private void insertarVariable(int pos, String tipo) {
         ts.setTipo(pos, tipo);
-        if (pos < 0) {
+        if (pos < 0) { //lo comprobamos porque una variable no declarada usada dentro de una funcion es global
             ts.setValorAtributoEnt(pos, ATR_DESPL, desplL);
             desplL += Tipo.ancho(tipo);
         } else {
@@ -100,8 +97,8 @@ public class A_sem {
         tipoRetornoActual = retorno;
     }
 
-    // Lo llama el lexico al leer un id. Si estamos declarando lo mete en la tabla actual.
-    // Si no, lo busca y si no existe lo mete en la global sin el tipo.
+    //Cuando el léxico lee un id:
+    //si estamos declarando lo mete en la tabla actual, si no, lo busca y si no existe lo mete en la global sin el tipo
     public int posId(String lexema) {
         int pos;
         if (zonaDecl) {
@@ -127,7 +124,7 @@ public class A_sem {
         return pos;
     }
 
-    // Si el identificador no esta declarado previamente, se declara implicitamente como global entero
+    //si el identificador no esta declarado, se declara como global entero por defecto
     public String buscaTipoTS(int pos, int linea) {
         if (pos == 0) {
             error(linea, "El identificador no se encuentra en la tabla de simbolos");
@@ -160,8 +157,7 @@ public class A_sem {
         nombresL.clear();
     }
 
-    // Se llama antes de analizar el resto de parametros para que los desplazamientos
-    // sigan el orden de declaracion
+    //llamamos antes de analizar el resto de parametros para que los desplazamiento sigan el orden de declaracion
     public String parametro(int pos, String tipo, int linea) {
         if (ts.getTipo(pos) != null) {
             error(linea, "El parametro '" + getNombre(pos) + "' esta duplicado");
@@ -171,7 +167,7 @@ public class A_sem {
         return tipo;
     }
 
-    // Se rellena antes de analizar el cuerpo por si la funcion es recursiva
+    //rellenamos antes de analizar el cuerpo por si la funcion es recursiva
     public void anadirTipoFuncion(int pos, String params, String retorno, int linea) {
         if (ts.getTipo(pos) != null) {
             error(linea, "El identificador '" + getNombre(pos) + "' ya esta declarado");
@@ -189,8 +185,7 @@ public class A_sem {
     }
 
     public String finalizarFuncion(int pos, String params, Atributos cuerpo, String retorno, int linea) {
-        // En PdL-JS no es obligatorio que una funcion tenga sentencia return;
-        // si aparece alguna, su validez ya se ha comprobado en sentReturn.
+        //En PdL-JS no es obligatorio que una funcion tenga sentencia returny si aparece ya lo hemos comprobado con sentReturn
         TSMain.cerrarLocal();
         hayTSL = false;
         tipoRetornoActual = null;
@@ -211,7 +206,7 @@ public class A_sem {
         return Tipo.producto(tipoExpr, tipoResto);
     }
 
-    public String llamada(int pos, String tipoArgs, int linea) {
+    public String llamada(int pos, String tipoArgs, int linea) {//vemos si la llamda a una funcion es correcta
         String t = ts.getTipo(pos);
         if (t == null) {
             error(linea, "La funcion '" + getNombre(pos) + "' no esta declarada");
@@ -257,7 +252,7 @@ public class A_sem {
         if (tipoExpr.equals(Tipo.ERROR)) {
             return Tipo.ERROR;
         }
-        // Si no esta declarada, hereda el tipo de la expresion
+        //si no tiene tipo, lo hereda
         if (tipoId == null) {
             if (Tipo.esEntradaSalida(tipoExpr) || tipoExpr.equals(Tipo.LOGICO)) {
                 insertarVariable(pos, tipoExpr);
@@ -281,7 +276,7 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    public String asignacionLogica(int pos, String tipoExpr, int linea) {
+    public String asignacionLogica(int pos, String tipoExpr, int linea) {//vemos si la función está bien definida
         String tipoId = buscaTipoTS(pos, linea);
         if (tipoId.equals(Tipo.ERROR) || tipoExpr.equals(Tipo.ERROR)) {
             return Tipo.ERROR;
@@ -297,7 +292,7 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    public String echo(String tipoExpr, int linea) {
+    public String echo(String tipoExpr, int linea) {//vemos si aceptamos este tipo
         if (tipoExpr.equals(Tipo.ERROR)) {
             return Tipo.ERROR;
         }
@@ -310,7 +305,7 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    public String prompt(String tipoArg, int linea) {
+    public String prompt(String tipoArg, int linea) { //vemos si los tipos de las variables encajan
         if (tipoArg.equals(Tipo.ERROR)) {
             return Tipo.ERROR;
         }
@@ -322,7 +317,7 @@ public class A_sem {
         return Tipo.ERROR;
     }
 
-    public Atributos sentReturn(Atributos r, int linea) {
+    public Atributos sentReturn(Atributos r, int linea) {//return usados solo caundo toca
         if (!hayTSL) {
             error(linea, "La sentencia return solo puede utilizarse dentro de una funcion");
             return new Atributos(Tipo.ERROR, r.tipoRet);
@@ -352,7 +347,7 @@ public class A_sem {
         return new Atributos(Tipo.ERROR, r.tipoRet);
     }
 
-    public Atributos sentIf(String tipoExpr, Atributos s1, int linea) {
+    public Atributos sentIf(String tipoExpr, Atributos s1, int linea) {//vemos si dentro del if tenemos un logico
         if (!tipoExpr.equals(Tipo.ERROR) && !tipoExpr.equals(Tipo.LOGICO)) {
             error(linea, "La condicion del if debe ser " + Tipo.LOGICO + " (es " + tipoExpr + ")");
         }
@@ -362,7 +357,7 @@ public class A_sem {
         return new Atributos(Tipo.ERROR, s1.tipoRet);
     }
 
-    public Atributos sentComp(Atributos cuerpo, String tipoCond, int linea) {
+    public Atributos sentComp(Atributos cuerpo, String tipoCond, int linea) {//vemos si dentro del while tenemos un logico
         if (!tipoCond.equals(Tipo.ERROR) && !tipoCond.equals(Tipo.LOGICO)) {
             error(linea, "La condicion del while debe ser " + Tipo.LOGICO + " (es " + tipoCond + ")");
         }
@@ -386,8 +381,8 @@ public class A_sem {
     }
 
     // --- Expresiones ---
-    // Los metodos acabados en _ resuelven la parte derecha despues del operador
-    // Si van por lambda devuelven VACIO y el metodo padre devuelve el tipo del operador izquierdo
+    //Los metodos que acaban en _ hacen la parte derecha despues del operador
+    //Si van por lambda devuelven VACIO y se devuelve el tipo del operador izquierdo
 
     public String exAnd(String exMayor, String resto, int linea) {
         if (resto.equals(Tipo.VACIO)) return exMayor;
@@ -434,7 +429,7 @@ public String exAsignLogico_(String exAsignLogico, int linea) {
                 + " (recibe " + exMenos + " y " + resto + ")");
         return Tipo.ERROR;
     }
-    // El operador > no es asociativo en nuestra gramatica
+    //el > no es asociativo en nuestra gramatica
     public String exMayor_(String exMenos, String resto, int linea) {
         if (exMenos.equals(Tipo.ERROR) || resto.equals(Tipo.ERROR)) return Tipo.ERROR;
         if (!resto.equals(Tipo.VACIO)) {
